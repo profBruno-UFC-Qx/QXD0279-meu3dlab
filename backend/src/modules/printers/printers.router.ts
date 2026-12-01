@@ -1,11 +1,12 @@
-import { Router } from 'express'
+import { Router, type RequestHandler } from 'express'
 import type { PrintersController } from './printers.controller.ts'
 
-export function createPrintersRouter(controller: PrintersController): Router {
+export function createPrintersRouter(controller: PrintersController, authenticate: RequestHandler): Router {
   const router = Router()
 
   router.get('/printers', controller.list)
   router.get('/printers/:id', controller.getById)
+  router.post('/printers', authenticate, controller.create)
 
   return router
 }

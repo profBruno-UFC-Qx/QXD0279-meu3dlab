@@ -20,6 +20,20 @@ export const PrinterParamsDto = z.object({
 
 export type PrinterParams = z.infer<typeof PrinterParamsDto>
 
+/** Body of `POST /printers` and `PUT /printers/:id` (full replace). */
+export const PrinterInputDto = z
+  .object({
+    name: z.string().trim().min(1).max(100),
+    model: z.string().trim().min(1).max(100),
+    description: z.string().trim().min(1).max(2000),
+    price: z.number().min(0).max(99_999_999.99).openapi({ description: 'Price per hour' }),
+    photoUrl: z.url().max(500).nullable().default(null),
+    available: z.boolean().default(true),
+  })
+  .openapi('PrinterInput')
+
+export type PrinterInput = z.infer<typeof PrinterInputDto>
+
 /** Filters applied by `PrintersRepository.findAll`. */
 export type PrinterFilter = Pick<PrinterListQuery, 'q' | 'available' | 'sort'>
 

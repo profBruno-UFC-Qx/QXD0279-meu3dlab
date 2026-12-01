@@ -47,7 +47,10 @@ export function buildContainer(env: Env, repositories: Repositories): Container 
   })
   const users = createUsersModule({ usersRepository: repositories.usersRepository, authenticate })
 
-  const printers = createPrintersModule({ printersRepository: repositories.printersRepository })
+  const printers = createPrintersModule({
+    printersRepository: repositories.printersRepository,
+    authenticate,
+  })
 
   return { env, routers: [auth.router, users.router, printers.router] }
 }

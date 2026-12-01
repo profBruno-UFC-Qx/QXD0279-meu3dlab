@@ -1,4 +1,4 @@
-import type { Router } from 'express'
+import type { RequestHandler, Router } from 'express'
 import { PrintersController } from './printers.controller.ts'
 import type { PrintersRepository } from './printers.repository.ts'
 import { createPrintersRouter } from './printers.router.ts'
@@ -9,8 +9,11 @@ export type PrintersModule = {
   router: Router
 }
 
-export function createPrintersModule(deps: { printersRepository: PrintersRepository }): PrintersModule {
+export function createPrintersModule(deps: {
+  printersRepository: PrintersRepository
+  authenticate: RequestHandler
+}): PrintersModule {
   const service = new PrintersService(deps.printersRepository)
   const controller = new PrintersController(service)
-  return { service, router: createPrintersRouter(controller) }
+  return { service, router: createPrintersRouter(controller, deps.authenticate) }
 }

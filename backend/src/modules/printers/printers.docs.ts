@@ -1,7 +1,8 @@
 import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi'
-import { errorResponse } from '../../shared/docs/registry.ts'
+import { BEARER_AUTH, errorResponse } from '../../shared/docs/registry.ts'
 import {
   PaginatedPrintersResponseDto,
+  PrinterInputDto,
   PrinterListQueryDto,
   PrinterParamsDto,
   PrinterResponseDto,
@@ -33,6 +34,21 @@ export function registerPrintersDocs(registry: OpenAPIRegistry): void {
       200: { description: 'The printer', content: { 'application/json': { schema: PrinterResponseDto } } },
       400: errorResponse('Invalid id'),
       404: errorResponse('Printer not found'),
+    },
+  })
+
+  registry.registerPath({
+    method: 'post',
+    path: '/printers',
+    tags: ['Printers'],
+    summary: 'Create a printer owned by the logged-in user',
+    security: [{ [BEARER_AUTH]: [] }],
+    request: { body: { content: { 'application/json': { schema: PrinterInputDto } } } },
+    responses: {
+      201: { description: 'The created printer', content: { 'application/json': { schema: PrinterResponseDto } } },
+      400: errorResponse('Invalid body'),
+      401: errorResponse('Not authenticated'),
+      409: errorResponse('The user already has a printer with this name'),
     },
   })
 }

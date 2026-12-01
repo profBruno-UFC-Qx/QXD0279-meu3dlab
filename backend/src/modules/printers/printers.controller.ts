@@ -1,6 +1,12 @@
 import type { Request, Response } from 'express'
 import { HTTP_STATUS } from '../../shared/constants/http-status.ts'
-import { PrinterListQueryDto, PrinterParamsDto, toPrinterResponse } from './printers.dto.ts'
+import { getAuthUser } from '../../shared/utils/request.ts'
+import {
+  PrinterInputDto,
+  PrinterListQueryDto,
+  PrinterParamsDto,
+  toPrinterResponse,
+} from './printers.dto.ts'
 import type { PrintersService } from './printers.service.ts'
 
 export class PrintersController {
@@ -20,5 +26,11 @@ export class PrintersController {
     const { id } = PrinterParamsDto.parse(req.params)
     const printer = await this.printersService.getById(id)
     res.status(HTTP_STATUS.OK).json(toPrinterResponse(printer))
+  }
+
+  create = async (req: Request, res: Response): Promise<void> => {
+    const input = PrinterInputDto.parse(req.body)
+    const printer = await this.printersService.create(getAuthUser(req).id, input)
+    res.status(HTTP_STATUS.CREATED).json(toPrinterResponse(printer))
   }
 }

@@ -7,6 +7,7 @@ import PrinterDetail from '@/pages/PrinterDetail.vue'
 import Login from '@/pages/Login.vue'
 import Register from '@/pages/Register.vue'
 import NotFound from '@/pages/NotFound.vue'
+import Profile from '@/pages/me/Profile.vue'
 import MyPrinters from '@/pages/me/MyPrinters.vue'
 import PrinterForm from '@/pages/me/PrinterForm.vue'
 import PrinterJobs from '@/pages/me/PrinterJobs.vue'
@@ -26,6 +27,7 @@ const routes: RouteRecordRaw[] = [
         path: 'me',
         meta: { requiresAuth: true },
         children: [
+          { path: '', name: 'profile', component: Profile },
           { path: 'printers', name: 'my-printers', component: MyPrinters },
           { path: 'printers/new', name: 'printer-new', component: PrinterForm },
           { path: 'printers/:id/edit', name: 'printer-edit', component: PrinterForm },

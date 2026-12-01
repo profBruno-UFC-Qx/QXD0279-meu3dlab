@@ -127,5 +127,13 @@
       "busy": "Esta impressora está ocupada no momento.",
       "yours": "Esta impressora é sua."
     }
+  },
+  "profile": {
+    "title": "Meu perfil",
+    "memberSince": "Membro desde {date}",
+    "roles": {
+      "user": "Usuário",
+      "admin": "Administrador"
+    }
   }
 }

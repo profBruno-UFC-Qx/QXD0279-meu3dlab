@@ -127,5 +127,13 @@
       "busy": "This printer is busy right now.",
       "yours": "This printer is yours."
     }
+  },
+  "profile": {
+    "title": "My profile",
+    "memberSince": "Member since {date}",
+    "roles": {
+      "user": "User",
+      "admin": "Administrator"
+    }
   }
 }

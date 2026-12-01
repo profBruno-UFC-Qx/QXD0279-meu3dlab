@@ -17,6 +17,11 @@ export class PrintersService {
     return toPaginated(items, total, page)
   }
 
+  async listMine(ownerId: string, page: PageRequest): Promise<Paginated<Printer>> {
+    const { items, total } = await this.printersRepository.findAllByOwner(ownerId, page)
+    return toPaginated(items, total, page)
+  }
+
   getById(id: string): Promise<Printer> {
     return this.printersRepository.findById(id)
   }

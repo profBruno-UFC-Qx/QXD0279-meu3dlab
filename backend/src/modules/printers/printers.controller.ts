@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express'
 import { HTTP_STATUS } from '../../shared/constants/http-status.ts'
+import { PageQueryDto } from '../../shared/dto/page-query.dto.ts'
 import { getAuthUser } from '../../shared/utils/request.ts'
 import {
   PrinterInputDto,
@@ -19,6 +20,12 @@ export class PrintersController {
   list = async (req: Request, res: Response): Promise<void> => {
     const { page, pageSize, ...filter } = PrinterListQueryDto.parse(req.query)
     const result = await this.printersService.list(filter, { page, pageSize })
+    res.status(HTTP_STATUS.OK).json({ ...result, data: result.data.map(toPrinterResponse) })
+  }
+
+  listMine = async (req: Request, res: Response): Promise<void> => {
+    const page = PageQueryDto.parse(req.query)
+    const result = await this.printersService.listMine(getAuthUser(req).id, page)
     res.status(HTTP_STATUS.OK).json({ ...result, data: result.data.map(toPrinterResponse) })
   }
 

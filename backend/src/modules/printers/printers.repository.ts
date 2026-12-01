@@ -37,6 +37,21 @@ export class PrintersRepository {
     return { items, total }
   }
 
+  /** The owner's printers, newest first. */
+  async findAllByOwner(ownerId: string, page: PageRequest): Promise<PageResult<Printer>> {
+    const { skip, take } = toSkipTake(page)
+    const [items, total] = await this.repository
+      .createQueryBuilder('printer')
+      .innerJoinAndSelect('printer.owner', 'owner')
+      .where('printer.ownerId = :ownerId', { ownerId })
+      .orderBy('printer.createdAt', 'DESC')
+      .addOrderBy('printer.id', 'DESC')
+      .skip(skip)
+      .take(take)
+      .getManyAndCount()
+    return { items, total }
+  }
+
   /** Throws `NotFoundError` when no printer has this id. */
   async findById(id: string): Promise<Printer> {
     const printer = await this.repository

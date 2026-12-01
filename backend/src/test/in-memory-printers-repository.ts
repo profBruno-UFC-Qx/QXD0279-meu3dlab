@@ -48,6 +48,14 @@ export class InMemoryPrintersRepository {
     return { items: matches.slice(skip, skip + take), total: matches.length }
   }
 
+  async findAllByOwner(ownerId: string, page: PageRequest): Promise<PageResult<Printer>> {
+    const mine = this.printers
+      .filter((printer: Printer): boolean => printer.ownerId === ownerId)
+      .reverse()
+    const { skip, take } = toSkipTake(page)
+    return { items: mine.slice(skip, skip + take), total: mine.length }
+  }
+
   async findById(id: string): Promise<Printer> {
     const printer = this.printers.find((candidate: Printer): boolean => candidate.id === id)
     if (!printer) throw new NotFoundError('Printer not found')

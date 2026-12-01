@@ -6,6 +6,7 @@ export function createPrintersRouter(controller: PrintersController, authenticat
 
   router.get('/printers', controller.list)
   router.get('/printers/:id', controller.getById)
+  router.get('/me/printers', authenticate, controller.listMine)
   router.post('/printers', authenticate, controller.create)
 
   return router

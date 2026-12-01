@@ -1,5 +1,6 @@
 import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi'
 import { BEARER_AUTH, errorResponse } from '../../shared/docs/registry.ts'
+import { PageQueryDto } from '../../shared/dto/page-query.dto.ts'
 import {
   PaginatedPrintersResponseDto,
   PrinterInputDto,
@@ -34,6 +35,23 @@ export function registerPrintersDocs(registry: OpenAPIRegistry): void {
       200: { description: 'The printer', content: { 'application/json': { schema: PrinterResponseDto } } },
       400: errorResponse('Invalid id'),
       404: errorResponse('Printer not found'),
+    },
+  })
+
+  registry.registerPath({
+    method: 'get',
+    path: '/me/printers',
+    tags: ['Printers'],
+    summary: "List the logged-in user's printers, newest first",
+    security: [{ [BEARER_AUTH]: [] }],
+    request: { query: PageQueryDto },
+    responses: {
+      200: {
+        description: 'Paginated printers of the user',
+        content: { 'application/json': { schema: PaginatedPrintersResponseDto } },
+      },
+      400: errorResponse('Invalid query'),
+      401: errorResponse('Not authenticated'),
     },
   })
 

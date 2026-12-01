@@ -22,13 +22,16 @@ export const maxLength =
 export const email: ValidationRule = (val) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || t('validation.email')
 
-/** Accepts an empty value (optional field) or an absolute http(s) URL. */
-export const url: ValidationRule = (val) => {
-  if (val === null || val === undefined || val === '') return true
+/** True for an absolute http(s) URL. */
+export function isHttpUrl(value: unknown): boolean {
   try {
-    const { protocol } = new URL(String(val))
-    return protocol === 'http:' || protocol === 'https:' || t('validation.url')
+    const { protocol } = new URL(String(value))
+    return protocol === 'http:' || protocol === 'https:'
   } catch {
-    return t('validation.url')
+    return false
   }
 }
+
+/** Accepts an empty value (optional field) or an absolute http(s) URL. */
+export const url: ValidationRule = (val) =>
+  val === null || val === undefined || val === '' || isHttpUrl(val) || t('validation.url')

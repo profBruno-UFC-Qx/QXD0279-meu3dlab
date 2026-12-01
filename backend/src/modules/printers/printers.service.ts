@@ -15,4 +15,8 @@ export class PrintersService {
     const { items, total } = await this.printersRepository.findAll(filter, page)
     return toPaginated(items, total, page)
   }
+
+  getById(id: number): Promise<Printer> {
+    return this.printersRepository.findById(id)
+  }
 }

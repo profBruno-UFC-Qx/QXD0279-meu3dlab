@@ -14,6 +14,12 @@ export const PrinterListQueryDto = PageQueryDto.extend({
 
 export type PrinterListQuery = z.infer<typeof PrinterListQueryDto>
 
+export const PrinterParamsDto = z.object({
+  id: z.coerce.number().int().positive().openapi({ param: { name: 'id', in: 'path' } }),
+})
+
+export type PrinterParams = z.infer<typeof PrinterParamsDto>
+
 /** Filters applied by `PrintersRepository.findAll`. */
 export type PrinterFilter = Pick<PrinterListQuery, 'q' | 'available' | 'sort'>
 

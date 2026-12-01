@@ -1,4 +1,5 @@
 import type { Repository, SelectQueryBuilder } from 'typeorm'
+import { NotFoundError } from '../../shared/errors/index.ts'
 import type { PageRequest, PageResult } from '../../shared/types/paginated.ts'
 import { toSkipTake } from '../../shared/utils/pagination.ts'
 import type { PrinterFilter } from './printers.dto.ts'
@@ -34,6 +35,17 @@ export class PrintersRepository {
     const { skip, take } = toSkipTake(page)
     const [items, total] = await query.skip(skip).take(take).getManyAndCount()
     return { items, total }
+  }
+
+  /** Throws `NotFoundError` when no printer has this id. */
+  async findById(id: number): Promise<Printer> {
+    const printer = await this.repository
+      .createQueryBuilder('printer')
+      .innerJoinAndSelect('printer.owner', 'owner')
+      .where('printer.id = :id', { id })
+      .getOne()
+    if (!printer) throw new NotFoundError('Printer not found')
+    return printer
   }
 
   existsByOwnerAndName(ownerId: number, name: string): Promise<boolean> {

@@ -97,7 +97,8 @@
     "minLength": "Deve ter no mínimo {limit} caracteres",
     "email": "E-mail inválido",
     "maxLength": "Deve ter no máximo {limit} caracteres",
-    "passwordMismatch": "As senhas não coincidem"
+    "passwordMismatch": "As senhas não coincidem",
+    "url": "URL inválida (use http:// ou https://)"
   },
   "printers": {
     "list": {

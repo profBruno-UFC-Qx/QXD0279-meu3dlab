@@ -97,7 +97,8 @@
     "minLength": "Must have at least {limit} characters",
     "email": "Invalid email",
     "maxLength": "Must be at most {limit} characters",
-    "passwordMismatch": "Passwords do not match"
+    "passwordMismatch": "Passwords do not match",
+    "url": "Invalid URL (use http:// or https://)"
   },
   "printers": {
     "list": {

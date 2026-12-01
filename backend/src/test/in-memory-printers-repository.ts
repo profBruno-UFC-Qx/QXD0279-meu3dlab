@@ -1,0 +1,63 @@
+import type { PrinterFilter } from '../modules/printers/printers.dto.ts'
+import type { NewPrinter, Printer } from '../modules/printers/printers.model.ts'
+import type { PrintersRepository } from '../modules/printers/printers.repository.ts'
+import type { PageRequest, PageResult } from '../shared/types/paginated.ts'
+import { toSkipTake } from '../shared/utils/pagination.ts'
+import type { InMemoryUsersRepository } from './in-memory-users-repository.ts'
+
+/** Test double with the same public methods as `PrintersRepository`, backed by an array. */
+export class InMemoryPrintersRepository {
+  readonly printers: Printer[] = []
+  private nextId: number = 1
+  private readonly usersRepository: InMemoryUsersRepository
+
+  constructor(usersRepository: InMemoryUsersRepository) {
+    this.usersRepository = usersRepository
+  }
+
+  async findAll(filter: PrinterFilter, page: PageRequest): Promise<PageResult<Printer>> {
+    const q = filter.q?.toLowerCase()
+    const matches = this.printers
+      .filter(
+        (printer: Printer): boolean =>
+          q === undefined ||
+          printer.name.toLowerCase().includes(q) ||
+          printer.model.toLowerCase().includes(q),
+      )
+      .filter(
+        (printer: Printer): boolean =>
+          filter.available === undefined || printer.available === filter.available,
+      )
+      .sort((a: Printer, b: Printer): number => {
+        switch (filter.sort) {
+          case 'price_asc':
+            return a.price - b.price || a.id - b.id
+          case 'price_desc':
+            return b.price - a.price || a.id - b.id
+          case 'newest':
+            return b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id
+        }
+      })
+
+    const { skip, take } = toSkipTake(page)
+    return { items: matches.slice(skip, skip + take), total: matches.length }
+  }
+
+  async existsByOwnerAndName(ownerId: number, name: string): Promise<boolean> {
+    return this.printers.some(
+      (printer: Printer): boolean => printer.ownerId === ownerId && printer.name === name,
+    )
+  }
+
+  async create(input: NewPrinter): Promise<Printer> {
+    const owner = await this.usersRepository.findById(input.ownerId)
+    const printer: Printer = { ...input, owner, id: this.nextId++, createdAt: new Date() }
+    this.printers.push(printer)
+    return printer
+  }
+
+  /** No interfaces yet, so the fake is handed to the container through a cast. */
+  asPrintersRepository(): PrintersRepository {
+    return this as unknown as PrintersRepository
+  }
+}

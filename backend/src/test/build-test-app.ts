@@ -2,6 +2,7 @@ import type { Express } from 'express'
 import { createApp } from '../app.ts'
 import { buildContainer } from '../container.ts'
 import type { Env } from '../shared/config/env.ts'
+import { InMemoryPrintersRepository } from './in-memory-printers-repository.ts'
 import { InMemoryUsersRepository } from './in-memory-users-repository.ts'
 
 export const testEnv: Env = {
@@ -16,11 +17,19 @@ export const testEnv: Env = {
 export type TestApp = {
   app: Express
   usersRepository: InMemoryUsersRepository
+  printersRepository: InMemoryPrintersRepository
 }
 
 /** The real app wired with in-memory repositories: no database, no `listen`. */
 export function buildTestApp(envOverrides: Partial<Env> = {}): TestApp {
   const usersRepository = new InMemoryUsersRepository()
-  const container = buildContainer({ ...testEnv, ...envOverrides }, { usersRepository: usersRepository.asUsersRepository() })
-  return { app: createApp(container), usersRepository }
+  const printersRepository = new InMemoryPrintersRepository(usersRepository)
+  const container = buildContainer(
+    { ...testEnv, ...envOverrides },
+    {
+      usersRepository: usersRepository.asUsersRepository(),
+      printersRepository: printersRepository.asPrintersRepository(),
+    },
+  )
+  return { app: createApp(container), usersRepository, printersRepository }
 }

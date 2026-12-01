@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useT } from '@/i18n'
 import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
 import Alert from '@/components/Alert.vue'
 import { email as emailRule, required } from '@/utils/validation'
 
+const t = useT()
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
@@ -46,7 +48,7 @@ async function submit() {
     <q-card flat bordered class="auth-card">
       <q-card-section class="text-center">
         <q-icon name="lock" size="2.5em" color="primary" />
-        <h1 class="text-h5 q-mt-sm q-mb-none">Entrar</h1>
+        <h1 class="text-h5 q-mt-sm q-mb-none">{{ t('auth.login.title') }}</h1>
       </q-card-section>
 
       <q-card-section>
@@ -56,7 +58,7 @@ async function submit() {
             v-model="email"
             outlined
             type="email"
-            label="E-mail"
+            :label="t('auth.login.email')"
             autocomplete="email"
             :rules="[required, emailRule]"
             :disable="loading"
@@ -67,7 +69,7 @@ async function submit() {
             v-model="password"
             outlined
             :type="showPassword ? 'text' : 'password'"
-            label="Senha"
+            :label="t('auth.login.password')"
             autocomplete="current-password"
             :rules="[required]"
             :disable="loading"
@@ -79,7 +81,9 @@ async function submit() {
                 round
                 dense
                 :icon="showPassword ? 'visibility_off' : 'visibility'"
-                :aria-label="showPassword ? 'Ocultar senha' : 'Mostrar senha'"
+                :aria-label="
+                  showPassword ? t('auth.login.hidePassword') : t('auth.login.showPassword')
+                "
                 @click="showPassword = !showPassword"
               />
             </template>
@@ -87,13 +91,13 @@ async function submit() {
           <q-btn
             type="submit"
             color="primary"
-            label="Entrar"
+            :label="t('auth.login.submit')"
             class="full-width q-mt-sm"
             :loading="loading"
           >
             <template #loading>
               <q-spinner class="on-left" />
-              Entrando…
+              {{ t('auth.login.submitting') }}
             </template>
           </q-btn>
         </q-form>
@@ -102,8 +106,15 @@ async function submit() {
       <q-separator />
 
       <q-card-section class="text-center">
-        Não tem conta?
-        <q-btn flat dense no-caps color="primary" label="Cadastre-se" :to="{ name: 'register' }" />
+        {{ t('auth.login.noAccount') }}
+        <q-btn
+          flat
+          dense
+          no-caps
+          color="primary"
+          :label="t('auth.login.register')"
+          :to="{ name: 'register' }"
+        />
       </q-card-section>
     </q-card>
   </div>

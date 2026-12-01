@@ -17,7 +17,7 @@ const t = useT()
 const authStore = useAuthStore()
 
 const listPrinterTarget = computed<RouteLocationRaw>(() =>
-  authStore.isAuthenticated ? { name: 'my-printers' } : { name: 'register' },
+  authStore.isAuthenticated ? { name: 'printer-new' } : { name: 'register' },
 )
 </script>
 

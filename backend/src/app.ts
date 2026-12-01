@@ -1,21 +1,13 @@
 import cors from 'cors'
 import express, { type Express, type Request, type Response } from 'express'
-import type { IncomingMessage, ServerResponse } from 'node:http'
-import type { LevelWithSilent } from 'pino'
 import { pinoHttp } from 'pino-http'
 import swaggerUi from 'swagger-ui-express'
 import type { Container } from './container.ts'
 import { HTTP_STATUS } from './shared/constants/http-status.ts'
 import { buildOpenApiDocument } from './shared/docs/openapi.ts'
 import { NotFoundError } from './shared/errors/index.ts'
+import { requestLogLevel } from './shared/logger/logger.ts'
 import { errorHandler } from './shared/middlewares/error-handler.ts'
-
-/** 5xx → error, 4xx → warn, everything else → info. */
-function requestLogLevel(_req: IncomingMessage, res: ServerResponse, err?: Error): LevelWithSilent {
-  if (err || res.statusCode >= HTTP_STATUS.INTERNAL_SERVER_ERROR) return 'error'
-  if (res.statusCode >= HTTP_STATUS.BAD_REQUEST) return 'warn'
-  return 'info'
-}
 
 /** Builds the Express app. Never calls `listen`, so tests can use it with supertest. */
 export function createApp(container: Container): Express {

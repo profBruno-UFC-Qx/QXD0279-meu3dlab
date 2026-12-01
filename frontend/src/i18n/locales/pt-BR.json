@@ -63,6 +63,19 @@
       "submitting": "Entrando…",
       "noAccount": "Não tem conta?",
       "register": "Cadastre-se"
+    },
+    "register": {
+      "title": "Criar conta",
+      "username": "Nome de usuário",
+      "email": "E-mail",
+      "password": "Senha",
+      "confirmPassword": "Confirme a senha",
+      "submit": "Criar conta",
+      "submitting": "Criando conta…",
+      "hasAccount": "Já tem conta?",
+      "login": "Entrar",
+      "success": "Conta criada. Bem-vindo!",
+      "conflict": "E-mail ou nome de usuário já em uso."
     }
   },
   "notFound": {
@@ -72,7 +85,6 @@
   "pages": {
     "printers": "Impressoras",
     "printerDetail": "Detalhes da impressora",
-    "register": "Criar conta",
     "myPrinters": "Minhas impressoras",
     "printerForm": "Impressora",
     "printerJobs": "Pedidos da impressora",
@@ -84,6 +96,8 @@
     "required": "Campo obrigatório",
     "minValue": "Deve ser no mínimo {limit}",
     "minLength": "Deve ter no mínimo {limit} caracteres",
-    "email": "E-mail inválido"
+    "email": "E-mail inválido",
+    "maxLength": "Deve ter no máximo {limit} caracteres",
+    "passwordMismatch": "As senhas não coincidem"
   }
 }

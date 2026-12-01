@@ -63,6 +63,19 @@
       "submitting": "Logging in…",
       "noAccount": "Don't have an account?",
       "register": "Sign up"
+    },
+    "register": {
+      "title": "Create account",
+      "username": "Username",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "hasAccount": "Already have an account?",
+      "login": "Log in",
+      "success": "Account created. Welcome!",
+      "conflict": "Email or username already in use."
     }
   },
   "notFound": {
@@ -72,7 +85,6 @@
   "pages": {
     "printers": "Printers",
     "printerDetail": "Printer details",
-    "register": "Create account",
     "myPrinters": "My printers",
     "printerForm": "Printer",
     "printerJobs": "Printer orders",
@@ -84,6 +96,8 @@
     "required": "Required field",
     "minValue": "Must be at least {limit}",
     "minLength": "Must have at least {limit} characters",
-    "email": "Invalid email"
+    "email": "Invalid email",
+    "maxLength": "Must be at most {limit} characters",
+    "passwordMismatch": "Passwords do not match"
   }
 }

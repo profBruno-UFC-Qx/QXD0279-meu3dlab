@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { computed, onBeforeMount } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
-import { useT } from '@/i18n'
-import { usePrinter } from '@/composables/usePrinter'
-import { useAuthStore } from '@/stores/authStore'
-import { formatDate, formatPrice } from '@/utils/format'
-import PrinterPhoto from '@/components/PrinterPhoto.vue'
-import LoadingSpinner from '@/components/LoadingSpinner.vue'
-import Alert from '@/components/Alert.vue'
+import { computed, onBeforeMount } from "vue";
+import { useI18n } from "vue-i18n";
+import { onBeforeRouteUpdate, useRoute, useRouter } from "vue-router";
+import { useT } from "@/i18n";
+import { usePrinter } from "@/composables/usePrinter";
+import { useAuthStore } from "@/stores/authStore";
+import { formatDate, formatPrice } from "@/utils/format";
+import PrinterPhoto from "@/components/PrinterPhoto.vue";
+import LoadingSpinner from "@/components/LoadingSpinner.vue";
+import Alert from "@/components/Alert.vue";
 
-const t = useT()
-const { locale } = useI18n()
-const route = useRoute()
-const router = useRouter()
-const authStore = useAuthStore()
-const { printer, loading, error, loadPrinter } = usePrinter()
+const t = useT();
+const { locale } = useI18n();
+const route = useRoute();
+const router = useRouter();
+const authStore = useAuthStore();
+const { printer, loading, error, loadPrinter } = usePrinter();
 
 /**
  * Goes back to wherever the user came from (list with its filters, my printers, ...).
@@ -23,23 +23,27 @@ const { printer, loading, error, loadPrinter } = usePrinter()
  * so it falls back to the printer list instead of leaving the app.
  */
 function goBack() {
-  if (window.history.state?.back) router.back()
-  else router.push({ name: 'printers' })
+  if (window.history.state?.back) router.back();
+  else router.push({ name: "printers" });
 }
 
-onBeforeMount(() => loadPrinter(String(route.params.id)))
+onBeforeMount(() => loadPrinter(String(route.params.id)));
 onBeforeRouteUpdate((to, from) => {
-  if (to.params.id !== from.params.id) loadPrinter(String(to.params.id))
-})
+  if (to.params.id !== from.params.id) loadPrinter(String(to.params.id));
+});
 
-const price = computed(() => (printer.value ? formatPrice(printer.value.price, locale.value) : ''))
+const price = computed(() =>
+  printer.value ? formatPrice(printer.value.price, locale.value) : "",
+);
 const listedOn = computed(() =>
-  printer.value ? formatDate(printer.value.createdAt, locale.value) : '',
-)
+  printer.value ? formatDate(printer.value.createdAt, locale.value) : "",
+);
 // The store has no user id yet; usernames are unique, so they identify the owner.
 const isOwner = computed(
-  () => authStore.isAuthenticated && authStore.username === printer.value?.owner.username,
-)
+  () =>
+    authStore.isAuthenticated &&
+    authStore.username === printer.value?.owner.username,
+);
 </script>
 
 <template>
@@ -70,31 +74,39 @@ const isOwner = computed(
               class="self-start"
               :color="printer.available ? 'positive' : 'grey-7'"
               :label="
-                printer.available ? t('printers.list.available') : t('printers.list.unavailable')
+                printer.available
+                  ? t('printers.list.available')
+                  : t('printers.list.unavailable')
               "
             />
-            <h1 class="text-h4 text-weight-bold q-mt-sm q-mb-none">{{ printer.name }}</h1>
+            <h1 class="text-h4 text-weight-bold q-mt-sm q-mb-none">
+              {{ printer.name }}
+            </h1>
             <div class="text-subtitle1 text-grey">{{ printer.model }}</div>
             <div class="text-h5 text-primary text-weight-bold q-my-md">
-              {{ t('printers.list.perHour', { price }) }}
+              {{ t("printers.list.perHour", { price }) }}
             </div>
             <div class="text-body2">
               <q-icon name="person" class="q-mr-xs" />
-              {{ t('printers.detail.offeredBy', { name: printer.owner.username }) }}
+              {{
+                t("printers.detail.offeredBy", { name: printer.owner.username })
+              }}
             </div>
             <div class="text-body2 text-grey q-mb-md">
               <q-icon name="event" class="q-mr-xs" />
-              {{ t('printers.detail.listedOn', { date: listedOn }) }}
+              {{ t("printers.detail.listedOn", { date: listedOn }) }}
             </div>
 
-            <div class="text-overline text-grey">{{ t('printers.detail.description') }}</div>
+            <div class="text-overline text-grey">
+              {{ t("printers.detail.description") }}
+            </div>
             <p class="text-body1 description">{{ printer.description }}</p>
 
             <q-space />
             <q-separator class="q-my-md" />
 
             <p v-if="isOwner" class="text-body2 text-grey q-mb-none">
-              {{ t('printers.detail.yours') }}
+              {{ t("printers.detail.yours") }}
             </p>
             <template v-else>
               <q-btn
@@ -115,7 +127,11 @@ const isOwner = computed(
                 class="self-start"
               />
               <p class="text-caption text-grey q-mt-sm q-mb-none">
-                {{ printer.available ? t('printers.detail.hireSoon') : t('printers.detail.busy') }}
+                {{
+                  printer.available
+                    ? t("printers.detail.hireSoon")
+                    : t("printers.detail.busy")
+                }}
               </p>
             </template>
           </div>

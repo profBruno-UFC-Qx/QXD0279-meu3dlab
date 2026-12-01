@@ -1,37 +1,43 @@
-import type { ValidationRule } from 'quasar'
-import { translate as t } from '@/i18n'
+import type { ValidationRule } from "quasar";
+import { translate as t } from "@/i18n";
 
 export const required: ValidationRule = (val) =>
-  (val !== null && val !== undefined && val !== '') || t('validation.required')
+  (val !== null && val !== undefined && val !== "") || t("validation.required");
 
 export const minValue =
   (limit: number): ValidationRule =>
   (val) =>
-    Number(val) >= limit || t('validation.minValue', { limit })
+    Number(val) >= limit || t("validation.minValue", { limit });
 
 export const minLength =
   (limit: number): ValidationRule =>
   (val) =>
-    (typeof val === 'string' && val.length >= limit) || t('validation.minLength', { limit })
+    (typeof val === "string" && val.length >= limit) ||
+    t("validation.minLength", { limit });
 
 export const maxLength =
   (limit: number): ValidationRule =>
   (val) =>
-    (typeof val === 'string' && val.length <= limit) || t('validation.maxLength', { limit })
+    (typeof val === "string" && val.length <= limit) ||
+    t("validation.maxLength", { limit });
 
 export const email: ValidationRule = (val) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || t('validation.email')
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || t("validation.email");
 
 /** True for an absolute http(s) URL. */
 export function isHttpUrl(value: unknown): boolean {
   try {
-    const { protocol } = new URL(String(value))
-    return protocol === 'http:' || protocol === 'https:'
+    const { protocol } = new URL(String(value));
+    return protocol === "http:" || protocol === "https:";
   } catch {
-    return false
+    return false;
   }
 }
 
 /** Accepts an empty value (optional field) or an absolute http(s) URL. */
 export const url: ValidationRule = (val) =>
-  val === null || val === undefined || val === '' || isHttpUrl(val) || t('validation.url')
+  val === null ||
+  val === undefined ||
+  val === "" ||
+  isHttpUrl(val) ||
+  t("validation.url");

@@ -1,44 +1,51 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useQuasar, type ValidationRule } from 'quasar'
-import { useRouter } from 'vue-router'
-import { useT } from '@/i18n'
-import { ApiError } from '@/api/ApiError'
-import { useAuthStore } from '@/stores/authStore'
-import Alert from '@/components/Alert.vue'
-import { email as emailRule, maxLength, minLength, required } from '@/utils/validation'
+import { ref } from "vue";
+import { useQuasar, type ValidationRule } from "quasar";
+import { useRouter } from "vue-router";
+import { useT } from "@/i18n";
+import { ApiError } from "@/api/ApiError";
+import { useAuthStore } from "@/stores/authStore";
+import Alert from "@/components/Alert.vue";
+import {
+  email as emailRule,
+  maxLength,
+  minLength,
+  required,
+} from "@/utils/validation";
 
-const t = useT()
-const $q = useQuasar()
-const router = useRouter()
-const authStore = useAuthStore()
-const username = ref('')
-const email = ref('')
-const password = ref('')
-const confirmPassword = ref('')
-const error = ref('')
-const loading = ref(false)
-const showPassword = ref(false)
+const t = useT();
+const $q = useQuasar();
+const router = useRouter();
+const authStore = useAuthStore();
+const username = ref("");
+const email = ref("");
+const password = ref("");
+const confirmPassword = ref("");
+const error = ref("");
+const loading = ref(false);
+const showPassword = ref(false);
 
 const matchesPassword: ValidationRule = (val) =>
-  val === password.value || t('validation.passwordMismatch')
+  val === password.value || t("validation.passwordMismatch");
 
 async function submit() {
-  error.value = ''
-  loading.value = true
+  error.value = "";
+  loading.value = true;
   try {
     await authStore.register({
       username: username.value,
       email: email.value,
       password: password.value,
-    })
-    $q.notify({ type: 'positive', message: t('auth.register.success') })
-    router.push({ name: 'home' })
+    });
+    $q.notify({ type: "positive", message: t("auth.register.success") });
+    router.push({ name: "home" });
   } catch (e) {
     error.value =
-      e instanceof ApiError && e.status === 409 ? t('auth.register.conflict') : (e as Error).message
+      e instanceof ApiError && e.status === 409
+        ? t("auth.register.conflict")
+        : (e as Error).message;
   } finally {
-    loading.value = false
+    loading.value = false;
   }
 }
 </script>
@@ -48,11 +55,18 @@ async function submit() {
     <q-card flat bordered class="auth-card">
       <q-card-section class="text-center">
         <q-icon name="person_add" size="2.5em" color="primary" />
-        <h1 class="text-h5 q-mt-sm q-mb-none">{{ t('auth.register.title') }}</h1>
+        <h1 class="text-h5 q-mt-sm q-mb-none">
+          {{ t("auth.register.title") }}
+        </h1>
       </q-card-section>
 
       <q-card-section>
-        <Alert v-if="error" :message="error" class="q-mb-md" @dismiss="error = ''" />
+        <Alert
+          v-if="error"
+          :message="error"
+          class="q-mb-md"
+          @dismiss="error = ''"
+        />
         <q-form @submit="submit">
           <q-input
             v-model="username"
@@ -95,7 +109,9 @@ async function submit() {
                 dense
                 :icon="showPassword ? 'visibility_off' : 'visibility'"
                 :aria-label="
-                  showPassword ? t('auth.login.hidePassword') : t('auth.login.showPassword')
+                  showPassword
+                    ? t('auth.login.hidePassword')
+                    : t('auth.login.showPassword')
                 "
                 @click="showPassword = !showPassword"
               />
@@ -122,7 +138,7 @@ async function submit() {
           >
             <template #loading>
               <q-spinner class="on-left" />
-              {{ t('auth.register.submitting') }}
+              {{ t("auth.register.submitting") }}
             </template>
           </q-btn>
         </q-form>
@@ -131,7 +147,7 @@ async function submit() {
       <q-separator />
 
       <q-card-section class="text-center">
-        {{ t('auth.register.hasAccount') }}
+        {{ t("auth.register.hasAccount") }}
         <q-btn
           flat
           dense

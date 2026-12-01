@@ -1,44 +1,44 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useT } from '@/i18n'
-import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
-import { useAuthStore } from '@/stores/authStore'
-import Alert from '@/components/Alert.vue'
-import { email as emailRule, required } from '@/utils/validation'
+import { ref } from "vue";
+import { useT } from "@/i18n";
+import { useRoute, useRouter, type RouteLocationRaw } from "vue-router";
+import { useAuthStore } from "@/stores/authStore";
+import Alert from "@/components/Alert.vue";
+import { email as emailRule, required } from "@/utils/validation";
 
-const t = useT()
-const route = useRoute()
-const router = useRouter()
-const authStore = useAuthStore()
-const email = ref('')
-const password = ref('')
-const error = ref('')
-const loading = ref(false)
-const showPassword = ref(false)
+const t = useT();
+const route = useRoute();
+const router = useRouter();
+const authStore = useAuthStore();
+const email = ref("");
+const password = ref("");
+const error = ref("");
+const loading = ref(false);
+const showPassword = ref(false);
 
 function destination(): RouteLocationRaw {
-  const redirect = route.query.redirect
+  const redirect = route.query.redirect;
 
-  if (typeof redirect === 'string' && /^\/(?![/\\])/.test(redirect)) {
-    const { meta } = router.resolve(redirect)
+  if (typeof redirect === "string" && /^\/(?![/\\])/.test(redirect)) {
+    const { meta } = router.resolve(redirect);
     if (!meta.requiresAdmin || authStore.isAdmin) {
-      return redirect
+      return redirect;
     }
   }
 
-  return { name: 'home' }
+  return { name: "home" };
 }
 
 async function submit() {
-  error.value = ''
-  loading.value = true
+  error.value = "";
+  loading.value = true;
   try {
-    await authStore.login(email.value, password.value)
-    router.push(destination())
+    await authStore.login(email.value, password.value);
+    router.push(destination());
   } catch (e) {
-    error.value = (e as Error).message
+    error.value = (e as Error).message;
   } finally {
-    loading.value = false
+    loading.value = false;
   }
 }
 </script>
@@ -48,11 +48,16 @@ async function submit() {
     <q-card flat bordered class="auth-card">
       <q-card-section class="text-center">
         <q-icon name="lock" size="2.5em" color="primary" />
-        <h1 class="text-h5 q-mt-sm q-mb-none">{{ t('auth.login.title') }}</h1>
+        <h1 class="text-h5 q-mt-sm q-mb-none">{{ t("auth.login.title") }}</h1>
       </q-card-section>
 
       <q-card-section>
-        <Alert v-if="error" :message="error" class="q-mb-md" @dismiss="error = ''" />
+        <Alert
+          v-if="error"
+          :message="error"
+          class="q-mb-md"
+          @dismiss="error = ''"
+        />
         <q-form @submit="submit">
           <q-input
             v-model="email"
@@ -84,7 +89,9 @@ async function submit() {
                 dense
                 :icon="showPassword ? 'visibility_off' : 'visibility'"
                 :aria-label="
-                  showPassword ? t('auth.login.hidePassword') : t('auth.login.showPassword')
+                  showPassword
+                    ? t('auth.login.hidePassword')
+                    : t('auth.login.showPassword')
                 "
                 @click="showPassword = !showPassword"
               />
@@ -99,7 +106,7 @@ async function submit() {
           >
             <template #loading>
               <q-spinner class="on-left" />
-              {{ t('auth.login.submitting') }}
+              {{ t("auth.login.submitting") }}
             </template>
           </q-btn>
         </q-form>
@@ -108,7 +115,7 @@ async function submit() {
       <q-separator />
 
       <q-card-section class="text-center">
-        {{ t('auth.login.noAccount') }}
+        {{ t("auth.login.noAccount") }}
         <q-btn
           flat
           dense

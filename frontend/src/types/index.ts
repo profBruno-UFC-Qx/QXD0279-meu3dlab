@@ -1,79 +1,85 @@
-export type Role = 'user' | 'admin'
+export type Role = "user" | "admin";
 
 export type User = {
-  id: string
-  username: string
-  email: string
-  role: Role
-  createdAt: string
-}
+  id: string;
+  username: string;
+  email: string;
+  role: Role;
+  createdAt: string;
+};
 
 export type Printer = {
-  id: string
-  owner: Pick<User, 'id' | 'username'>
-  name: string
-  model: string
-  description: string
-  price: number
-  photoUrl: string | null
-  available: boolean
-  createdAt: string
-}
+  id: string;
+  owner: Pick<User, "id" | "username">;
+  name: string;
+  model: string;
+  description: string;
+  price: number;
+  photoUrl: string | null;
+  available: boolean;
+  createdAt: string;
+};
 
 /** Body of `POST /printers` and `PUT /printers/:id`. */
 export type PrinterInput = Pick<
   Printer,
-  'name' | 'model' | 'description' | 'price' | 'photoUrl' | 'available'
->
+  "name" | "model" | "description" | "price" | "photoUrl" | "available"
+>;
 
-export const PRINTER_SORTS = ['newest', 'price_asc', 'price_desc'] as const
+export const PRINTER_SORTS = ["newest", "price_asc", "price_desc"] as const;
 
-export type PrinterSort = (typeof PRINTER_SORTS)[number]
+export type PrinterSort = (typeof PRINTER_SORTS)[number];
 
 /** Query of `GET /printers`; omitted fields use the backend defaults. */
 export type PrinterQuery = {
-  page?: number
-  q?: string
-  available?: boolean
-  sort?: PrinterSort
-}
+  page?: number;
+  q?: string;
+  available?: boolean;
+  sort?: PrinterSort;
+};
 
-export const PRINT_JOB_STATUSES = ['pending', 'accepted', 'printing', 'done', 'rejected'] as const
+export const PRINT_JOB_STATUSES = [
+  "pending",
+  "accepted",
+  "printing",
+  "done",
+  "rejected",
+] as const;
 
-export type PrintJobStatus = (typeof PRINT_JOB_STATUSES)[number]
+export type PrintJobStatus = (typeof PRINT_JOB_STATUSES)[number];
 
 export type PrintJob = {
-  id: string
-  printer: Pick<Printer, 'id' | 'name'>
-  requester: Pick<User, 'id' | 'username'>
-  description: string
-  fileUrl: string | null
-  status: PrintJobStatus
-  createdAt: string
-}
+  id: string;
+  printer: Pick<Printer, "id" | "name">;
+  requester: Pick<User, "id" | "username">;
+  description: string;
+  fileUrl: string | null;
+  status: PrintJobStatus;
+  createdAt: string;
+};
 
 export type Paginated<T> = {
-  data: T[]
-  page: number
-  pageSize: number
-  total: number
-}
+  data: T[];
+  page: number;
+  pageSize: number;
+  total: number;
+};
 
 export type AuthResponse = {
-  token: string
-  user: User
-}
+  token: string;
+  user: User;
+};
 
 export type RegisterInput = {
-  username: string
-  email: string
-  password: string
-}
+  username: string;
+  email: string;
+  password: string;
+};
 
 export const AlertType = {
-  Danger: 'negative',
-  Warning: 'warning',
-  Success: 'positive',
-} as const
+  Danger: "negative",
+  Warning: "warning",
+  Success: "positive",
+} as const;
 
-export type AlertType = (typeof AlertType)[keyof typeof AlertType]
+export type AlertType = (typeof AlertType)[keyof typeof AlertType];

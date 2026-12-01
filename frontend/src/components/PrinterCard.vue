@@ -1,28 +1,35 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { RouterLink } from 'vue-router'
-import { useT } from '@/i18n'
-import type { Printer } from '@/types'
-import { formatPrice } from '@/utils/format'
-import PrinterPhoto from '@/components/PrinterPhoto.vue'
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import { RouterLink } from "vue-router";
+import { useT } from "@/i18n";
+import type { Printer } from "@/types";
+import { formatPrice } from "@/utils/format";
+import PrinterPhoto from "@/components/PrinterPhoto.vue";
 
-const props = defineProps<Printer>()
+const props = defineProps<Printer>();
 
-const t = useT()
-const { locale } = useI18n()
+const t = useT();
+const { locale } = useI18n();
 
-const price = computed(() => formatPrice(props.price, locale.value))
+const price = computed(() => formatPrice(props.price, locale.value));
 </script>
 
 <template>
-  <RouterLink :to="{ name: 'printer-detail', params: { id: props.id } }" class="card-link">
+  <RouterLink
+    :to="{ name: 'printer-detail', params: { id: props.id } }"
+    class="card-link"
+  >
     <q-card flat bordered class="full-height">
       <PrinterPhoto :photo-url="props.photoUrl" :name="props.name">
         <q-badge
           class="absolute-top-right q-ma-sm"
           :color="props.available ? 'positive' : 'grey-7'"
-          :label="props.available ? t('printers.list.available') : t('printers.list.unavailable')"
+          :label="
+            props.available
+              ? t('printers.list.available')
+              : t('printers.list.unavailable')
+          "
         />
       </PrinterPhoto>
 
@@ -30,10 +37,10 @@ const price = computed(() => formatPrice(props.price, locale.value))
         <div class="text-h6 ellipsis">{{ props.name }}</div>
         <div class="text-caption text-grey ellipsis">{{ props.model }}</div>
         <div class="text-caption ellipsis">
-          {{ t('printers.list.owner', { name: props.owner.username }) }}
+          {{ t("printers.list.owner", { name: props.owner.username }) }}
         </div>
         <div class="text-subtitle1 text-weight-bold text-primary q-mt-sm">
-          {{ t('printers.list.perHour', { price }) }}
+          {{ t("printers.list.perHour", { price }) }}
         </div>
       </q-card-section>
     </q-card>

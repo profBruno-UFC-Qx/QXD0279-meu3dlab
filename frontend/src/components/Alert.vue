@@ -1,23 +1,28 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useT } from '@/i18n'
-import { AlertType } from '@/types'
+import { computed } from "vue";
+import { useT } from "@/i18n";
+import { AlertType } from "@/types";
 
-const props = withDefaults(defineProps<{ message: string; type?: AlertType }>(), {
-  type: AlertType.Danger,
-})
+const props = withDefaults(
+  defineProps<{ message: string; type?: AlertType }>(),
+  {
+    type: AlertType.Danger,
+  },
+);
 
-const t = useT()
+const t = useT();
 
-const emit = defineEmits<{ (e: 'dismiss'): void }>()
+const emit = defineEmits<{ (e: "dismiss"): void }>();
 
 const icons: Record<AlertType, string> = {
-  [AlertType.Danger]: 'error',
-  [AlertType.Warning]: 'warning',
-  [AlertType.Success]: 'check_circle',
-}
-const icon = computed(() => icons[props.type])
-const ink = computed(() => (props.type === AlertType.Warning ? 'text-dark' : 'text-white'))
+  [AlertType.Danger]: "error",
+  [AlertType.Warning]: "warning",
+  [AlertType.Success]: "check_circle",
+};
+const icon = computed(() => icons[props.type]);
+const ink = computed(() =>
+  props.type === AlertType.Warning ? "text-dark" : "text-white",
+);
 </script>
 
 <template>

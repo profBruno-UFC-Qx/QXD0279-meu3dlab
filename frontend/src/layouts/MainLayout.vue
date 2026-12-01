@@ -1,42 +1,42 @@
 <script setup lang="ts">
-import { useRoute, useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
-import { availableLocales, setLocale, useT } from '@/i18n'
-import { useAuthStore } from '@/stores/authStore'
+import { useRoute, useRouter } from "vue-router";
+import { useI18n } from "vue-i18n";
+import { availableLocales, setLocale, useT } from "@/i18n";
+import { useAuthStore } from "@/stores/authStore";
 
-const t = useT()
-const { locale } = useI18n()
-const route = useRoute()
-const router = useRouter()
-const authStore = useAuthStore()
+const t = useT();
+const { locale } = useI18n();
+const route = useRoute();
+const router = useRouter();
+const authStore = useAuthStore();
 
 /** Route names owned by each top-bar entry, used to show which one is selected. */
 const NAV_SECTIONS = {
-  home: ['home'],
-  printers: ['printers', 'printer-detail'],
+  home: ["home"],
+  printers: ["printers", "printer-detail"],
   account: [
-    'profile',
-    'my-printers',
-    'printer-new',
-    'printer-edit',
-    'printer-jobs',
-    'my-jobs',
-    'admin',
-    'admin-users',
+    "profile",
+    "my-printers",
+    "printer-new",
+    "printer-edit",
+    "printer-jobs",
+    "my-jobs",
+    "admin",
+    "admin-users",
   ],
-  login: ['login', 'register'],
-} as const satisfies Record<string, readonly string[]>
+  login: ["login", "register"],
+} as const satisfies Record<string, readonly string[]>;
 
-type NavSection = keyof typeof NAV_SECTIONS
+type NavSection = keyof typeof NAV_SECTIONS;
 
 function isActive(section: NavSection): boolean {
-  const names: readonly string[] = NAV_SECTIONS[section]
-  return names.includes(String(route.name))
+  const names: readonly string[] = NAV_SECTIONS[section];
+  return names.includes(String(route.name));
 }
 
 function logout() {
-  authStore.logout()
-  router.push({ name: 'home' })
+  authStore.logout();
+  router.push({ name: "home" });
 }
 </script>
 
@@ -71,11 +71,18 @@ function logout() {
           flat
           round
           :icon="$q.dark.isActive ? 'light_mode' : 'dark_mode'"
-          :aria-label="$q.dark.isActive ? t('nav.useLightTheme') : t('nav.useDarkTheme')"
+          :aria-label="
+            $q.dark.isActive ? t('nav.useLightTheme') : t('nav.useDarkTheme')
+          "
           @click="$q.dark.toggle()"
         />
 
-        <q-btn-dropdown flat no-caps icon="translate" :aria-label="t('nav.language')">
+        <q-btn-dropdown
+          flat
+          no-caps
+          icon="translate"
+          :aria-label="t('nav.language')"
+        >
           <q-list>
             <q-item
               v-for="code in availableLocales"
@@ -107,7 +114,7 @@ function logout() {
               active-class="text-primary text-weight-bold"
             >
               <q-item-section avatar><q-icon name="person" /></q-item-section>
-              <q-item-section>{{ t('nav.profile') }}</q-item-section>
+              <q-item-section>{{ t("nav.profile") }}</q-item-section>
             </q-item>
             <q-item
               clickable
@@ -115,8 +122,10 @@ function logout() {
               :to="{ name: 'my-jobs' }"
               active-class="text-primary text-weight-bold"
             >
-              <q-item-section avatar><q-icon name="receipt_long" /></q-item-section>
-              <q-item-section>{{ t('nav.myJobs') }}</q-item-section>
+              <q-item-section avatar
+                ><q-icon name="receipt_long"
+              /></q-item-section>
+              <q-item-section>{{ t("nav.myJobs") }}</q-item-section>
             </q-item>
             <q-item
               v-if="authStore.isAdmin"
@@ -125,13 +134,15 @@ function logout() {
               :to="{ name: 'admin' }"
               active-class="text-primary text-weight-bold"
             >
-              <q-item-section avatar><q-icon name="admin_panel_settings" /></q-item-section>
-              <q-item-section>{{ t('nav.admin') }}</q-item-section>
+              <q-item-section avatar
+                ><q-icon name="admin_panel_settings"
+              /></q-item-section>
+              <q-item-section>{{ t("nav.admin") }}</q-item-section>
             </q-item>
             <q-separator />
             <q-item clickable v-close-popup @click="logout">
               <q-item-section avatar><q-icon name="logout" /></q-item-section>
-              <q-item-section>{{ t('nav.logout') }}</q-item-section>
+              <q-item-section>{{ t("nav.logout") }}</q-item-section>
             </q-item>
           </q-list>
         </q-btn-dropdown>

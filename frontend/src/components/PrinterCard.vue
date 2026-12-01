@@ -5,6 +5,7 @@ import { RouterLink } from 'vue-router'
 import { useT } from '@/i18n'
 import type { Printer } from '@/types'
 import { formatPrice } from '@/utils/format'
+import PrinterPhoto from '@/components/PrinterPhoto.vue'
 
 const props = defineProps<Printer>()
 
@@ -17,26 +18,13 @@ const price = computed(() => formatPrice(props.price, locale.value))
 <template>
   <RouterLink :to="{ name: 'printer-detail', params: { id: props.id } }" class="card-link">
     <q-card flat bordered class="full-height">
-      <q-img v-if="props.photoUrl" :src="props.photoUrl" :alt="props.name" :ratio="4 / 3">
+      <PrinterPhoto :photo-url="props.photoUrl" :name="props.name">
         <q-badge
           class="absolute-top-right q-ma-sm"
           :color="props.available ? 'positive' : 'grey-7'"
           :label="props.available ? t('printers.list.available') : t('printers.list.unavailable')"
         />
-      </q-img>
-      <q-responsive v-else :ratio="4 / 3" class="bg-grey-3">
-        <div
-          class="fit flex flex-center relative-position"
-          :aria-label="t('printers.list.noPhoto')"
-        >
-          <q-icon name="print" size="4em" color="grey-6" />
-          <q-badge
-            class="absolute-top-right q-ma-sm"
-            :color="props.available ? 'positive' : 'grey-7'"
-            :label="props.available ? t('printers.list.available') : t('printers.list.unavailable')"
-          />
-        </div>
-      </q-responsive>
+      </PrinterPhoto>
 
       <q-card-section>
         <div class="text-h6 ellipsis">{{ props.name }}</div>

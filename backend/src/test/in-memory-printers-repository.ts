@@ -1,6 +1,7 @@
 import type { PrinterFilter } from '../modules/printers/printers.dto.ts'
 import type { NewPrinter, Printer } from '../modules/printers/printers.model.ts'
 import type { PrintersRepository } from '../modules/printers/printers.repository.ts'
+import { NotFoundError } from '../shared/errors/index.ts'
 import type { PageRequest, PageResult } from '../shared/types/paginated.ts'
 import { toSkipTake } from '../shared/utils/pagination.ts'
 import type { InMemoryUsersRepository } from './in-memory-users-repository.ts'
@@ -41,6 +42,12 @@ export class InMemoryPrintersRepository {
 
     const { skip, take } = toSkipTake(page)
     return { items: matches.slice(skip, skip + take), total: matches.length }
+  }
+
+  async findById(id: number): Promise<Printer> {
+    const printer = this.printers.find((candidate: Printer): boolean => candidate.id === id)
+    if (!printer) throw new NotFoundError('Printer not found')
+    return printer
   }
 
   async existsByOwnerAndName(ownerId: number, name: string): Promise<boolean> {

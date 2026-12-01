@@ -71,6 +71,23 @@ describe('printers module', (): void => {
     assert.deepEqual(names(busy.body), ['Resina'])
   })
 
+  it('returns one printer by id with only public owner fields', async (): Promise<void> => {
+    const res = await request(ctx.app).get('/printers/2')
+
+    assert.equal(res.status, 200)
+    assert.equal(res.body.name, 'Oficina')
+    assert.equal(res.body.price, 15)
+    assert.deepEqual(res.body.owner, { id: 1, username: 'owner' })
+  })
+
+  it('returns 404 for an unknown printer and 400 for an invalid id', async (): Promise<void> => {
+    const missing = await request(ctx.app).get('/printers/999')
+    assert.equal(missing.status, 404)
+    assert.equal(missing.body.message, 'Printer not found')
+
+    assert.equal((await request(ctx.app).get('/printers/abc')).status, 400)
+  })
+
   it('rejects an invalid query with 400', async (): Promise<void> => {
     assert.equal((await request(ctx.app).get('/printers?sort=cheapest')).status, 400)
     assert.equal((await request(ctx.app).get('/printers?page=0')).status, 400)

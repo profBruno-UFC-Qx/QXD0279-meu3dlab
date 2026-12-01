@@ -20,6 +20,12 @@ export type Printer = {
   createdAt: string
 }
 
+/** Body of `POST /printers` and `PUT /printers/:id`. */
+export type PrinterInput = Pick<
+  Printer,
+  'name' | 'model' | 'description' | 'price' | 'photoUrl' | 'available'
+>
+
 export const PRINTER_SORTS = ['newest', 'price_asc', 'price_desc'] as const
 
 export type PrinterSort = (typeof PRINTER_SORTS)[number]

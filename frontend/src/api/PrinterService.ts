@@ -1,5 +1,5 @@
 import { request } from '.'
-import type { Paginated, Printer, PrinterQuery } from '@/types'
+import type { Paginated, Printer, PrinterInput, PrinterQuery } from '@/types'
 
 function toSearchParams(query: PrinterQuery): string {
   const params = new URLSearchParams()
@@ -16,4 +16,16 @@ export const PrinterService = {
     request<Paginated<Printer>>(`/printers${toSearchParams(query)}`),
 
   findById: (id: string) => request<Printer>(`/printers/${id}`),
+
+  /** Printers of the logged-in user, newest first. */
+  findMine: (page = 1) =>
+    request<Paginated<Printer>>(`/me/printers${page > 1 ? `?page=${page}` : ''}`, { auth: true }),
+
+  create: (input: PrinterInput) =>
+    request<Printer>('/printers', { method: 'POST', body: JSON.stringify(input), auth: true }),
+
+  update: (id: string, input: PrinterInput) =>
+    request<Printer>(`/printers/${id}`, { method: 'PUT', body: JSON.stringify(input), auth: true }),
+
+  deleteById: (id: string) => request<null>(`/printers/${id}`, { method: 'DELETE', auth: true }),
 }

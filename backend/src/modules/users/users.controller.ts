@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express'
 import { HTTP_STATUS } from '../../shared/constants/http-status.ts'
-import { PageQueryDto, UserParamsDto, toUserResponse } from './users.dto.ts'
+import { PageQueryDto } from '../../shared/dto/page-query.dto.ts'
+import { UserParamsDto, toUserResponse } from './users.dto.ts'
 import type { UsersService } from './users.service.ts'
 
 export class UsersController {

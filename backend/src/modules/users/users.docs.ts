@@ -1,6 +1,7 @@
 import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi'
 import { BEARER_AUTH, errorResponse } from '../../shared/docs/registry.ts'
-import { PageQueryDto, PaginatedUsersResponseDto, UserParamsDto, UserResponseDto } from './users.dto.ts'
+import { PageQueryDto } from '../../shared/dto/page-query.dto.ts'
+import { PaginatedUsersResponseDto, UserParamsDto, UserResponseDto } from './users.dto.ts'
 
 export function registerUsersDocs(registry: OpenAPIRegistry): void {
   registry.registerPath({

@@ -1,4 +1,3 @@
-import { PAGINATION } from '../../shared/constants/pagination.ts'
 import { ROLES } from '../../shared/constants/roles.ts'
 import { z } from '../../shared/docs/zod.ts'
 import type { User } from './users.model.ts'
@@ -20,18 +19,6 @@ export const UserParamsDto = z.object({
 })
 
 export type UserParams = z.infer<typeof UserParamsDto>
-
-export const PageQueryDto = z.object({
-  page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  pageSize: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_PAGE_SIZE)
-    .default(PAGINATION.DEFAULT_PAGE_SIZE),
-})
-
-export type PageQuery = z.infer<typeof PageQueryDto>
 
 export const PaginatedUsersResponseDto = z
   .object({

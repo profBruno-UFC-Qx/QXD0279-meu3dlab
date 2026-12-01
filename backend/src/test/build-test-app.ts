@@ -1,0 +1,26 @@
+import type { Express } from 'express'
+import { createApp } from '../app.ts'
+import { buildContainer } from '../container.ts'
+import type { Env } from '../shared/config/env.ts'
+import { InMemoryUsersRepository } from './in-memory-users-repository.ts'
+
+export const testEnv: Env = {
+  NODE_ENV: 'test',
+  PORT: 0,
+  DATABASE_URL: 'postgresql://unused:unused@localhost:5432/unused',
+  JWT_SECRET: 'test-secret-test-secret-test-secret!',
+  JWT_EXPIRES_IN: '1h',
+  FRONTEND_ORIGIN: 'http://localhost:5173',
+}
+
+export type TestApp = {
+  app: Express
+  usersRepository: InMemoryUsersRepository
+}
+
+/** The real app wired with in-memory repositories: no database, no `listen`. */
+export function buildTestApp(): TestApp {
+  const usersRepository = new InMemoryUsersRepository()
+  const container = buildContainer(testEnv, { usersRepository: usersRepository.asUsersRepository() })
+  return { app: createApp(container), usersRepository }
+}

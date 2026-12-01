@@ -20,6 +20,18 @@ export type Printer = {
   createdAt: string
 }
 
+export const PRINTER_SORTS = ['newest', 'price_asc', 'price_desc'] as const
+
+export type PrinterSort = (typeof PRINTER_SORTS)[number]
+
+/** Query of `GET /printers`; omitted fields use the backend defaults. */
+export type PrinterQuery = {
+  page?: number
+  q?: string
+  available?: boolean
+  sort?: PrinterSort
+}
+
 export const PRINT_JOB_STATUSES = ['pending', 'accepted', 'printing', 'done', 'rejected'] as const
 
 export type PrintJobStatus = (typeof PRINT_JOB_STATUSES)[number]

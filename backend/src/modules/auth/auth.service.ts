@@ -15,11 +15,19 @@ export class AuthService {
   private readonly usersRepository: UsersRepository
   private readonly passwordHasher: PasswordHasher
   private readonly jwtService: JwtService
+  /** Emails that may never log in (the dev users, in production). */
+  private readonly blockedLoginEmails: readonly string[]
 
-  constructor(usersRepository: UsersRepository, passwordHasher: PasswordHasher, jwtService: JwtService) {
+  constructor(
+    usersRepository: UsersRepository,
+    passwordHasher: PasswordHasher,
+    jwtService: JwtService,
+    blockedLoginEmails: readonly string[],
+  ) {
     this.usersRepository = usersRepository
     this.passwordHasher = passwordHasher
     this.jwtService = jwtService
+    this.blockedLoginEmails = blockedLoginEmails.map((email: string): string => email.toLowerCase())
   }
 
   async register(input: RegisterInput): Promise<AuthSession> {
@@ -41,6 +49,11 @@ export class AuthService {
   }
 
   async login(input: LoginInput): Promise<AuthSession> {
+    // Same error as a wrong password, so it doesn't reveal that the account exists.
+    if (this.blockedLoginEmails.includes(input.email.toLowerCase())) {
+      throw new UnauthorizedError('Invalid email or password')
+    }
+
     const user = await this.findUserForLogin(input.email)
     const valid = await this.passwordHasher.compare(input.password, user.passwordHash)
 

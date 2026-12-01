@@ -19,8 +19,8 @@ export type TestApp = {
 }
 
 /** The real app wired with in-memory repositories: no database, no `listen`. */
-export function buildTestApp(): TestApp {
+export function buildTestApp(envOverrides: Partial<Env> = {}): TestApp {
   const usersRepository = new InMemoryUsersRepository()
-  const container = buildContainer(testEnv, { usersRepository: usersRepository.asUsersRepository() })
+  const container = buildContainer({ ...testEnv, ...envOverrides }, { usersRepository: usersRepository.asUsersRepository() })
   return { app: createApp(container), usersRepository }
 }

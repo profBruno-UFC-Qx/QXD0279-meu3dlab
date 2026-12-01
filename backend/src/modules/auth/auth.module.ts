@@ -16,8 +16,14 @@ export function createAuthModule(deps: {
   passwordHasher: PasswordHasher
   jwtService: JwtService
   authenticate: RequestHandler
+  blockedLoginEmails: readonly string[]
 }): AuthModule {
-  const service = new AuthService(deps.usersRepository, deps.passwordHasher, deps.jwtService)
+  const service = new AuthService(
+    deps.usersRepository,
+    deps.passwordHasher,
+    deps.jwtService,
+    deps.blockedLoginEmails,
+  )
   const controller = new AuthController(service)
   return { service, router: createAuthRouter(controller, deps.authenticate) }
 }

@@ -1,5 +1,6 @@
 import type { RequestHandler, Router } from 'express'
 import type { DataSource } from 'typeorm'
+import { DEV_USER_EMAILS } from './database/seeds/dev-users.ts'
 import { createAuthModule } from './modules/auth/auth.module.ts'
 import { UserSchema } from './modules/users/users.model.ts'
 import { createUsersModule } from './modules/users/users.module.ts'
@@ -36,6 +37,8 @@ export function buildContainer(env: Env, repositories: Repositories): Container 
     passwordHasher,
     jwtService,
     authenticate,
+    // Dev users (see `npm run seed`) can never log in in production.
+    blockedLoginEmails: env.NODE_ENV === 'production' ? DEV_USER_EMAILS : [],
   })
   const users = createUsersModule({ usersRepository: repositories.usersRepository, authenticate })
 

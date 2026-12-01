@@ -12,6 +12,7 @@ export const testEnv: Env = {
   JWT_SECRET: 'test-secret-test-secret-test-secret!',
   JWT_EXPIRES_IN: '1h',
   FRONTEND_ORIGIN: 'http://localhost:5173',
+  LOG_LEVEL: 'silent',
 }
 
 export type TestApp = {

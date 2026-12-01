@@ -89,4 +89,20 @@ export function registerPrintersDocs(registry: OpenAPIRegistry): void {
       409: errorResponse('The user already has a printer with this name'),
     },
   })
+
+  registry.registerPath({
+    method: 'delete',
+    path: '/printers/{id}',
+    tags: ['Printers'],
+    summary: 'Delete a printer (owner only); it is soft-deleted and disappears from every listing',
+    security: [{ [BEARER_AUTH]: [] }],
+    request: { params: PrinterParamsDto },
+    responses: {
+      204: { description: 'Printer deleted' },
+      400: errorResponse('Invalid id'),
+      401: errorResponse('Not authenticated'),
+      403: errorResponse('Not the owner'),
+      404: errorResponse('Printer not found'),
+    },
+  })
 }

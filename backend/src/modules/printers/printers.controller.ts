@@ -47,4 +47,10 @@ export class PrintersController {
     const printer = await this.printersService.update(id, getAuthUser(req), input)
     res.status(HTTP_STATUS.OK).json(toPrinterResponse(printer))
   }
+
+  remove = async (req: Request, res: Response): Promise<void> => {
+    const { id } = PrinterParamsDto.parse(req.params)
+    await this.printersService.remove(id, getAuthUser(req))
+    res.status(HTTP_STATUS.NO_CONTENT).end()
+  }
 }

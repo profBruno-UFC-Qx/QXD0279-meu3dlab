@@ -77,6 +77,11 @@ export class PrintersRepository {
     return this.findById(id)
   }
 
+  /** Sets `deleted_at`; the row stays but every query above stops returning it. */
+  async softDelete(id: string): Promise<void> {
+    await this.repository.softDelete({ id })
+  }
+
   private applySort(query: SelectQueryBuilder<Printer>, sort: PrinterFilter['sort']): void {
     switch (sort) {
       case 'price_asc':

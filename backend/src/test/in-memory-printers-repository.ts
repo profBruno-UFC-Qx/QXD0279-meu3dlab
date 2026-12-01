@@ -18,7 +18,7 @@ export class InMemoryPrintersRepository {
 
   async findAll(filter: PrinterFilter, page: PageRequest): Promise<PageResult<Printer>> {
     const q = filter.q?.toLowerCase()
-    const matches = this.printers
+    const matches = this.live()
       .filter(
         (printer: Printer): boolean =>
           q === undefined ||
@@ -49,7 +49,7 @@ export class InMemoryPrintersRepository {
   }
 
   async findAllByOwner(ownerId: string, page: PageRequest): Promise<PageResult<Printer>> {
-    const mine = this.printers
+    const mine = this.live()
       .filter((printer: Printer): boolean => printer.ownerId === ownerId)
       .reverse()
     const { skip, take } = toSkipTake(page)
@@ -57,13 +57,13 @@ export class InMemoryPrintersRepository {
   }
 
   async findById(id: string): Promise<Printer> {
-    const printer = this.printers.find((candidate: Printer): boolean => candidate.id === id)
+    const printer = this.live().find((candidate: Printer): boolean => candidate.id === id)
     if (!printer) throw new NotFoundError('Printer not found')
     return printer
   }
 
   async existsByOwnerAndName(ownerId: string, name: string): Promise<boolean> {
-    return this.printers.some(
+    return this.live().some(
       (printer: Printer): boolean => printer.ownerId === ownerId && printer.name === name,
     )
   }
@@ -79,6 +79,16 @@ export class InMemoryPrintersRepository {
     const printer = await this.findById(id)
     Object.assign(printer, changes)
     return printer
+  }
+
+  async softDelete(id: string): Promise<void> {
+    const printer = await this.findById(id)
+    printer.deletedAt = new Date()
+  }
+
+  /** Rows not soft-deleted, like TypeORM does for entities with a `deleteDate` column. */
+  private live(): Printer[] {
+    return this.printers.filter((printer: Printer): boolean => printer.deletedAt === null)
   }
 
   /** No interfaces yet, so the fake is handed to the container through a cast. */

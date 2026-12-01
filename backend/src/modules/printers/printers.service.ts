@@ -41,6 +41,12 @@ export class PrintersService {
     return this.printersRepository.update(id, input)
   }
 
+  async remove(id: string, user: AuthUser): Promise<void> {
+    const printer = await this.printersRepository.findById(id)
+    this.assertOwner(printer, user)
+    await this.printersRepository.softDelete(id)
+  }
+
   /** Only the owner can change or delete a printer. */
   private assertOwner(printer: Printer, user: AuthUser): void {
     if (printer.ownerId !== user.id) {

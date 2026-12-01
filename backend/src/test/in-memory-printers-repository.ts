@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type { PrinterFilter } from '../modules/printers/printers.dto.ts'
 import type { NewPrinter, Printer } from '../modules/printers/printers.model.ts'
 import type { PrintersRepository } from '../modules/printers/printers.repository.ts'
@@ -9,7 +10,6 @@ import type { InMemoryUsersRepository } from './in-memory-users-repository.ts'
 /** Test double with the same public methods as `PrintersRepository`, backed by an array. */
 export class InMemoryPrintersRepository {
   readonly printers: Printer[] = []
-  private nextId: number = 1
   private readonly usersRepository: InMemoryUsersRepository
 
   constructor(usersRepository: InMemoryUsersRepository) {
@@ -32,11 +32,15 @@ export class InMemoryPrintersRepository {
       .sort((a: Printer, b: Printer): number => {
         switch (filter.sort) {
           case 'price_asc':
-            return a.price - b.price || a.id - b.id
+            return a.price - b.price || a.id.localeCompare(b.id)
           case 'price_desc':
-            return b.price - a.price || a.id - b.id
+            return b.price - a.price || a.id.localeCompare(b.id)
           case 'newest':
-            return b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id
+            // Rows created in the same millisecond: the later insert is the newer one.
+            return (
+              b.createdAt.getTime() - a.createdAt.getTime() ||
+              this.printers.indexOf(b) - this.printers.indexOf(a)
+            )
         }
       })
 
@@ -44,13 +48,13 @@ export class InMemoryPrintersRepository {
     return { items: matches.slice(skip, skip + take), total: matches.length }
   }
 
-  async findById(id: number): Promise<Printer> {
+  async findById(id: string): Promise<Printer> {
     const printer = this.printers.find((candidate: Printer): boolean => candidate.id === id)
     if (!printer) throw new NotFoundError('Printer not found')
     return printer
   }
 
-  async existsByOwnerAndName(ownerId: number, name: string): Promise<boolean> {
+  async existsByOwnerAndName(ownerId: string, name: string): Promise<boolean> {
     return this.printers.some(
       (printer: Printer): boolean => printer.ownerId === ownerId && printer.name === name,
     )
@@ -58,7 +62,7 @@ export class InMemoryPrintersRepository {
 
   async create(input: NewPrinter): Promise<Printer> {
     const owner = await this.usersRepository.findById(input.ownerId)
-    const printer: Printer = { ...input, owner, id: this.nextId++, createdAt: new Date() }
+    const printer: Printer = { ...input, owner, id: randomUUID(), createdAt: new Date() }
     this.printers.push(printer)
     return printer
   }

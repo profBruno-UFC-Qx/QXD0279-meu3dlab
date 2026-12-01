@@ -38,7 +38,7 @@ export class PrintersRepository {
   }
 
   /** Throws `NotFoundError` when no printer has this id. */
-  async findById(id: number): Promise<Printer> {
+  async findById(id: string): Promise<Printer> {
     const printer = await this.repository
       .createQueryBuilder('printer')
       .innerJoinAndSelect('printer.owner', 'owner')
@@ -48,7 +48,7 @@ export class PrintersRepository {
     return printer
   }
 
-  existsByOwnerAndName(ownerId: number, name: string): Promise<boolean> {
+  existsByOwnerAndName(ownerId: string, name: string): Promise<boolean> {
     return this.repository.existsBy({ ownerId, name })
   }
 

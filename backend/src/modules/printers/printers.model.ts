@@ -2,8 +2,8 @@ import { EntitySchema, type ValueTransformer } from 'typeorm'
 import type { User } from '../users/users.model.ts'
 
 export type Printer = {
-  id: number
-  ownerId: number
+  id: string
+  ownerId: string
   owner: User
   name: string
   model: string
@@ -31,8 +31,8 @@ export const PrinterSchema = new EntitySchema<Printer>({
   name: 'Printer',
   tableName: 'printers',
   columns: {
-    id: { type: Number, primary: true, generated: 'increment' },
-    ownerId: { type: Number, name: 'owner_id' },
+    id: { type: 'uuid', primary: true, generated: 'uuid' },
+    ownerId: { type: 'uuid', name: 'owner_id' },
     name: { type: 'varchar', length: 100 },
     model: { type: 'varchar', length: 100 },
     description: { type: 'text' },

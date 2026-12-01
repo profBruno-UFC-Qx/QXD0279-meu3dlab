@@ -13,14 +13,14 @@ export class UsersRepository {
 
   async findAll(page: PageRequest): Promise<PageResult<User>> {
     const [items, total] = await this.repository.findAndCount({
-      order: { id: 'ASC' },
+      order: { createdAt: 'ASC', id: 'ASC' },
       ...toSkipTake(page),
     })
     return { items, total }
   }
 
   /** Throws `NotFoundError` when no user has this id. */
-  async findById(id: number): Promise<User> {
+  async findById(id: string): Promise<User> {
     const user = await this.repository.findOneBy({ id })
     if (!user) throw new NotFoundError('User not found')
     return user

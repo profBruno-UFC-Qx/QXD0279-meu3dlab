@@ -64,7 +64,7 @@ export class AuthService {
     return this.createSession(user)
   }
 
-  me(userId: number): Promise<User> {
+  me(userId: string): Promise<User> {
     return this.usersRepository.findById(userId)
   }
 

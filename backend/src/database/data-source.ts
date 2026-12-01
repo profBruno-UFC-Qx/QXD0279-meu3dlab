@@ -2,8 +2,8 @@ import { DataSource } from 'typeorm'
 import { PrinterSchema } from '../modules/printers/printers.model.ts'
 import { UserSchema } from '../modules/users/users.model.ts'
 import type { Env } from '../shared/config/env.ts'
-import { CreateUsers1764532800000 } from './migrations/1764532800000-CreateUsers.ts'
-import { CreatePrinters1764547200000 } from './migrations/1764547200000-CreatePrinters.ts'
+import { CreateUsers1764633600000 } from './migrations/1764633600000-CreateUsers.ts'
+import { CreatePrinters1764633600001 } from './migrations/1764633600001-CreatePrinters.ts'
 
 export function createDataSource(env: Env): DataSource {
   return new DataSource({
@@ -12,7 +12,7 @@ export function createDataSource(env: Env): DataSource {
     // Supabase requires TLS.
     ssl: env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false },
     entities: [UserSchema, PrinterSchema],
-    migrations: [CreateUsers1764532800000, CreatePrinters1764547200000],
+    migrations: [CreateUsers1764633600000, CreatePrinters1764633600001],
     synchronize: false,
     logging: env.NODE_ENV === 'development' ? ['error', 'migration'] : ['error'],
   })

@@ -15,7 +15,7 @@ export class UsersService {
     return toPaginated(items, total, page)
   }
 
-  getById(id: number): Promise<User> {
+  getById(id: string): Promise<User> {
     return this.usersRepository.findById(id)
   }
 }

@@ -1,12 +1,12 @@
 import type { MigrationInterface, QueryRunner } from 'typeorm'
 
-export class CreateUsers1764532800000 implements MigrationInterface {
-  name = 'CreateUsers1764532800000'
+export class CreateUsers1764633600000 implements MigrationInterface {
+  name = 'CreateUsers1764633600000'
 
   async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
       CREATE TABLE "users" (
-        "id" SERIAL PRIMARY KEY,
+        "id" UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         "username" VARCHAR(50) NOT NULL UNIQUE,
         "email" VARCHAR(255) NOT NULL UNIQUE,
         "password_hash" VARCHAR(255) NOT NULL,

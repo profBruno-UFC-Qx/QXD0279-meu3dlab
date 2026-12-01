@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type { NewUser, User } from '../modules/users/users.model.ts'
 import type { UsersRepository } from '../modules/users/users.repository.ts'
 import { NotFoundError } from '../shared/errors/index.ts'
@@ -7,14 +8,13 @@ import { toSkipTake } from '../shared/utils/pagination.ts'
 /** Test double with the same public methods as `UsersRepository`, backed by an array. */
 export class InMemoryUsersRepository {
   readonly users: User[] = []
-  private nextId: number = 1
 
   async findAll(page: PageRequest): Promise<PageResult<User>> {
     const { skip, take } = toSkipTake(page)
     return { items: this.users.slice(skip, skip + take), total: this.users.length }
   }
 
-  async findById(id: number): Promise<User> {
+  async findById(id: string): Promise<User> {
     return this.findOrThrow((user: User): boolean => user.id === id)
   }
 
@@ -31,7 +31,7 @@ export class InMemoryUsersRepository {
   }
 
   async create(input: NewUser): Promise<User> {
-    const user: User = { ...input, id: this.nextId++, createdAt: new Date() }
+    const user: User = { ...input, id: randomUUID(), createdAt: new Date() }
     this.users.push(user)
     return user
   }

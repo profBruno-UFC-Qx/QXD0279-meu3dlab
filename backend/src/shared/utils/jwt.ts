@@ -5,7 +5,7 @@ import { UnauthorizedError } from '../errors/index.ts'
 import type { AuthUser } from '../types/auth-user.ts'
 
 const payloadSchema = z.object({
-  sub: z.coerce.number().int().positive(),
+  sub: z.uuid(),
   role: z.enum(ROLES),
 })
 
@@ -20,7 +20,7 @@ export class JwtService {
 
   sign(user: AuthUser): string {
     return jwt.sign({ role: user.role }, this.secret, {
-      subject: String(user.id),
+      subject: user.id,
       expiresIn: this.expiresIn,
     })
   }

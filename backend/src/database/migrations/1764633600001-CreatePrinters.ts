@@ -1,13 +1,13 @@
 import type { MigrationInterface, QueryRunner } from 'typeorm'
 
-export class CreatePrinters1764547200000 implements MigrationInterface {
-  name = 'CreatePrinters1764547200000'
+export class CreatePrinters1764633600001 implements MigrationInterface {
+  name = 'CreatePrinters1764633600001'
 
   async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
       CREATE TABLE "printers" (
-        "id" SERIAL PRIMARY KEY,
-        "owner_id" INTEGER NOT NULL REFERENCES "users" ("id") ON DELETE CASCADE,
+        "id" UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        "owner_id" UUID NOT NULL REFERENCES "users" ("id") ON DELETE CASCADE,
         "name" VARCHAR(100) NOT NULL,
         "model" VARCHAR(100) NOT NULL,
         "description" TEXT NOT NULL,

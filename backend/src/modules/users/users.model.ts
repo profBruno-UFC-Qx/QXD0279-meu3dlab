@@ -2,7 +2,7 @@ import { EntitySchema } from 'typeorm'
 import type { Role } from '../../shared/constants/roles.ts'
 
 export type User = {
-  id: number
+  id: string
   username: string
   email: string
   passwordHash: string
@@ -17,7 +17,7 @@ export const UserSchema = new EntitySchema<User>({
   name: 'User',
   tableName: 'users',
   columns: {
-    id: { type: Number, primary: true, generated: 'increment' },
+    id: { type: 'uuid', primary: true, generated: 'uuid' },
     username: { type: 'varchar', length: 50, unique: true },
     email: { type: 'varchar', length: 255, unique: true },
     passwordHash: { type: 'varchar', length: 255, name: 'password_hash' },

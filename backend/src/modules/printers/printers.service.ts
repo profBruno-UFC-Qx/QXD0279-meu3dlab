@@ -16,7 +16,7 @@ export class PrintersService {
     return toPaginated(items, total, page)
   }
 
-  getById(id: number): Promise<Printer> {
+  getById(id: string): Promise<Printer> {
     return this.printersRepository.findById(id)
   }
 }

@@ -4,7 +4,7 @@ import type { User } from './users.model.ts'
 
 export const UserResponseDto = z
   .object({
-    id: z.number().int(),
+    id: z.uuid(),
     username: z.string(),
     email: z.email(),
     role: z.enum(ROLES),
@@ -15,7 +15,7 @@ export const UserResponseDto = z
 export type UserResponse = z.infer<typeof UserResponseDto>
 
 export const UserParamsDto = z.object({
-  id: z.coerce.number().int().positive().openapi({ param: { name: 'id', in: 'path' } }),
+  id: z.uuidv4().openapi({ param: { name: 'id', in: 'path' } }),
 })
 
 export type UserParams = z.infer<typeof UserParamsDto>

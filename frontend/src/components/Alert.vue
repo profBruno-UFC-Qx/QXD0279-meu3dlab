@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useT } from '@/i18n'
 import { AlertType } from '@/types'
 
 const props = withDefaults(defineProps<{ message: string; type?: AlertType }>(), {
   type: AlertType.Danger,
 })
+
+const t = useT()
 
 const emit = defineEmits<{ (e: 'dismiss'): void }>()
 
@@ -34,7 +37,7 @@ const ink = computed(() => (props.type === AlertType.Warning ? 'text-dark' : 'te
       dense
       size="sm"
       icon="close"
-      aria-label="Fechar"
+      :aria-label="t('common.close')"
       class="absolute-top-right q-ma-xs"
       @click="emit('dismiss')"
     />

@@ -62,7 +62,7 @@ export class InMemoryPrintersRepository {
 
   async create(input: NewPrinter): Promise<Printer> {
     const owner = await this.usersRepository.findById(input.ownerId)
-    const printer: Printer = { ...input, owner, id: randomUUID(), createdAt: new Date() }
+    const printer: Printer = { ...input, owner, id: randomUUID(), createdAt: new Date(), deletedAt: null }
     this.printers.push(printer)
     return printer
   }

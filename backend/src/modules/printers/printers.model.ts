@@ -13,6 +13,8 @@ export type Printer = {
   photoUrl: string | null
   available: boolean
   createdAt: Date
+  /** Set when the owner deletes the printer (soft delete); TypeORM hides these rows. */
+  deletedAt: Date | null
 }
 
 /** Fields needed to insert a printer; the database fills `id` and `createdAt`. */
@@ -40,6 +42,7 @@ export const PrinterSchema = new EntitySchema<Printer>({
     photoUrl: { type: 'varchar', length: 500, name: 'photo_url', nullable: true },
     available: { type: Boolean, default: true },
     createdAt: { type: 'timestamptz', name: 'created_at', createDate: true },
+    deletedAt: { type: 'timestamptz', name: 'deleted_at', deleteDate: true, nullable: true },
   },
   relations: {
     owner: {

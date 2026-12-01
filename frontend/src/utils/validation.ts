@@ -14,5 +14,10 @@ export const minLength =
   (val) =>
     (typeof val === 'string' && val.length >= limit) || t('validation.minLength', { limit })
 
+export const maxLength =
+  (limit: number): ValidationRule =>
+  (val) =>
+    (typeof val === 'string' && val.length <= limit) || t('validation.maxLength', { limit })
+
 export const email: ValidationRule = (val) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || t('validation.email')

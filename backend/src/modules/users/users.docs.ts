@@ -1,0 +1,37 @@
+import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi'
+import { BEARER_AUTH, errorResponse } from '../../shared/docs/registry.ts'
+import { PageQueryDto, PaginatedUsersResponseDto, UserParamsDto, UserResponseDto } from './users.dto.ts'
+
+export function registerUsersDocs(registry: OpenAPIRegistry): void {
+  registry.registerPath({
+    method: 'get',
+    path: '/users',
+    tags: ['Users'],
+    summary: 'List users (admin)',
+    security: [{ [BEARER_AUTH]: [] }],
+    request: { query: PageQueryDto },
+    responses: {
+      200: {
+        description: 'Paginated users',
+        content: { 'application/json': { schema: PaginatedUsersResponseDto } },
+      },
+      401: errorResponse('Not authenticated'),
+      403: errorResponse('Not an admin'),
+    },
+  })
+
+  registry.registerPath({
+    method: 'get',
+    path: '/users/{id}',
+    tags: ['Users'],
+    summary: 'Get a user by id (admin)',
+    security: [{ [BEARER_AUTH]: [] }],
+    request: { params: UserParamsDto },
+    responses: {
+      200: { description: 'The user', content: { 'application/json': { schema: UserResponseDto } } },
+      401: errorResponse('Not authenticated'),
+      403: errorResponse('Not an admin'),
+      404: errorResponse('User not found'),
+    },
+  })
+}

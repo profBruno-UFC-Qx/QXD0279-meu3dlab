@@ -1,0 +1,27 @@
+import { EntitySchema } from 'typeorm'
+import type { Role } from '../../shared/constants/roles.ts'
+
+export type User = {
+  id: number
+  username: string
+  email: string
+  passwordHash: string
+  role: Role
+  createdAt: Date
+}
+
+/** Fields needed to insert a user; the database fills `id` and `createdAt`. */
+export type NewUser = Pick<User, 'username' | 'email' | 'passwordHash' | 'role'>
+
+export const UserSchema = new EntitySchema<User>({
+  name: 'User',
+  tableName: 'users',
+  columns: {
+    id: { type: Number, primary: true, generated: 'increment' },
+    username: { type: 'varchar', length: 50, unique: true },
+    email: { type: 'varchar', length: 255, unique: true },
+    passwordHash: { type: 'varchar', length: 255, name: 'password_hash' },
+    role: { type: 'varchar', length: 20, default: 'user' },
+    createdAt: { type: 'timestamptz', name: 'created_at', createDate: true },
+  },
+})

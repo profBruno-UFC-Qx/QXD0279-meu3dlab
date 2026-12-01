@@ -41,14 +41,14 @@
   },
   "nav": {
     "printers": "Impressoras",
-    "myPrinters": "Minhas impressoras",
     "myJobs": "Meus pedidos",
     "admin": "Administração",
     "login": "Entrar",
     "logout": "Sair",
     "useLightTheme": "Usar tema claro",
     "useDarkTheme": "Usar tema escuro",
-    "language": "Idioma"
+    "language": "Idioma",
+    "profile": "Meu perfil"
   },
   "languages": {
     "pt-BR": "Português (Brasil)",

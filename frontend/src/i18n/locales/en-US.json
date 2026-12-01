@@ -41,14 +41,14 @@
   },
   "nav": {
     "printers": "Printers",
-    "myPrinters": "My printers",
     "myJobs": "My orders",
     "admin": "Admin",
     "login": "Log in",
     "logout": "Log out",
     "useLightTheme": "Use light theme",
     "useDarkTheme": "Use dark theme",
-    "language": "Language"
+    "language": "Language",
+    "profile": "My profile"
   },
   "languages": {
     "pt-BR": "Português (Brasil)",

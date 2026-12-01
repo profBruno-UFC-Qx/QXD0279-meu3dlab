@@ -15,6 +15,7 @@ const NAV_SECTIONS = {
   home: ['home'],
   printers: ['printers', 'printer-detail'],
   account: [
+    'profile',
     'my-printers',
     'printer-new',
     'printer-edit',
@@ -102,11 +103,11 @@ function logout() {
             <q-item
               clickable
               v-close-popup
-              :to="{ name: 'my-printers' }"
+              :to="{ name: 'profile' }"
               active-class="text-primary text-weight-bold"
             >
-              <q-item-section avatar><q-icon name="print" /></q-item-section>
-              <q-item-section>{{ t('nav.myPrinters') }}</q-item-section>
+              <q-item-section avatar><q-icon name="person" /></q-item-section>
+              <q-item-section>{{ t('nav.profile') }}</q-item-section>
             </q-item>
             <q-item
               clickable

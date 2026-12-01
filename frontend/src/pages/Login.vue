@@ -60,6 +60,7 @@ async function submit() {
             type="email"
             :label="t('auth.login.email')"
             autocomplete="email"
+            lazy-rules
             :rules="[required, emailRule]"
             :disable="loading"
           >
@@ -71,6 +72,7 @@ async function submit() {
             :type="showPassword ? 'text' : 'password'"
             :label="t('auth.login.password')"
             autocomplete="current-password"
+            lazy-rules
             :rules="[required]"
             :disable="loading"
           >

@@ -1,13 +1,37 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { availableLocales, setLocale, useT } from '@/i18n'
 import { useAuthStore } from '@/stores/authStore'
 
 const t = useT()
 const { locale } = useI18n()
+const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
+
+/** Route names owned by each top-bar entry, used to show which one is selected. */
+const NAV_SECTIONS = {
+  home: ['home'],
+  printers: ['printers', 'printer-detail'],
+  account: [
+    'my-printers',
+    'printer-new',
+    'printer-edit',
+    'printer-jobs',
+    'my-jobs',
+    'admin',
+    'admin-users',
+  ],
+  login: ['login', 'register'],
+} as const satisfies Record<string, readonly string[]>
+
+type NavSection = keyof typeof NAV_SECTIONS
+
+function isActive(section: NavSection): boolean {
+  const names: readonly string[] = NAV_SECTIONS[section]
+  return names.includes(String(route.name))
+}
 
 function logout() {
   authStore.logout()
@@ -25,10 +49,20 @@ function logout() {
           icon="view_in_ar"
           :label="t('app.name')"
           class="text-weight-bold"
+          :class="{ 'nav-active': isActive('home') }"
+          :aria-current="isActive('home') ? 'page' : undefined"
           :to="{ name: 'home' }"
         />
 
-        <q-btn flat no-caps icon="print" :label="t('nav.printers')" :to="{ name: 'printers' }" />
+        <q-btn
+          flat
+          no-caps
+          icon="print"
+          :label="t('nav.printers')"
+          :class="{ 'nav-active': isActive('printers') }"
+          :aria-current="isActive('printers') ? 'page' : undefined"
+          :to="{ name: 'printers' }"
+        />
 
         <q-space />
 
@@ -61,17 +95,35 @@ function logout() {
           no-caps
           icon="account_circle"
           :label="authStore.username ?? ''"
+          :class="{ 'nav-active': isActive('account') }"
+          :aria-current="isActive('account') ? 'page' : undefined"
         >
           <q-list>
-            <q-item clickable v-close-popup :to="{ name: 'my-printers' }">
+            <q-item
+              clickable
+              v-close-popup
+              :to="{ name: 'my-printers' }"
+              active-class="text-primary text-weight-bold"
+            >
               <q-item-section avatar><q-icon name="print" /></q-item-section>
               <q-item-section>{{ t('nav.myPrinters') }}</q-item-section>
             </q-item>
-            <q-item clickable v-close-popup :to="{ name: 'my-jobs' }">
+            <q-item
+              clickable
+              v-close-popup
+              :to="{ name: 'my-jobs' }"
+              active-class="text-primary text-weight-bold"
+            >
               <q-item-section avatar><q-icon name="receipt_long" /></q-item-section>
               <q-item-section>{{ t('nav.myJobs') }}</q-item-section>
             </q-item>
-            <q-item v-if="authStore.isAdmin" clickable v-close-popup :to="{ name: 'admin' }">
+            <q-item
+              v-if="authStore.isAdmin"
+              clickable
+              v-close-popup
+              :to="{ name: 'admin' }"
+              active-class="text-primary text-weight-bold"
+            >
               <q-item-section avatar><q-icon name="admin_panel_settings" /></q-item-section>
               <q-item-section>{{ t('nav.admin') }}</q-item-section>
             </q-item>
@@ -82,7 +134,16 @@ function logout() {
             </q-item>
           </q-list>
         </q-btn-dropdown>
-        <q-btn v-else flat no-caps icon="login" :label="t('nav.login')" :to="{ name: 'login' }" />
+        <q-btn
+          v-else
+          flat
+          no-caps
+          icon="login"
+          :label="t('nav.login')"
+          :class="{ 'nav-active': isActive('login') }"
+          :aria-current="isActive('login') ? 'page' : undefined"
+          :to="{ name: 'login' }"
+        />
       </q-toolbar>
     </q-header>
 
@@ -101,5 +162,11 @@ function logout() {
   width: 100%;
   max-width: 1140px;
   margin: 0 auto;
+}
+
+/* Top-bar entry of the current page: tab-like underline (header is always bg-dark). */
+.nav-active {
+  box-shadow: inset 0 -3px 0 currentColor;
+  background: rgba(255, 255, 255, 0.12);
 }
 </style>

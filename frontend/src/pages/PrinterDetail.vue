@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeMount } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { onBeforeRouteUpdate, useRoute } from 'vue-router'
+import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 import { useT } from '@/i18n'
 import { usePrinter } from '@/composables/usePrinter'
 import { useAuthStore } from '@/stores/authStore'
@@ -13,8 +13,19 @@ import Alert from '@/components/Alert.vue'
 const t = useT()
 const { locale } = useI18n()
 const route = useRoute()
+const router = useRouter()
 const authStore = useAuthStore()
 const { printer, loading, error, loadPrinter } = usePrinter()
+
+/**
+ * Goes back to wherever the user came from (list with its filters, my printers, ...).
+ * When the page was opened directly (shared link, new tab) there is no in-app history,
+ * so it falls back to the printer list instead of leaving the app.
+ */
+function goBack() {
+  if (window.history.state?.back) router.back()
+  else router.push({ name: 'printers' })
+}
 
 onBeforeMount(() => loadPrinter(String(route.params.id)))
 onBeforeRouteUpdate((to, from) => {
@@ -39,8 +50,8 @@ const isOwner = computed(
       flat
       no-caps
       icon="arrow_back"
-      :label="t('printers.detail.back')"
-      :to="{ name: 'printers' }"
+      :label="t('common.back')"
+      @click="goBack"
       class="q-mb-md"
     />
     <q-card flat bordered>

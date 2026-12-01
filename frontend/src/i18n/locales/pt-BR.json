@@ -35,7 +35,8 @@
   "common": {
     "underConstruction": "Em construção.",
     "close": "Fechar",
-    "loading": "Carregando…"
+    "loading": "Carregando…",
+    "back": "Voltar"
   },
   "nav": {
     "printers": "Impressoras",
@@ -116,7 +117,6 @@
       "noPhoto": "Impressora sem foto"
     },
     "detail": {
-      "back": "Voltar para impressoras",
       "offeredBy": "Oferecida por {name}",
       "listedOn": "Cadastrada em {date}",
       "description": "Descrição",

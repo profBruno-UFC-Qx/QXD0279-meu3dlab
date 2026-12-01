@@ -35,7 +35,8 @@
   "common": {
     "underConstruction": "Under construction.",
     "close": "Close",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "back": "Back"
   },
   "nav": {
     "printers": "Printers",
@@ -116,7 +117,6 @@
       "noPhoto": "Printer without a photo"
     },
     "detail": {
-      "back": "Back to printers",
       "offeredBy": "Offered by {name}",
       "listedOn": "Listed on {date}",
       "description": "Description",

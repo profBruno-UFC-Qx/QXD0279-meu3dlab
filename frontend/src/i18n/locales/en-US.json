@@ -1,6 +1,36 @@
 {
   "app": {
-    "name": "Meu 3D Lab"
+    "name": "My 3D Lab"
+  },
+  "home": {
+    "title": "My 3D Lab",
+    "tagline": "On-demand 3D printing, on printers owned by people near you.",
+    "intro": "My 3D Lab is a hub that connects people who own a 3D printer and want to rent out its hours with people who need a part printed but don't own a printer. Owners earn from the time their printer would sit idle; clients get their print without buying a machine.",
+    "howItWorks": "How it works",
+    "steps": {
+      "browse": {
+        "title": "Find a printer",
+        "text": "Browse the available printers and compare their hourly prices."
+      },
+      "contact": {
+        "title": "Talk to the owner",
+        "text": "Choose a printer and get in touch with the person offering it."
+      },
+      "send": {
+        "title": "Send your file",
+        "text": "Upload the 3D model file you want printed."
+      },
+      "print": {
+        "title": "Get your part",
+        "text": "The owner prints your file and receives the agreed fee."
+      }
+    },
+    "ownerTitle": "Got an idle printer?",
+    "ownerText": "List it on My 3D Lab and earn per hour of use.",
+    "cta": {
+      "browse": "Browse printers",
+      "listPrinter": "List my printer"
+    }
   },
   "common": {
     "underConstruction": "Under construction.",
@@ -40,7 +70,6 @@
     "backHome": "Back to home"
   },
   "pages": {
-    "home": "Meu 3D Lab",
     "printers": "Printers",
     "printerDetail": "Printer details",
     "register": "Create account",

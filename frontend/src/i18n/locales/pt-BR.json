@@ -2,6 +2,36 @@
   "app": {
     "name": "Meu 3D Lab"
   },
+  "home": {
+    "title": "Meu 3D Lab",
+    "tagline": "Impressão 3D sob demanda, com a impressora de quem está perto de você.",
+    "intro": "O Meu 3D Lab é um ponto de encontro entre quem tem uma impressora 3D e quer alugar as horas dela e quem precisa imprimir uma peça mas não tem impressora. Quem tem impressora ganha com o tempo em que ela ficaria parada; quem precisa imprimir não tem que comprar uma máquina.",
+    "howItWorks": "Como funciona",
+    "steps": {
+      "browse": {
+        "title": "Encontre uma impressora",
+        "text": "Veja as impressoras disponíveis e compare os preços por hora."
+      },
+      "contact": {
+        "title": "Fale com o dono",
+        "text": "Escolha a impressora e entre em contato com quem a oferece."
+      },
+      "send": {
+        "title": "Envie seu arquivo",
+        "text": "Mande o arquivo do modelo 3D que você quer imprimir."
+      },
+      "print": {
+        "title": "Receba sua peça",
+        "text": "O dono imprime o seu arquivo e recebe o valor combinado."
+      }
+    },
+    "ownerTitle": "Tem uma impressora parada?",
+    "ownerText": "Cadastre-a no Meu 3D Lab e ganhe por hora de uso.",
+    "cta": {
+      "browse": "Ver impressoras",
+      "listPrinter": "Cadastrar minha impressora"
+    }
+  },
   "common": {
     "underConstruction": "Em construção.",
     "close": "Fechar",
@@ -40,7 +70,6 @@
     "backHome": "Voltar para o início"
   },
   "pages": {
-    "home": "Meu 3D Lab",
     "printers": "Impressoras",
     "printerDetail": "Detalhes da impressora",
     "register": "Criar conta",

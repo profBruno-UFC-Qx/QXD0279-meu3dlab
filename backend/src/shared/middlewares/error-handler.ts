@@ -6,7 +6,7 @@ import { AppError } from '../errors/index.ts'
 /** Last middleware: turns thrown errors into `{ message }` JSON responses. */
 export const errorHandler: ErrorRequestHandler = (
   err: unknown,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction,
 ): void => {
@@ -26,6 +26,6 @@ export const errorHandler: ErrorRequestHandler = (
     return
   }
 
-  console.error(err)
+  req.log.error({ err }, 'Unhandled error')
   res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({ message: 'Internal server error' })
 }

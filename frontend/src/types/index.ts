@@ -1,7 +1,7 @@
 export type Role = 'user' | 'admin'
 
 export type User = {
-  id: number
+  id: string
   username: string
   email: string
   role: Role
@@ -9,7 +9,7 @@ export type User = {
 }
 
 export type Printer = {
-  id: number
+  id: string
   owner: Pick<User, 'id' | 'username'>
   name: string
   model: string
@@ -37,7 +37,7 @@ export const PRINT_JOB_STATUSES = ['pending', 'accepted', 'printing', 'done', 'r
 export type PrintJobStatus = (typeof PRINT_JOB_STATUSES)[number]
 
 export type PrintJob = {
-  id: number
+  id: string
   printer: Pick<Printer, 'id' | 'name'>
   requester: Pick<User, 'id' | 'username'>
   description: string

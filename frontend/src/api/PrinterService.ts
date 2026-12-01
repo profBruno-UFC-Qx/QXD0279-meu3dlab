@@ -15,5 +15,5 @@ export const PrinterService = {
   findAll: (query: PrinterQuery = {}) =>
     request<Paginated<Printer>>(`/printers${toSearchParams(query)}`),
 
-  findById: (id: number | string) => request<Printer>(`/printers/${id}`),
+  findById: (id: string) => request<Printer>(`/printers/${id}`),
 }

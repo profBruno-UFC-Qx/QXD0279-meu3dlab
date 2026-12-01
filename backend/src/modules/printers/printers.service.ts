@@ -1,4 +1,5 @@
-import { ConflictError } from '../../shared/errors/index.ts'
+import { ConflictError, ForbiddenError } from '../../shared/errors/index.ts'
+import type { AuthUser } from '../../shared/types/auth-user.ts'
 import type { PageRequest, Paginated } from '../../shared/types/paginated.ts'
 import { toPaginated } from '../../shared/utils/pagination.ts'
 import type { PrinterFilter, PrinterInput } from './printers.dto.ts'
@@ -31,6 +32,20 @@ export class PrintersService {
     const created = await this.printersRepository.create({ ...input, ownerId })
     // Reload so the response carries the owner relation.
     return this.printersRepository.findById(created.id)
+  }
+
+  async update(id: string, user: AuthUser, input: PrinterInput): Promise<Printer> {
+    const printer = await this.printersRepository.findById(id)
+    this.assertOwner(printer, user)
+    if (input.name !== printer.name) await this.assertNameFree(printer.ownerId, input.name)
+    return this.printersRepository.update(id, input)
+  }
+
+  /** Only the owner can change or delete a printer. */
+  private assertOwner(printer: Printer, user: AuthUser): void {
+    if (printer.ownerId !== user.id) {
+      throw new ForbiddenError('Only the owner can change this printer')
+    }
   }
 
   /** An owner can't have two printers with the same name. */

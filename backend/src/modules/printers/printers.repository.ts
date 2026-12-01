@@ -71,6 +71,12 @@ export class PrintersRepository {
     return this.repository.save(this.repository.create(input))
   }
 
+  /** Throws `NotFoundError` when no printer has this id. */
+  async update(id: string, changes: Partial<NewPrinter>): Promise<Printer> {
+    await this.repository.update({ id }, changes)
+    return this.findById(id)
+  }
+
   private applySort(query: SelectQueryBuilder<Printer>, sort: PrinterFilter['sort']): void {
     switch (sort) {
       case 'price_asc':

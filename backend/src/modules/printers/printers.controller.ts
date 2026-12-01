@@ -40,4 +40,11 @@ export class PrintersController {
     const printer = await this.printersService.create(getAuthUser(req).id, input)
     res.status(HTTP_STATUS.CREATED).json(toPrinterResponse(printer))
   }
+
+  update = async (req: Request, res: Response): Promise<void> => {
+    const { id } = PrinterParamsDto.parse(req.params)
+    const input = PrinterInputDto.parse(req.body)
+    const printer = await this.printersService.update(id, getAuthUser(req), input)
+    res.status(HTTP_STATUS.OK).json(toPrinterResponse(printer))
+  }
 }

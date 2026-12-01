@@ -69,4 +69,24 @@ export function registerPrintersDocs(registry: OpenAPIRegistry): void {
       409: errorResponse('The user already has a printer with this name'),
     },
   })
+
+  registry.registerPath({
+    method: 'put',
+    path: '/printers/{id}',
+    tags: ['Printers'],
+    summary: 'Replace a printer (owner only)',
+    security: [{ [BEARER_AUTH]: [] }],
+    request: {
+      params: PrinterParamsDto,
+      body: { content: { 'application/json': { schema: PrinterInputDto } } },
+    },
+    responses: {
+      200: { description: 'The updated printer', content: { 'application/json': { schema: PrinterResponseDto } } },
+      400: errorResponse('Invalid id or body'),
+      401: errorResponse('Not authenticated'),
+      403: errorResponse('Not the owner'),
+      404: errorResponse('Printer not found'),
+      409: errorResponse('The user already has a printer with this name'),
+    },
+  })
 }

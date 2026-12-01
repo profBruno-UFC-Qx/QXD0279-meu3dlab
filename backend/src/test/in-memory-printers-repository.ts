@@ -75,6 +75,12 @@ export class InMemoryPrintersRepository {
     return printer
   }
 
+  async update(id: string, changes: Partial<NewPrinter>): Promise<Printer> {
+    const printer = await this.findById(id)
+    Object.assign(printer, changes)
+    return printer
+  }
+
   /** No interfaces yet, so the fake is handed to the container through a cast. */
   asPrintersRepository(): PrintersRepository {
     return this as unknown as PrintersRepository

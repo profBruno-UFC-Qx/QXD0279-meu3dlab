@@ -1,25 +1,34 @@
-import { z } from '../../shared/docs/zod.ts'
-import { PageQueryDto } from '../../shared/dto/page-query.dto.ts'
-import { paginatedResponseDto } from '../../shared/dto/paginated-response.dto.ts'
-import type { Printer } from './printers.model.ts'
+import { z } from "../../shared/docs/zod.ts";
+import { PageQueryDto } from "../../shared/dto/page-query.dto.ts";
+import { paginatedResponseDto } from "../../shared/dto/paginated-response.dto.ts";
+import type { Printer } from "./printers.model.ts";
 
-export const PRINTER_SORTS = ['newest', 'price_asc', 'price_desc'] as const
+export const PRINTER_SORTS = ["newest", "price_asc", "price_desc"] as const;
 
-export type PrinterSort = (typeof PRINTER_SORTS)[number]
+export type PrinterSort = (typeof PRINTER_SORTS)[number];
 
 export const PrinterListQueryDto = PageQueryDto.extend({
-  q: z.string().trim().min(1).max(100).optional().openapi({ description: 'Matches name or model' }),
-  available: z.stringbool().optional().openapi({ description: 'Only available (true) or busy (false) printers' }),
-  sort: z.enum(PRINTER_SORTS).default('newest'),
-})
+  q: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .optional()
+    .openapi({ description: "Matches name or model" }),
+  available: z
+    .stringbool()
+    .optional()
+    .openapi({ description: "Only available (true) or busy (false) printers" }),
+  sort: z.enum(PRINTER_SORTS).default("newest"),
+});
 
-export type PrinterListQuery = z.infer<typeof PrinterListQueryDto>
+export type PrinterListQuery = z.infer<typeof PrinterListQueryDto>;
 
 export const PrinterParamsDto = z.object({
-  id: z.uuidv4().openapi({ param: { name: 'id', in: 'path' } }),
-})
+  id: z.uuidv4().openapi({ param: { name: "id", in: "path" } }),
+});
 
-export type PrinterParams = z.infer<typeof PrinterParamsDto>
+export type PrinterParams = z.infer<typeof PrinterParamsDto>;
 
 /** Body of `POST /printers` and `PUT /printers/:id` (full replace). */
 export const PrinterInputDto = z
@@ -27,16 +36,20 @@ export const PrinterInputDto = z
     name: z.string().trim().min(1).max(100),
     model: z.string().trim().min(1).max(100),
     description: z.string().trim().min(1).max(2000),
-    price: z.number().min(0).max(99_999_999.99).openapi({ description: 'Price per hour' }),
+    price: z
+      .number()
+      .min(0)
+      .max(99_999_999.99)
+      .openapi({ description: "Price per hour" }),
     photoUrl: z.url().max(500).nullable().default(null),
     available: z.boolean().default(true),
   })
-  .openapi('PrinterInput')
+  .openapi("PrinterInput");
 
-export type PrinterInput = z.infer<typeof PrinterInputDto>
+export type PrinterInput = z.infer<typeof PrinterInputDto>;
 
 /** Filters applied by `PrintersRepository.findAll`. */
-export type PrinterFilter = Pick<PrinterListQuery, 'q' | 'available' | 'sort'>
+export type PrinterFilter = Pick<PrinterListQuery, "q" | "available" | "sort">;
 
 export const PrinterResponseDto = z
   .object({
@@ -45,19 +58,19 @@ export const PrinterResponseDto = z
     name: z.string(),
     model: z.string(),
     description: z.string(),
-    price: z.number().openapi({ description: 'Price per hour' }),
+    price: z.number().openapi({ description: "Price per hour" }),
     photoUrl: z.string().nullable(),
     available: z.boolean(),
     createdAt: z.iso.datetime(),
   })
-  .openapi('Printer')
+  .openapi("Printer");
 
-export type PrinterResponse = z.infer<typeof PrinterResponseDto>
+export type PrinterResponse = z.infer<typeof PrinterResponseDto>;
 
 export const PaginatedPrintersResponseDto = paginatedResponseDto(
   PrinterResponseDto,
-  'PaginatedPrinters',
-)
+  "PaginatedPrinters",
+);
 
 /** Exposes only the owner's id and username, and serializes dates. */
 export function toPrinterResponse(printer: Printer): PrinterResponse {
@@ -71,5 +84,5 @@ export function toPrinterResponse(printer: Printer): PrinterResponse {
     photoUrl: printer.photoUrl,
     available: printer.available,
     createdAt: printer.createdAt.toISOString(),
-  }
+  };
 }

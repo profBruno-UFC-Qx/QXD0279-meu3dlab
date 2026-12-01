@@ -1,25 +1,27 @@
-import type { Request, Response } from 'express'
-import { HTTP_STATUS } from '../../shared/constants/http-status.ts'
-import { PageQueryDto } from '../../shared/dto/page-query.dto.ts'
-import { UserParamsDto, toUserResponse } from './users.dto.ts'
-import type { UsersService } from './users.service.ts'
+import type { Request, Response } from "express";
+import { HTTP_STATUS } from "../../shared/constants/http-status.ts";
+import { PageQueryDto } from "../../shared/dto/page-query.dto.ts";
+import { UserParamsDto, toUserResponse } from "./users.dto.ts";
+import type { UsersService } from "./users.service.ts";
 
 export class UsersController {
-  private readonly usersService: UsersService
+  private readonly usersService: UsersService;
 
   constructor(usersService: UsersService) {
-    this.usersService = usersService
+    this.usersService = usersService;
   }
 
   list = async (req: Request, res: Response): Promise<void> => {
-    const query = PageQueryDto.parse(req.query)
-    const result = await this.usersService.list(query)
-    res.status(HTTP_STATUS.OK).json({ ...result, data: result.data.map(toUserResponse) })
-  }
+    const query = PageQueryDto.parse(req.query);
+    const result = await this.usersService.list(query);
+    res
+      .status(HTTP_STATUS.OK)
+      .json({ ...result, data: result.data.map(toUserResponse) });
+  };
 
   getById = async (req: Request, res: Response): Promise<void> => {
-    const { id } = UserParamsDto.parse(req.params)
-    const user = await this.usersService.getById(id)
-    res.status(HTTP_STATUS.OK).json(toUserResponse(user))
-  }
+    const { id } = UserParamsDto.parse(req.params);
+    const user = await this.usersService.getById(id);
+    res.status(HTTP_STATUS.OK).json(toUserResponse(user));
+  };
 }

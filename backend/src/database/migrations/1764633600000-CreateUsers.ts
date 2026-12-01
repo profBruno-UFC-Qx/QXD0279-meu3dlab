@@ -1,7 +1,7 @@
-import type { MigrationInterface, QueryRunner } from 'typeorm'
+import type { MigrationInterface, QueryRunner } from "typeorm";
 
 export class CreateUsers1764633600000 implements MigrationInterface {
-  name = 'CreateUsers1764633600000'
+  name = "CreateUsers1764633600000";
 
   async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
@@ -13,10 +13,10 @@ export class CreateUsers1764633600000 implements MigrationInterface {
         "role" VARCHAR(20) NOT NULL DEFAULT 'user' CHECK ("role" IN ('user', 'admin')),
         "created_at" TIMESTAMPTZ NOT NULL DEFAULT now()
       )
-    `)
+    `);
   }
 
   async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.query(`DROP TABLE "users"`)
+    await queryRunner.query(`DROP TABLE "users"`);
   }
 }

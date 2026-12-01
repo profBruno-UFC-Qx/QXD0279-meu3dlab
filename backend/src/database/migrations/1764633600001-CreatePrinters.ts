@@ -1,7 +1,7 @@
-import type { MigrationInterface, QueryRunner } from 'typeorm'
+import type { MigrationInterface, QueryRunner } from "typeorm";
 
 export class CreatePrinters1764633600001 implements MigrationInterface {
-  name = 'CreatePrinters1764633600001'
+  name = "CreatePrinters1764633600001";
 
   async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
@@ -16,11 +16,13 @@ export class CreatePrinters1764633600001 implements MigrationInterface {
         "available" BOOLEAN NOT NULL DEFAULT true,
         "created_at" TIMESTAMPTZ NOT NULL DEFAULT now()
       )
-    `)
-    await queryRunner.query(`CREATE INDEX "idx_printers_owner_id" ON "printers" ("owner_id")`)
+    `);
+    await queryRunner.query(
+      `CREATE INDEX "idx_printers_owner_id" ON "printers" ("owner_id")`,
+    );
   }
 
   async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.query(`DROP TABLE "printers"`)
+    await queryRunner.query(`DROP TABLE "printers"`);
   }
 }

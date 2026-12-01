@@ -1,5 +1,5 @@
-import { z } from '../../shared/docs/zod.ts'
-import { UserResponseDto } from '../users/users.dto.ts'
+import { z } from "../../shared/docs/zod.ts";
+import { UserResponseDto } from "../users/users.dto.ts";
 
 export const RegisterDto = z
   .object({
@@ -7,24 +7,24 @@ export const RegisterDto = z
     email: z.email().trim().toLowerCase(),
     password: z.string().min(6).max(72),
   })
-  .openapi('RegisterInput')
+  .openapi("RegisterInput");
 
-export type RegisterInput = z.infer<typeof RegisterDto>
+export type RegisterInput = z.infer<typeof RegisterDto>;
 
 export const LoginDto = z
   .object({
     email: z.email().trim().toLowerCase(),
     password: z.string().min(1),
   })
-  .openapi('LoginInput')
+  .openapi("LoginInput");
 
-export type LoginInput = z.infer<typeof LoginDto>
+export type LoginInput = z.infer<typeof LoginDto>;
 
 export const AuthResponseDto = z
   .object({
     token: z.string(),
     user: UserResponseDto,
   })
-  .openapi('AuthResponse')
+  .openapi("AuthResponse");
 
-export type AuthResponse = z.infer<typeof AuthResponseDto>
+export type AuthResponse = z.infer<typeof AuthResponseDto>;

@@ -1,5 +1,5 @@
-import { PAGINATION } from '../constants/pagination.ts'
-import { z } from '../docs/zod.ts'
+import { PAGINATION } from "../constants/pagination.ts";
+import { z } from "../docs/zod.ts";
 
 /** `?page=&pageSize=` shared by every paginated list. Extend it for module-specific filters. */
 export const PageQueryDto = z.object({
@@ -10,6 +10,6 @@ export const PageQueryDto = z.object({
     .min(1)
     .max(PAGINATION.MAX_PAGE_SIZE)
     .default(PAGINATION.DEFAULT_PAGE_SIZE),
-})
+});
 
-export type PageQuery = z.infer<typeof PageQueryDto>
+export type PageQuery = z.infer<typeof PageQueryDto>;

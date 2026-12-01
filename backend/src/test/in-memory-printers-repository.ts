@@ -1,23 +1,29 @@
-import { randomUUID } from 'node:crypto'
-import type { PrinterFilter } from '../modules/printers/printers.dto.ts'
-import type { NewPrinter, Printer } from '../modules/printers/printers.model.ts'
-import type { PrintersRepository } from '../modules/printers/printers.repository.ts'
-import { NotFoundError } from '../shared/errors/index.ts'
-import type { PageRequest, PageResult } from '../shared/types/paginated.ts'
-import { toSkipTake } from '../shared/utils/pagination.ts'
-import type { InMemoryUsersRepository } from './in-memory-users-repository.ts'
+import { randomUUID } from "node:crypto";
+import type { PrinterFilter } from "../modules/printers/printers.dto.ts";
+import type {
+  NewPrinter,
+  Printer,
+} from "../modules/printers/printers.model.ts";
+import type { PrintersRepository } from "../modules/printers/printers.repository.ts";
+import { NotFoundError } from "../shared/errors/index.ts";
+import type { PageRequest, PageResult } from "../shared/types/paginated.ts";
+import { toSkipTake } from "../shared/utils/pagination.ts";
+import type { InMemoryUsersRepository } from "./in-memory-users-repository.ts";
 
 /** Test double with the same public methods as `PrintersRepository`, backed by an array. */
 export class InMemoryPrintersRepository {
-  readonly printers: Printer[] = []
-  private readonly usersRepository: InMemoryUsersRepository
+  readonly printers: Printer[] = [];
+  private readonly usersRepository: InMemoryUsersRepository;
 
   constructor(usersRepository: InMemoryUsersRepository) {
-    this.usersRepository = usersRepository
+    this.usersRepository = usersRepository;
   }
 
-  async findAll(filter: PrinterFilter, page: PageRequest): Promise<PageResult<Printer>> {
-    const q = filter.q?.toLowerCase()
+  async findAll(
+    filter: PrinterFilter,
+    page: PageRequest,
+  ): Promise<PageResult<Printer>> {
+    const q = filter.q?.toLowerCase();
     const matches = this.live()
       .filter(
         (printer: Printer): boolean =>
@@ -27,72 +33,87 @@ export class InMemoryPrintersRepository {
       )
       .filter(
         (printer: Printer): boolean =>
-          filter.available === undefined || printer.available === filter.available,
+          filter.available === undefined ||
+          printer.available === filter.available,
       )
       .sort((a: Printer, b: Printer): number => {
         switch (filter.sort) {
-          case 'price_asc':
-            return a.price - b.price || a.id.localeCompare(b.id)
-          case 'price_desc':
-            return b.price - a.price || a.id.localeCompare(b.id)
-          case 'newest':
+          case "price_asc":
+            return a.price - b.price || a.id.localeCompare(b.id);
+          case "price_desc":
+            return b.price - a.price || a.id.localeCompare(b.id);
+          case "newest":
             // Rows created in the same millisecond: the later insert is the newer one.
             return (
               b.createdAt.getTime() - a.createdAt.getTime() ||
               this.printers.indexOf(b) - this.printers.indexOf(a)
-            )
+            );
         }
-      })
+      });
 
-    const { skip, take } = toSkipTake(page)
-    return { items: matches.slice(skip, skip + take), total: matches.length }
+    const { skip, take } = toSkipTake(page);
+    return { items: matches.slice(skip, skip + take), total: matches.length };
   }
 
-  async findAllByOwner(ownerId: string, page: PageRequest): Promise<PageResult<Printer>> {
+  async findAllByOwner(
+    ownerId: string,
+    page: PageRequest,
+  ): Promise<PageResult<Printer>> {
     const mine = this.live()
       .filter((printer: Printer): boolean => printer.ownerId === ownerId)
-      .reverse()
-    const { skip, take } = toSkipTake(page)
-    return { items: mine.slice(skip, skip + take), total: mine.length }
+      .reverse();
+    const { skip, take } = toSkipTake(page);
+    return { items: mine.slice(skip, skip + take), total: mine.length };
   }
 
   async findById(id: string): Promise<Printer> {
-    const printer = this.live().find((candidate: Printer): boolean => candidate.id === id)
-    if (!printer) throw new NotFoundError('Printer not found')
-    return printer
+    const printer = this.live().find(
+      (candidate: Printer): boolean => candidate.id === id,
+    );
+    if (!printer) throw new NotFoundError("Printer not found");
+    return printer;
   }
 
   async existsByOwnerAndName(ownerId: string, name: string): Promise<boolean> {
     return this.live().some(
-      (printer: Printer): boolean => printer.ownerId === ownerId && printer.name === name,
-    )
+      (printer: Printer): boolean =>
+        printer.ownerId === ownerId && printer.name === name,
+    );
   }
 
   async create(input: NewPrinter): Promise<Printer> {
-    const owner = await this.usersRepository.findById(input.ownerId)
-    const printer: Printer = { ...input, owner, id: randomUUID(), createdAt: new Date(), deletedAt: null }
-    this.printers.push(printer)
-    return printer
+    const owner = await this.usersRepository.findById(input.ownerId);
+    const printer: Printer = {
+      ...input,
+      owner,
+      id: randomUUID(),
+      createdAt: new Date(),
+      deletedAt: null,
+    };
+    this.printers.push(printer);
+    return printer;
   }
 
   async update(id: string, changes: Partial<NewPrinter>): Promise<Printer> {
-    const printer = await this.findById(id)
-    Object.assign(printer, changes)
-    return printer
+    const printer = await this.findById(id);
+    Object.assign(printer, changes);
+    return printer;
   }
 
   async softDelete(id: string): Promise<void> {
-    const printer = await this.findById(id)
-    printer.deletedAt = new Date()
+    const printer = await this.findById(id);
+    printer.deletedAt = new Date();
   }
 
   /** Rows not soft-deleted, like TypeORM does for entities with a `deleteDate` column. */
   private live(): Printer[] {
-    return this.printers.filter((printer: Printer): boolean => printer.deletedAt === null)
+    return this.printers.filter(
+      (printer: Printer): boolean => printer.deletedAt === null,
+    );
   }
 
   /** No interfaces yet, so the fake is handed to the container through a cast. */
   asPrintersRepository(): PrintersRepository {
-    return this as unknown as PrintersRepository
+    return this as unknown as PrintersRepository;
   }
 }

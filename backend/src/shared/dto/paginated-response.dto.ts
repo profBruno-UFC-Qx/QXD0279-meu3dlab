@@ -1,11 +1,11 @@
-import { z } from '../docs/zod.ts'
+import { z } from "../docs/zod.ts";
 
 export type PaginatedResponseSchema<T extends z.ZodType> = z.ZodObject<{
-  data: z.ZodArray<T>
-  page: z.ZodNumber
-  pageSize: z.ZodNumber
-  total: z.ZodNumber
-}>
+  data: z.ZodArray<T>;
+  page: z.ZodNumber;
+  pageSize: z.ZodNumber;
+  total: z.ZodNumber;
+}>;
 
 /** `{ data, page, pageSize, total }` for any item schema. `name` is the OpenAPI component name. */
 export function paginatedResponseDto<T extends z.ZodType>(
@@ -19,5 +19,5 @@ export function paginatedResponseDto<T extends z.ZodType>(
       pageSize: z.number().int(),
       total: z.number().int(),
     })
-    .openapi(name)
+    .openapi(name);
 }

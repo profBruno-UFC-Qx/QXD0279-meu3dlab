@@ -54,13 +54,13 @@ export function buildContainer(
     // Dev users (see `npm run seed`) can never log in in production.
     blockedLoginEmails: env.NODE_ENV === "production" ? DEV_USER_EMAILS : [],
   });
-  const users = createUsersModule({
-    usersRepository: repositories.usersRepository,
-    authenticate,
-  });
-
   const printers = createPrintersModule({
     printersRepository: repositories.printersRepository,
+    authenticate,
+  });
+  const users = createUsersModule({
+    usersRepository: repositories.usersRepository,
+    printersService: printers.service,
     authenticate,
   });
 

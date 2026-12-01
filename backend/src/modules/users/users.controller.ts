@@ -1,7 +1,11 @@
 import type { Request, Response } from "express";
 import { HTTP_STATUS } from "../../shared/constants/http-status.ts";
 import { PageQueryDto } from "../../shared/dto/page-query.dto.ts";
-import { UserParamsDto, toUserResponse } from "./users.dto.ts";
+import {
+  UserParamsDto,
+  toUserListItemResponse,
+  toUserResponse,
+} from "./users.dto.ts";
 import type { UsersService } from "./users.service.ts";
 
 export class UsersController {
@@ -16,7 +20,7 @@ export class UsersController {
     const result = await this.usersService.list(query);
     res
       .status(HTTP_STATUS.OK)
-      .json({ ...result, data: result.data.map(toUserResponse) });
+      .json({ ...result, data: result.data.map(toUserListItemResponse) });
   };
 
   getById = async (req: Request, res: Response): Promise<void> => {

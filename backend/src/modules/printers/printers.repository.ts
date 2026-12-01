@@ -60,6 +60,26 @@ export class PrintersRepository {
     return { items, total };
   }
 
+  /** Number of printers per owner id. Owners without printers are left out. */
+  async countByOwners(ownerIds: string[]): Promise<Map<string, number>> {
+    if (ownerIds.length === 0) return new Map();
+
+    const rows = await this.repository
+      .createQueryBuilder("printer")
+      .select("printer.ownerId", "ownerId")
+      .addSelect("COUNT(*)", "count")
+      .where("printer.ownerId IN (:...ownerIds)", { ownerIds })
+      .groupBy("printer.ownerId")
+      .getRawMany<{ ownerId: string; count: string }>();
+
+    return new Map(
+      rows.map((row: { ownerId: string; count: string }): [string, number] => [
+        row.ownerId,
+        Number(row.count),
+      ]),
+    );
+  }
+
   /** Throws `NotFoundError` when no printer has this id. */
   async findById(id: string): Promise<Printer> {
     const printer = await this.repository

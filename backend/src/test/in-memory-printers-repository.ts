@@ -66,6 +66,16 @@ export class InMemoryPrintersRepository {
     return { items: mine.slice(skip, skip + take), total: mine.length };
   }
 
+  async countByOwners(ownerIds: string[]): Promise<Map<string, number>> {
+    const counts = new Map<string, number>();
+    for (const printer of this.live()) {
+      if (ownerIds.includes(printer.ownerId)) {
+        counts.set(printer.ownerId, (counts.get(printer.ownerId) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }
+
   async findById(id: string): Promise<Printer> {
     const printer = this.live().find(
       (candidate: Printer): boolean => candidate.id === id,

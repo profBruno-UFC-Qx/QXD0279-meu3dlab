@@ -24,7 +24,11 @@ export class PrintersService {
     return toPaginated(items, total, page);
   }
 
-  async listMine(
+  countByOwners(ownerIds: string[]): Promise<Map<string, number>> {
+    return this.printersRepository.countByOwners(ownerIds);
+  }
+
+  async listByOwner(
     ownerId: string,
     page: PageRequest,
   ): Promise<Paginated<Printer>> {

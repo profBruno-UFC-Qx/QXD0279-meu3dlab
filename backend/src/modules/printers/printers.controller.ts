@@ -27,7 +27,7 @@ export class PrintersController {
 
   listMine = async (req: Request, res: Response): Promise<void> => {
     const page = PageQueryDto.parse(req.query);
-    const result = await this.printersService.listMine(
+    const result = await this.printersService.listByOwner(
       getAuthUser(req).id,
       page,
     );

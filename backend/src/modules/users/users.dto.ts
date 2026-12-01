@@ -2,6 +2,7 @@ import { ROLES } from "../../shared/constants/roles.ts";
 import { z } from "../../shared/docs/zod.ts";
 import { paginatedResponseDto } from "../../shared/dto/paginated-response.dto.ts";
 import type { User } from "./users.model.ts";
+import type { UserWithPrinterCount } from "./users.service.ts";
 
 export const UserResponseDto = z
   .object({
@@ -21,8 +22,14 @@ export const UserParamsDto = z.object({
 
 export type UserParams = z.infer<typeof UserParamsDto>;
 
+export const UserListItemResponseDto = UserResponseDto.extend({
+  printersCount: z.number().int().min(0),
+}).openapi("UserListItem");
+
+export type UserListItemResponse = z.infer<typeof UserListItemResponseDto>;
+
 export const PaginatedUsersResponseDto = paginatedResponseDto(
-  UserResponseDto,
+  UserListItemResponseDto,
   "PaginatedUsers",
 );
 
@@ -34,5 +41,14 @@ export function toUserResponse(user: User): UserResponse {
     email: user.email,
     role: user.role,
     createdAt: user.createdAt.toISOString(),
+  };
+}
+
+export function toUserListItemResponse(
+  item: UserWithPrinterCount,
+): UserListItemResponse {
+  return {
+    ...toUserResponse(item.user),
+    printersCount: item.printersCount,
   };
 }

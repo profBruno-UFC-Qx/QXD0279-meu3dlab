@@ -1,0 +1,60 @@
+{
+  "app": {
+    "name": "Meu 3D Lab"
+  },
+  "common": {
+    "underConstruction": "Em construção.",
+    "close": "Fechar",
+    "loading": "Carregando…"
+  },
+  "nav": {
+    "printers": "Impressoras",
+    "myPrinters": "Minhas impressoras",
+    "myJobs": "Meus pedidos",
+    "admin": "Administração",
+    "login": "Entrar",
+    "logout": "Sair",
+    "useLightTheme": "Usar tema claro",
+    "useDarkTheme": "Usar tema escuro",
+    "language": "Idioma"
+  },
+  "languages": {
+    "pt-BR": "Português (Brasil)",
+    "en-US": "English (US)"
+  },
+  "auth": {
+    "login": {
+      "title": "Entrar",
+      "email": "E-mail",
+      "password": "Senha",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha",
+      "submit": "Entrar",
+      "submitting": "Entrando…",
+      "noAccount": "Não tem conta?",
+      "register": "Cadastre-se"
+    }
+  },
+  "notFound": {
+    "message": "O que você procura não existe.",
+    "backHome": "Voltar para o início"
+  },
+  "pages": {
+    "home": "Meu 3D Lab",
+    "printers": "Impressoras",
+    "printerDetail": "Detalhes da impressora",
+    "register": "Criar conta",
+    "myPrinters": "Minhas impressoras",
+    "printerForm": "Impressora",
+    "printerJobs": "Pedidos da impressora",
+    "myJobs": "Meus pedidos",
+    "adminDashboard": "Painel administrativo",
+    "adminUsers": "Usuários"
+  },
+  "validation": {
+    "required": "Campo obrigatório",
+    "minValue": "Deve ser no mínimo {limit}",
+    "minLength": "Deve ter no mínimo {limit} caracteres",
+    "email": "E-mail inválido"
+  }
+}

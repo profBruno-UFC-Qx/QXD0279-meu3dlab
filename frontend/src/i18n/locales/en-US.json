@@ -1,0 +1,60 @@
+{
+  "app": {
+    "name": "Meu 3D Lab"
+  },
+  "common": {
+    "underConstruction": "Under construction.",
+    "close": "Close",
+    "loading": "Loading…"
+  },
+  "nav": {
+    "printers": "Printers",
+    "myPrinters": "My printers",
+    "myJobs": "My orders",
+    "admin": "Admin",
+    "login": "Log in",
+    "logout": "Log out",
+    "useLightTheme": "Use light theme",
+    "useDarkTheme": "Use dark theme",
+    "language": "Language"
+  },
+  "languages": {
+    "pt-BR": "Português (Brasil)",
+    "en-US": "English (US)"
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Log in",
+      "submitting": "Logging in…",
+      "noAccount": "Don't have an account?",
+      "register": "Sign up"
+    }
+  },
+  "notFound": {
+    "message": "What you're looking for doesn't exist.",
+    "backHome": "Back to home"
+  },
+  "pages": {
+    "home": "Meu 3D Lab",
+    "printers": "Printers",
+    "printerDetail": "Printer details",
+    "register": "Create account",
+    "myPrinters": "My printers",
+    "printerForm": "Printer",
+    "printerJobs": "Printer orders",
+    "myJobs": "My orders",
+    "adminDashboard": "Admin dashboard",
+    "adminUsers": "Users"
+  },
+  "validation": {
+    "required": "Required field",
+    "minValue": "Must be at least {limit}",
+    "minLength": "Must have at least {limit} characters",
+    "email": "Invalid email"
+  }
+}

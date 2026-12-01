@@ -1,0 +1,61 @@
+export type Role = 'user' | 'admin'
+
+export type User = {
+  id: number
+  username: string
+  email: string
+  role: Role
+  createdAt: string
+}
+
+export type Printer = {
+  id: number
+  owner: Pick<User, 'id' | 'username'>
+  name: string
+  model: string
+  description: string
+  price: number
+  photoUrl: string | null
+  available: boolean
+  createdAt: string
+}
+
+export const PRINT_JOB_STATUSES = ['pending', 'accepted', 'printing', 'done', 'rejected'] as const
+
+export type PrintJobStatus = (typeof PRINT_JOB_STATUSES)[number]
+
+export type PrintJob = {
+  id: number
+  printer: Pick<Printer, 'id' | 'name'>
+  requester: Pick<User, 'id' | 'username'>
+  description: string
+  fileUrl: string | null
+  status: PrintJobStatus
+  createdAt: string
+}
+
+export type Paginated<T> = {
+  data: T[]
+  page: number
+  pageSize: number
+  total: number
+}
+
+export type AuthResponse = {
+  token: string
+  user: User
+}
+
+export type RegisterInput = {
+  username: string
+  email: string
+  password: string
+}
+
+export const AlertType = {
+  Danger: 'negative',
+  Warning: 'warning',
+  Success: 'positive',
+} as const
+
+export type AlertType = (typeof AlertType)[keyof typeof AlertType]

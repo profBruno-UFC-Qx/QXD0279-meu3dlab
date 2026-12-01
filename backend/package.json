@@ -18,7 +18,8 @@
     "migration:revert": "npm run typeorm -- migration:revert",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
-    "db:reset": "docker compose down -v && docker compose up -d --wait && npm run migration:run"
+    "db:reset": "docker compose down -v && docker compose up -d --wait && npm run migration:run && npm run seed",
+    "seed": "tsx src/database/seed.ts"
   },
   "engines": {
     "node": ">=22.12.0"

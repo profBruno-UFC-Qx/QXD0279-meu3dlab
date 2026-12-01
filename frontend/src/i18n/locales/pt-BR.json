@@ -86,7 +86,6 @@
   },
   "pages": {
     "myPrinters": "Minhas impressoras",
-    "printerForm": "Impressora",
     "printerJobs": "Pedidos da impressora",
     "myJobs": "Meus pedidos",
     "adminDashboard": "Painel administrativo",
@@ -146,6 +145,26 @@
       "confirmMessage": "Excluir a impressora {name}? Ela deixa de aparecer para todos.",
       "deleting": "Excluindo…",
       "deleted": "Impressora {name} excluída."
+    },
+    "form": {
+      "newTitle": "Adicionar impressora",
+      "editTitle": "Editar impressora",
+      "name": "Nome",
+      "model": "Modelo",
+      "modelHint": "Ex.: Prusa MK4, Creality Ender 3",
+      "price": "Preço por hora",
+      "photoUrl": "URL da foto (opcional)",
+      "photoUrlHint": "Link de uma imagem da impressora",
+      "photoPreview": "Prévia da foto",
+      "description": "Descrição",
+      "descriptionHint": "Materiais, tamanho máximo da peça, bico…",
+      "available": "Disponível para contratação",
+      "create": "Adicionar impressora",
+      "save": "Salvar alterações",
+      "saving": "Salvando…",
+      "created": "Impressora adicionada.",
+      "updated": "Impressora atualizada.",
+      "conflict": "Você já tem uma impressora com esse nome."
     }
   },
   "profile": {

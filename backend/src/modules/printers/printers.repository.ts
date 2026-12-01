@@ -1,0 +1,60 @@
+import type { Repository, SelectQueryBuilder } from 'typeorm'
+import type { PageRequest, PageResult } from '../../shared/types/paginated.ts'
+import { toSkipTake } from '../../shared/utils/pagination.ts'
+import type { PrinterFilter } from './printers.dto.ts'
+import type { NewPrinter, Printer } from './printers.model.ts'
+
+/** Escapes LIKE wildcards so user input is matched literally. */
+function escapeLike(value: string): string {
+  return value.replace(/[\\%_]/g, '\\$&')
+}
+
+export class PrintersRepository {
+  private readonly repository: Repository<Printer>
+
+  constructor(repository: Repository<Printer>) {
+    this.repository = repository
+  }
+
+  async findAll(filter: PrinterFilter, page: PageRequest): Promise<PageResult<Printer>> {
+    const query = this.repository
+      .createQueryBuilder('printer')
+      .innerJoinAndSelect('printer.owner', 'owner')
+
+    if (filter.q !== undefined) {
+      query.andWhere('(printer.name ILIKE :q OR printer.model ILIKE :q)', {
+        q: `%${escapeLike(filter.q)}%`,
+      })
+    }
+    if (filter.available !== undefined) {
+      query.andWhere('printer.available = :available', { available: filter.available })
+    }
+    this.applySort(query, filter.sort)
+
+    const { skip, take } = toSkipTake(page)
+    const [items, total] = await query.skip(skip).take(take).getManyAndCount()
+    return { items, total }
+  }
+
+  existsByOwnerAndName(ownerId: number, name: string): Promise<boolean> {
+    return this.repository.existsBy({ ownerId, name })
+  }
+
+  create(input: NewPrinter): Promise<Printer> {
+    return this.repository.save(this.repository.create(input))
+  }
+
+  private applySort(query: SelectQueryBuilder<Printer>, sort: PrinterFilter['sort']): void {
+    switch (sort) {
+      case 'price_asc':
+        query.orderBy('printer.price', 'ASC').addOrderBy('printer.id', 'ASC')
+        break
+      case 'price_desc':
+        query.orderBy('printer.price', 'DESC').addOrderBy('printer.id', 'ASC')
+        break
+      case 'newest':
+        query.orderBy('printer.createdAt', 'DESC').addOrderBy('printer.id', 'DESC')
+        break
+    }
+  }
+}

@@ -2,6 +2,9 @@ import type { RequestHandler, Router } from 'express'
 import type { DataSource } from 'typeorm'
 import { DEV_USER_EMAILS } from './database/seeds/dev-users.ts'
 import { createAuthModule } from './modules/auth/auth.module.ts'
+import { PrinterSchema } from './modules/printers/printers.model.ts'
+import { createPrintersModule } from './modules/printers/printers.module.ts'
+import { PrintersRepository } from './modules/printers/printers.repository.ts'
 import { UserSchema } from './modules/users/users.model.ts'
 import { createUsersModule } from './modules/users/users.module.ts'
 import { UsersRepository } from './modules/users/users.repository.ts'
@@ -12,6 +15,7 @@ import { PasswordHasher } from './shared/utils/password.ts'
 
 export type Repositories = {
   usersRepository: UsersRepository
+  printersRepository: PrintersRepository
 }
 
 export type Container = {
@@ -23,6 +27,7 @@ export type Container = {
 export function createRepositories(dataSource: DataSource): Repositories {
   return {
     usersRepository: new UsersRepository(dataSource.getRepository(UserSchema)),
+    printersRepository: new PrintersRepository(dataSource.getRepository(PrinterSchema)),
   }
 }
 
@@ -42,5 +47,7 @@ export function buildContainer(env: Env, repositories: Repositories): Container 
   })
   const users = createUsersModule({ usersRepository: repositories.usersRepository, authenticate })
 
-  return { env, routers: [auth.router, users.router] }
+  const printers = createPrintersModule({ printersRepository: repositories.printersRepository })
+
+  return { env, routers: [auth.router, users.router, printers.router] }
 }

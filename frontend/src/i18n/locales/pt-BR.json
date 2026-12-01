@@ -83,7 +83,6 @@
     "backHome": "Voltar para o início"
   },
   "pages": {
-    "printerDetail": "Detalhes da impressora",
     "myPrinters": "Minhas impressoras",
     "printerForm": "Impressora",
     "printerJobs": "Pedidos da impressora",
@@ -115,6 +114,17 @@
       "owner": "por {name}",
       "perHour": "{price} / hora",
       "noPhoto": "Impressora sem foto"
+    },
+    "detail": {
+      "back": "Voltar para impressoras",
+      "offeredBy": "Oferecida por {name}",
+      "listedOn": "Cadastrada em {date}",
+      "description": "Descrição",
+      "hire": "Contratar impressão",
+      "loginToHire": "Entrar para contratar",
+      "hireSoon": "Em breve você poderá contratar por aqui.",
+      "busy": "Esta impressora está ocupada no momento.",
+      "yours": "Esta impressora é sua."
     }
   }
 }

@@ -83,7 +83,6 @@
     "backHome": "Back to home"
   },
   "pages": {
-    "printerDetail": "Printer details",
     "myPrinters": "My printers",
     "printerForm": "Printer",
     "printerJobs": "Printer orders",
@@ -115,6 +114,17 @@
       "owner": "by {name}",
       "perHour": "{price} / hour",
       "noPhoto": "Printer without a photo"
+    },
+    "detail": {
+      "back": "Back to printers",
+      "offeredBy": "Offered by {name}",
+      "listedOn": "Listed on {date}",
+      "description": "Description",
+      "hire": "Hire a print",
+      "loginToHire": "Log in to hire",
+      "hireSoon": "You will be able to hire here soon.",
+      "busy": "This printer is busy right now.",
+      "yours": "This printer is yours."
     }
   }
 }

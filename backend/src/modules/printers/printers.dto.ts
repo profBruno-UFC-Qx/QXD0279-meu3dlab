@@ -1,5 +1,6 @@
 import { z } from '../../shared/docs/zod.ts'
 import { PageQueryDto } from '../../shared/dto/page-query.dto.ts'
+import { paginatedResponseDto } from '../../shared/dto/paginated-response.dto.ts'
 import type { Printer } from './printers.model.ts'
 
 export const PRINTER_SORTS = ['newest', 'price_asc', 'price_desc'] as const
@@ -53,14 +54,10 @@ export const PrinterResponseDto = z
 
 export type PrinterResponse = z.infer<typeof PrinterResponseDto>
 
-export const PaginatedPrintersResponseDto = z
-  .object({
-    data: z.array(PrinterResponseDto),
-    page: z.number().int(),
-    pageSize: z.number().int(),
-    total: z.number().int(),
-  })
-  .openapi('PaginatedPrinters')
+export const PaginatedPrintersResponseDto = paginatedResponseDto(
+  PrinterResponseDto,
+  'PaginatedPrinters',
+)
 
 /** Exposes only the owner's id and username, and serializes dates. */
 export function toPrinterResponse(printer: Printer): PrinterResponse {

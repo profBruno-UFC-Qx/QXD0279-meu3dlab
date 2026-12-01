@@ -1,5 +1,6 @@
 import { ROLES } from '../../shared/constants/roles.ts'
 import { z } from '../../shared/docs/zod.ts'
+import { paginatedResponseDto } from '../../shared/dto/paginated-response.dto.ts'
 import type { User } from './users.model.ts'
 
 export const UserResponseDto = z
@@ -20,14 +21,7 @@ export const UserParamsDto = z.object({
 
 export type UserParams = z.infer<typeof UserParamsDto>
 
-export const PaginatedUsersResponseDto = z
-  .object({
-    data: z.array(UserResponseDto),
-    page: z.number().int(),
-    pageSize: z.number().int(),
-    total: z.number().int(),
-  })
-  .openapi('PaginatedUsers')
+export const PaginatedUsersResponseDto = paginatedResponseDto(UserResponseDto, 'PaginatedUsers')
 
 /** Strips `passwordHash` and serializes dates. */
 export function toUserResponse(user: User): UserResponse {

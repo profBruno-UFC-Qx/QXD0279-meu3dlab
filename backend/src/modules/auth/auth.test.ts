@@ -88,5 +88,13 @@ describe('auth module', (): void => {
       .set('Authorization', `Bearer ${login.body.token}`)
     assert.equal(asAdmin.status, 200)
     assert.equal(asAdmin.body.total, 1)
+
+    const auth = `Bearer ${login.body.token}`
+    const byId = await request(ctx.app).get(`/users/${stored.id}`).set('Authorization', auth)
+    assert.equal(byId.status, 200)
+    assert.match(byId.body.id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+
+    const invalid = await request(ctx.app).get('/users/not-a-uuid').set('Authorization', auth)
+    assert.equal(invalid.status, 400)
   })
 })

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { beforeEach, describe, it } from 'node:test'
+import { randomUUID } from 'node:crypto'
 import request from 'supertest'
 import { buildTestApp, type TestApp } from '../../test/build-test-app.ts'
 import type { NewPrinter } from './printers.model.ts'
 
-type PrinterBody = { name: string; price: number; available: boolean; owner: Record<string, unknown> }
+type PrinterBody = { id: string; name: string; price: number; available: boolean; owner: Record<string, unknown> }
 
 function names(body: { data: PrinterBody[] }): string[] {
   return body.data.map((printer: PrinterBody): string => printer.name)
@@ -12,6 +13,7 @@ function names(body: { data: PrinterBody[] }): string[] {
 
 describe('printers module', (): void => {
   let ctx: TestApp
+  let ownerId: string
 
   beforeEach(async (): Promise<void> => {
     ctx = buildTestApp()
@@ -21,6 +23,7 @@ describe('printers module', (): void => {
       passwordHash: 'hash',
       role: 'user',
     })
+    ownerId = owner.id
     const printers: Omit<NewPrinter, 'ownerId' | 'description' | 'photoUrl'>[] = [
       { name: 'Ender Centro', model: 'Creality Ender 3', price: 8, available: true },
       { name: 'Oficina', model: 'Prusa MK4', price: 15, available: true },
@@ -72,20 +75,24 @@ describe('printers module', (): void => {
   })
 
   it('returns one printer by id with only public owner fields', async (): Promise<void> => {
-    const res = await request(ctx.app).get('/printers/2')
+    const list = await request(ctx.app).get('/printers?q=prusa')
+    const id: string = list.body.data[0].id
+    const res = await request(ctx.app).get(`/printers/${id}`)
 
     assert.equal(res.status, 200)
+    assert.equal(res.body.id, id)
     assert.equal(res.body.name, 'Oficina')
     assert.equal(res.body.price, 15)
-    assert.deepEqual(res.body.owner, { id: 1, username: 'owner' })
+    assert.deepEqual(res.body.owner, { id: ownerId, username: 'owner' })
   })
 
-  it('returns 404 for an unknown printer and 400 for an invalid id', async (): Promise<void> => {
-    const missing = await request(ctx.app).get('/printers/999')
+  it('returns 404 for an unknown printer and 400 for a non-uuid id', async (): Promise<void> => {
+    const missing = await request(ctx.app).get(`/printers/${randomUUID()}`)
     assert.equal(missing.status, 404)
     assert.equal(missing.body.message, 'Printer not found')
 
     assert.equal((await request(ctx.app).get('/printers/abc')).status, 400)
+    assert.equal((await request(ctx.app).get('/printers/123')).status, 400)
   })
 
   it('rejects an invalid query with 400', async (): Promise<void> => {

@@ -8,16 +8,19 @@ async function main(): Promise<void> {
   const env = parseEnv(process.env)
   const dataSource = await createDataSource(env).initialize()
 
-  const app = createApp(buildContainer(env, createRepositories(dataSource)))
+  const container = buildContainer(env, createRepositories(dataSource))
+  const { logger } = container
+  const app = createApp(container)
 
   app.listen(env.PORT, (): void => {
-    console.log(`API listening on http://localhost:${env.PORT}`)
+    logger.info(`API listening on http://localhost:${env.PORT}`)
     if (env.NODE_ENV !== 'production') {
-      console.log(`Docs on http://localhost:${env.PORT}/docs`)
+      logger.info(`Docs on http://localhost:${env.PORT}/docs`)
     }
   })
 }
 
+// Env parsing or the database can fail before the logger exists.
 main().catch((error: unknown): void => {
   console.error(error)
   process.exit(1)

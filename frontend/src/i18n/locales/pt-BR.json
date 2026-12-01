@@ -36,7 +36,8 @@
     "underConstruction": "Em construção.",
     "close": "Fechar",
     "loading": "Carregando…",
-    "back": "Voltar"
+    "back": "Voltar",
+    "cancel": "Cancelar"
   },
   "nav": {
     "printers": "Impressoras",
@@ -126,6 +127,25 @@
       "hireSoon": "Em breve você poderá contratar por aqui.",
       "busy": "Esta impressora está ocupada no momento.",
       "yours": "Esta impressora é sua."
+    },
+    "mine": {
+      "title": "Minhas impressoras",
+      "add": "Adicionar impressora",
+      "empty": "Você ainda não cadastrou nenhuma impressora.",
+      "columns": {
+        "photo": "Foto",
+        "name": "Impressora",
+        "price": "Preço por hora",
+        "status": "Status",
+        "actions": "Ações"
+      },
+      "view": "Ver",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "confirmTitle": "Excluir impressora",
+      "confirmMessage": "Excluir a impressora {name}? Ela deixa de aparecer para todos.",
+      "deleting": "Excluindo…",
+      "deleted": "Impressora {name} excluída."
     }
   },
   "profile": {

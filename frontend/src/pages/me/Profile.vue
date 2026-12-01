@@ -7,6 +7,7 @@ import type { User } from '@/types'
 import { formatDate } from '@/utils/format'
 import LoadingSpinner from '@/components/LoadingSpinner.vue'
 import Alert from '@/components/Alert.vue'
+import MyPrintersTable from '@/components/MyPrintersTable.vue'
 
 const t = useT()
 const { locale } = useI18n()
@@ -61,4 +62,6 @@ onBeforeMount(loadUser)
       </div>
     </q-card-section>
   </q-card>
+
+  <MyPrintersTable />
 </template>

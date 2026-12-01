@@ -1,0 +1,209 @@
+<script setup lang="ts">
+import { computed, onBeforeMount, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useQuasar, type QTableColumn } from 'quasar'
+import { onBeforeRouteUpdate, useRoute, useRouter, type LocationQuery } from 'vue-router'
+import { useT } from '@/i18n'
+import { PrinterService } from '@/api/PrinterService'
+import type { Printer } from '@/types'
+import { formatPrice } from '@/utils/format'
+import PrinterPhoto from '@/components/PrinterPhoto.vue'
+import Alert from '@/components/Alert.vue'
+
+const t = useT()
+const $q = useQuasar()
+const { locale } = useI18n()
+const route = useRoute()
+const router = useRouter()
+const printers = ref<Printer[]>([])
+const total = ref(0)
+const pageSize = ref(1)
+const page = ref(1)
+const loading = ref(true)
+const error = ref<string | null>(null)
+
+const pageCount = computed(() => Math.max(1, Math.ceil(total.value / pageSize.value)))
+
+const columns = computed<QTableColumn<Printer>[]>(() => [
+  { name: 'photo', label: t('printers.mine.columns.photo'), field: 'photoUrl', align: 'left' },
+  { name: 'name', label: t('printers.mine.columns.name'), field: 'name', align: 'left' },
+  {
+    name: 'price',
+    label: t('printers.mine.columns.price'),
+    field: 'price',
+    align: 'right',
+    format: (price: number) => formatPrice(price, locale.value),
+  },
+  {
+    name: 'available',
+    label: t('printers.mine.columns.status'),
+    field: 'available',
+    align: 'center',
+  },
+  { name: 'actions', label: t('printers.mine.columns.actions'), field: 'id', align: 'right' },
+])
+
+function parsePage(query: LocationQuery): number {
+  const value = Number(query.page)
+  return Number.isInteger(value) && value > 1 ? value : 1
+}
+
+async function loadPrinters(target: number) {
+  loading.value = true
+  error.value = null
+  try {
+    const result = await PrinterService.findMine(target)
+    printers.value = result.data
+    total.value = result.total
+    pageSize.value = result.pageSize
+    page.value = result.page
+  } catch (e) {
+    error.value = (e as Error).message
+  } finally {
+    loading.value = false
+  }
+}
+
+function goToPage(target: number) {
+  router.push({ query: { ...route.query, page: target > 1 ? target : undefined } })
+}
+
+onBeforeMount(() => loadPrinters(parsePage(route.query)))
+onBeforeRouteUpdate((to) => loadPrinters(parsePage(to.query)))
+
+async function deletePrinter(printer: Printer) {
+  $q.loading.show({ message: t('printers.mine.deleting') })
+  try {
+    await PrinterService.deleteById(printer.id)
+    $q.notify({ type: 'positive', message: t('printers.mine.deleted', { name: printer.name }) })
+    // Deleting the last row of a page moves back one page.
+    if (printers.value.length === 1 && page.value > 1) goToPage(page.value - 1)
+    else await loadPrinters(page.value)
+  } catch (e) {
+    $q.notify({ type: 'negative', message: (e as Error).message })
+  } finally {
+    $q.loading.hide()
+  }
+}
+
+function confirmDelete(printer: Printer) {
+  $q.dialog({
+    title: t('printers.mine.confirmTitle'),
+    message: t('printers.mine.confirmMessage', { name: printer.name }),
+    cancel: { label: t('common.cancel'), flat: true },
+    ok: { label: t('printers.mine.delete'), color: 'negative' },
+    persistent: true,
+  }).onOk(() => deletePrinter(printer))
+}
+</script>
+
+<template>
+  <div class="row items-center justify-between q-mb-md">
+    <h2 class="text-h6 q-my-none">{{ t('printers.mine.title') }}</h2>
+    <q-btn
+      color="primary"
+      icon="add"
+      :label="t('printers.mine.add')"
+      :to="{ name: 'printer-new' }"
+    />
+  </div>
+
+  <Alert v-if="error" :message="error" class="q-mb-md" @dismiss="error = null" />
+
+  <q-table
+    flat
+    bordered
+    row-key="id"
+    :rows="printers"
+    :columns="columns"
+    :loading="loading"
+    :pagination="{ rowsPerPage: 0 }"
+    hide-pagination
+    :no-data-label="t('printers.mine.empty')"
+    :loading-label="t('common.loading')"
+    :aria-label="t('printers.mine.title')"
+  >
+    <template #body-cell-photo="props">
+      <q-td :props="props">
+        <div class="thumbnail">
+          <PrinterPhoto
+            :photo-url="props.row.photoUrl"
+            :name="props.row.name"
+            class="rounded-borders"
+          />
+        </div>
+      </q-td>
+    </template>
+
+    <template #body-cell-name="props">
+      <q-td :props="props">
+        <div class="text-weight-medium">{{ props.row.name }}</div>
+        <div class="text-caption text-grey">{{ props.row.model }}</div>
+      </q-td>
+    </template>
+
+    <template #body-cell-available="props">
+      <q-td :props="props">
+        <q-badge
+          :color="props.row.available ? 'positive' : 'grey-7'"
+          :label="
+            props.row.available ? t('printers.list.available') : t('printers.list.unavailable')
+          "
+        />
+      </q-td>
+    </template>
+
+    <template #body-cell-actions="props">
+      <q-td :props="props" class="q-gutter-x-xs">
+        <q-btn
+          flat
+          round
+          dense
+          icon="visibility"
+          :aria-label="t('printers.mine.view')"
+          :to="{ name: 'printer-detail', params: { id: props.row.id } }"
+        >
+          <q-tooltip>{{ t('printers.mine.view') }}</q-tooltip>
+        </q-btn>
+        <q-btn
+          flat
+          round
+          dense
+          color="primary"
+          icon="edit"
+          :aria-label="t('printers.mine.edit')"
+          :to="{ name: 'printer-edit', params: { id: props.row.id } }"
+        >
+          <q-tooltip>{{ t('printers.mine.edit') }}</q-tooltip>
+        </q-btn>
+        <q-btn
+          flat
+          round
+          dense
+          color="negative"
+          icon="delete"
+          :aria-label="t('printers.mine.delete')"
+          @click="confirmDelete(props.row)"
+        >
+          <q-tooltip>{{ t('printers.mine.delete') }}</q-tooltip>
+        </q-btn>
+      </q-td>
+    </template>
+  </q-table>
+
+  <div v-if="pageCount > 1" class="flex flex-center q-mt-md">
+    <q-pagination
+      :model-value="page"
+      :max="pageCount"
+      direction-links
+      boundary-links
+      @update:model-value="goToPage"
+    />
+  </div>
+</template>
+
+<style scoped>
+.thumbnail {
+  width: 64px;
+}
+</style>

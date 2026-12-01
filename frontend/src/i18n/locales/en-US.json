@@ -36,7 +36,8 @@
     "underConstruction": "Under construction.",
     "close": "Close",
     "loading": "Loading…",
-    "back": "Back"
+    "back": "Back",
+    "cancel": "Cancel"
   },
   "nav": {
     "printers": "Printers",
@@ -126,6 +127,25 @@
       "hireSoon": "You will be able to hire here soon.",
       "busy": "This printer is busy right now.",
       "yours": "This printer is yours."
+    },
+    "mine": {
+      "title": "My printers",
+      "add": "Add printer",
+      "empty": "You have not listed any printer yet.",
+      "columns": {
+        "photo": "Photo",
+        "name": "Printer",
+        "price": "Price per hour",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmTitle": "Delete printer",
+      "confirmMessage": "Delete the printer {name}? It will no longer be shown to anyone.",
+      "deleting": "Deleting…",
+      "deleted": "Printer {name} deleted."
     }
   },
   "profile": {

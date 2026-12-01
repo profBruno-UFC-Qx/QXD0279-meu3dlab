@@ -83,7 +83,6 @@
     "backHome": "Back to home"
   },
   "pages": {
-    "printers": "Printers",
     "printerDetail": "Printer details",
     "myPrinters": "My printers",
     "printerForm": "Printer",
@@ -99,5 +98,23 @@
     "email": "Invalid email",
     "maxLength": "Must be at most {limit} characters",
     "passwordMismatch": "Passwords do not match"
+  },
+  "printers": {
+    "list": {
+      "title": "Printers",
+      "search": "Search by name or model",
+      "sort": "Sort by",
+      "sortNewest": "Newest",
+      "sortPriceAsc": "Lowest price",
+      "sortPriceDesc": "Highest price",
+      "onlyAvailable": "Available only",
+      "empty": "No printers found.",
+      "clearFilters": "Clear filters",
+      "available": "Available",
+      "unavailable": "Busy",
+      "owner": "by {name}",
+      "perHour": "{price} / hour",
+      "noPhoto": "Printer without a photo"
+    }
   }
 }

@@ -83,7 +83,6 @@
     "backHome": "Voltar para o início"
   },
   "pages": {
-    "printers": "Impressoras",
     "printerDetail": "Detalhes da impressora",
     "myPrinters": "Minhas impressoras",
     "printerForm": "Impressora",
@@ -99,5 +98,23 @@
     "email": "E-mail inválido",
     "maxLength": "Deve ter no máximo {limit} caracteres",
     "passwordMismatch": "As senhas não coincidem"
+  },
+  "printers": {
+    "list": {
+      "title": "Impressoras",
+      "search": "Buscar por nome ou modelo",
+      "sort": "Ordenar por",
+      "sortNewest": "Mais recentes",
+      "sortPriceAsc": "Menor preço",
+      "sortPriceDesc": "Maior preço",
+      "onlyAvailable": "Só disponíveis",
+      "empty": "Nenhuma impressora encontrada.",
+      "clearFilters": "Limpar filtros",
+      "available": "Disponível",
+      "unavailable": "Ocupada",
+      "owner": "por {name}",
+      "perHour": "{price} / hora",
+      "noPhoto": "Impressora sem foto"
+    }
   }
 }

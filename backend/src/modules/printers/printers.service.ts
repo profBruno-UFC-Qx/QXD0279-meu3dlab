@@ -1,8 +1,13 @@
 import { ConflictError, ForbiddenError } from "../../shared/errors/index.ts";
 import type { AuthUser } from "../../shared/types/auth-user.ts";
 import type { PageRequest, Paginated } from "../../shared/types/paginated.ts";
+import type { SortRequest } from "../../shared/types/sort.ts";
 import { toPaginated } from "../../shared/utils/pagination.ts";
-import type { PrinterFilter, PrinterInput } from "./printers.dto.ts";
+import type {
+  MyPrinterSortField,
+  PrinterFilter,
+  PrinterInput,
+} from "./printers.dto.ts";
 import type { Printer } from "./printers.model.ts";
 import type { PrintersRepository } from "./printers.repository.ts";
 
@@ -31,10 +36,12 @@ export class PrintersService {
   async listByOwner(
     ownerId: string,
     page: PageRequest,
+    sort: SortRequest<MyPrinterSortField>,
   ): Promise<Paginated<Printer>> {
     const { items, total } = await this.printersRepository.findAllByOwner(
       ownerId,
       page,
+      sort,
     );
     return toPaginated(items, total, page);
   }

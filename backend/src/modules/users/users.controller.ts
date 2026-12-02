@@ -3,6 +3,7 @@ import { HTTP_STATUS } from "../../shared/constants/http-status.ts";
 import { PageQueryDto } from "../../shared/dto/page-query.dto.ts";
 import { toPrinterResponse } from "../printers/printers.dto.ts";
 import {
+  UserListQueryDto,
   UserParamsDto,
   toUserListItemResponse,
   toUserResponse,
@@ -17,8 +18,11 @@ export class UsersController {
   }
 
   list = async (req: Request, res: Response): Promise<void> => {
-    const query = PageQueryDto.parse(req.query);
-    const result = await this.usersService.list(query);
+    const { page, pageSize, sortBy, order } = UserListQueryDto.parse(req.query);
+    const result = await this.usersService.list(
+      { page, pageSize },
+      { sortBy, order },
+    );
     res
       .status(HTTP_STATUS.OK)
       .json({ ...result, data: result.data.map(toUserListItemResponse) });

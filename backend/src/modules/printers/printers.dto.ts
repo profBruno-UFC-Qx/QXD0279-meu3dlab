@@ -1,6 +1,7 @@
 import { z } from "../../shared/docs/zod.ts";
 import { PageQueryDto } from "../../shared/dto/page-query.dto.ts";
 import { paginatedResponseDto } from "../../shared/dto/paginated-response.dto.ts";
+import { SortOrderDto } from "../../shared/dto/sort-query.dto.ts";
 import type { Printer } from "./printers.model.ts";
 
 export const PRINTER_SORTS = ["newest", "price_asc", "price_desc"] as const;
@@ -23,6 +24,21 @@ export const PrinterListQueryDto = PageQueryDto.extend({
 });
 
 export type PrinterListQuery = z.infer<typeof PrinterListQueryDto>;
+
+/** Columns of `GET /me/printers` that can be sorted. */
+export const MY_PRINTER_SORT_FIELDS = ["name", "price", "available"] as const;
+
+export type MyPrinterSortField = (typeof MY_PRINTER_SORT_FIELDS)[number];
+
+export const MyPrinterListQueryDto = PageQueryDto.extend({
+  sortBy: z
+    .enum(MY_PRINTER_SORT_FIELDS)
+    .optional()
+    .openapi({ description: "Omit for the default order (newest first)" }),
+  order: SortOrderDto,
+});
+
+export type MyPrinterListQuery = z.infer<typeof MyPrinterListQueryDto>;
 
 export const PrinterParamsDto = z.object({
   id: z.uuidv4().openapi({ param: { name: "id", in: "path" } }),

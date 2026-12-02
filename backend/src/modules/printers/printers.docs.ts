@@ -1,7 +1,7 @@
 import type { OpenAPIRegistry } from "@asteasolutions/zod-to-openapi";
 import { BEARER_AUTH, errorResponse } from "../../shared/docs/registry.ts";
-import { PageQueryDto } from "../../shared/dto/page-query.dto.ts";
 import {
+  MyPrinterListQueryDto,
   PaginatedPrintersResponseDto,
   PrinterInputDto,
   PrinterListQueryDto,
@@ -48,9 +48,9 @@ export function registerPrintersDocs(registry: OpenAPIRegistry): void {
     method: "get",
     path: "/me/printers",
     tags: ["Printers"],
-    summary: "List the logged-in user's printers, newest first",
+    summary: "List the logged-in user's printers, newest first by default",
     security: [{ [BEARER_AUTH]: [] }],
-    request: { query: PageQueryDto },
+    request: { query: MyPrinterListQueryDto },
     responses: {
       200: {
         description: "Paginated printers of the user",

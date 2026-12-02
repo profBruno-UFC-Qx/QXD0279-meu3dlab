@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
 import { HTTP_STATUS } from "../../shared/constants/http-status.ts";
-import { PageQueryDto } from "../../shared/dto/page-query.dto.ts";
 import { getAuthUser } from "../../shared/utils/request.ts";
 import {
+  MyPrinterListQueryDto,
   PrinterInputDto,
   PrinterListQueryDto,
   PrinterParamsDto,
@@ -26,10 +26,13 @@ export class PrintersController {
   };
 
   listMine = async (req: Request, res: Response): Promise<void> => {
-    const page = PageQueryDto.parse(req.query);
+    const { page, pageSize, sortBy, order } = MyPrinterListQueryDto.parse(
+      req.query,
+    );
     const result = await this.printersService.listByOwner(
       getAuthUser(req).id,
-      page,
+      { page, pageSize },
+      { sortBy, order },
     );
     res
       .status(HTTP_STATUS.OK)

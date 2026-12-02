@@ -1,7 +1,9 @@
 import type { PageRequest, Paginated } from "../../shared/types/paginated.ts";
+import type { SortRequest } from "../../shared/types/sort.ts";
 import { toPaginated } from "../../shared/utils/pagination.ts";
 import type { Printer } from "../printers/printers.model.ts";
 import type { PrintersService } from "../printers/printers.service.ts";
+import type { UserSortField } from "./users.dto.ts";
 import type { User } from "./users.model.ts";
 import type { UsersRepository } from "./users.repository.ts";
 
@@ -22,8 +24,11 @@ export class UsersService {
     this.printersService = printersService;
   }
 
-  async list(page: PageRequest): Promise<Paginated<UserWithPrinterCount>> {
-    const { items, total } = await this.usersRepository.findAll(page);
+  async list(
+    page: PageRequest,
+    sort: SortRequest<UserSortField>,
+  ): Promise<Paginated<UserWithPrinterCount>> {
+    const { items, total } = await this.usersRepository.findAll(page, sort);
     const counts = await this.printersService.countByOwners(
       items.map((user: User): string => user.id),
     );
@@ -44,6 +49,7 @@ export class UsersService {
     page: PageRequest,
   ): Promise<Paginated<Printer>> {
     await this.usersRepository.findById(userId);
-    return this.printersService.listByOwner(userId, page);
+    // No `sortBy`: the default order (newest first).
+    return this.printersService.listByOwner(userId, page, { order: "asc" });
   }
 }

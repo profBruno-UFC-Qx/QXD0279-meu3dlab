@@ -1,7 +1,9 @@
 import type { Repository } from "typeorm";
 import { NotFoundError } from "../../shared/errors/index.ts";
 import type { PageRequest, PageResult } from "../../shared/types/paginated.ts";
+import type { SortRequest } from "../../shared/types/sort.ts";
 import { toSkipTake } from "../../shared/utils/pagination.ts";
+import type { UserSortField } from "./users.dto.ts";
 import type { NewUser, User } from "./users.model.ts";
 
 export class UsersRepository {
@@ -11,11 +13,45 @@ export class UsersRepository {
     this.repository = repository;
   }
 
-  async findAll(page: PageRequest): Promise<PageResult<User>> {
-    const [items, total] = await this.repository.findAndCount({
-      order: { createdAt: "ASC", id: "ASC" },
-      ...toSkipTake(page),
-    });
+  /** Oldest first unless `sort.sortBy` is set; `id` breaks ties. */
+  async findAll(
+    page: PageRequest,
+    sort: SortRequest<UserSortField>,
+  ): Promise<PageResult<User>> {
+    const query = this.repository.createQueryBuilder("user");
+    const direction = sort.order === "desc" ? "DESC" : "ASC";
+
+    switch (sort.sortBy) {
+      case undefined:
+        query.orderBy("user.createdAt", "ASC").addOrderBy("user.id", "ASC");
+        break;
+      case "printersCount":
+        // The only place this repository reads `printers`: counting in SQL lets
+        // the database sort and paginate. Soft-deleted printers don't count.
+        query
+          .addSelect(
+            `(SELECT COUNT(*) FROM printers p WHERE p.owner_id = "user"."id" AND p.deleted_at IS NULL)`,
+            "printers_count",
+          )
+          .orderBy("printers_count", direction)
+          .addOrderBy("user.id", direction);
+        break;
+      case "username":
+      case "email":
+        // Case-insensitive, so "ana" and "Bruno" sort together.
+        query
+          .addSelect(`LOWER(user.${sort.sortBy})`, "sort_key")
+          .orderBy("sort_key", direction)
+          .addOrderBy("user.id", direction);
+        break;
+      default:
+        query
+          .orderBy(`user.${sort.sortBy}`, direction)
+          .addOrderBy("user.id", direction);
+    }
+
+    const { skip, take } = toSkipTake(page);
+    const [items, total] = await query.skip(skip).take(take).getManyAndCount();
     return { items, total };
   }
 

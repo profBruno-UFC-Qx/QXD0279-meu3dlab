@@ -1,5 +1,8 @@
 import { randomUUID } from "node:crypto";
-import type { PrinterFilter } from "../modules/printers/printers.dto.ts";
+import type {
+  MyPrinterSortField,
+  PrinterFilter,
+} from "../modules/printers/printers.dto.ts";
 import type {
   NewPrinter,
   Printer,
@@ -7,8 +10,18 @@ import type {
 import type { PrintersRepository } from "../modules/printers/printers.repository.ts";
 import { NotFoundError } from "../shared/errors/index.ts";
 import type { PageRequest, PageResult } from "../shared/types/paginated.ts";
+import type { SortRequest } from "../shared/types/sort.ts";
 import { toSkipTake } from "../shared/utils/pagination.ts";
 import type { InMemoryUsersRepository } from "./in-memory-users-repository.ts";
+
+/** Ascending order for the column types the fakes sort by. */
+export function compareValues(
+  a: string | number | boolean,
+  b: string | number | boolean,
+): number {
+  if (typeof a === "string" && typeof b === "string") return a.localeCompare(b);
+  return Number(a) - Number(b);
+}
 
 /** Test double with the same public methods as `PrintersRepository`, backed by an array. */
 export class InMemoryPrintersRepository {
@@ -58,10 +71,20 @@ export class InMemoryPrintersRepository {
   async findAllByOwner(
     ownerId: string,
     page: PageRequest,
+    sort: SortRequest<MyPrinterSortField>,
   ): Promise<PageResult<Printer>> {
     const mine = this.live()
       .filter((printer: Printer): boolean => printer.ownerId === ownerId)
       .reverse();
+    const { sortBy } = sort;
+    if (sortBy !== undefined) {
+      const sign = sort.order === "desc" ? -1 : 1;
+      mine.sort(
+        (a: Printer, b: Printer): number =>
+          sign *
+          (compareValues(a[sortBy], b[sortBy]) || a.id.localeCompare(b.id)),
+      );
+    }
     const { skip, take } = toSkipTake(page);
     return { items: mine.slice(skip, skip + take), total: mine.length };
   }

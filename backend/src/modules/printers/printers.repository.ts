@@ -1,8 +1,9 @@
 import type { Repository, SelectQueryBuilder } from "typeorm";
 import { NotFoundError } from "../../shared/errors/index.ts";
 import type { PageRequest, PageResult } from "../../shared/types/paginated.ts";
+import type { SortRequest } from "../../shared/types/sort.ts";
 import { toSkipTake } from "../../shared/utils/pagination.ts";
-import type { PrinterFilter } from "./printers.dto.ts";
+import type { MyPrinterSortField, PrinterFilter } from "./printers.dto.ts";
 import type { NewPrinter, Printer } from "./printers.model.ts";
 
 /** Escapes LIKE wildcards so user input is matched literally. */
@@ -42,21 +43,36 @@ export class PrintersRepository {
     return { items, total };
   }
 
-  /** The owner's printers, newest first. */
+  /** The owner's printers, newest first unless `sort.sortBy` is set; `id` breaks ties. */
   async findAllByOwner(
     ownerId: string,
     page: PageRequest,
+    sort: SortRequest<MyPrinterSortField>,
   ): Promise<PageResult<Printer>> {
-    const { skip, take } = toSkipTake(page);
-    const [items, total] = await this.repository
+    const query = this.repository
       .createQueryBuilder("printer")
       .innerJoinAndSelect("printer.owner", "owner")
-      .where("printer.ownerId = :ownerId", { ownerId })
-      .orderBy("printer.createdAt", "DESC")
-      .addOrderBy("printer.id", "DESC")
-      .skip(skip)
-      .take(take)
-      .getManyAndCount();
+      .where("printer.ownerId = :ownerId", { ownerId });
+
+    if (sort.sortBy === undefined) {
+      query
+        .orderBy("printer.createdAt", "DESC")
+        .addOrderBy("printer.id", "DESC");
+    } else {
+      const direction = sort.order === "desc" ? "DESC" : "ASC";
+      if (sort.sortBy === "name") {
+        // Case-insensitive, so "bambu" and "Prusa" sort together.
+        query
+          .addSelect("LOWER(printer.name)", "sort_key")
+          .orderBy("sort_key", direction);
+      } else {
+        query.orderBy(`printer.${sort.sortBy}`, direction);
+      }
+      query.addOrderBy("printer.id", direction);
+    }
+
+    const { skip, take } = toSkipTake(page);
+    const [items, total] = await query.skip(skip).take(take).getManyAndCount();
     return { items, total };
   }
 

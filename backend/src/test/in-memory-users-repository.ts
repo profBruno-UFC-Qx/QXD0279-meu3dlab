@@ -1,20 +1,41 @@
 import { randomUUID } from "node:crypto";
+import type { UserSortField } from "../modules/users/users.dto.ts";
 import type { NewUser, User } from "../modules/users/users.model.ts";
 import type { UsersRepository } from "../modules/users/users.repository.ts";
 import { NotFoundError } from "../shared/errors/index.ts";
 import type { PageRequest, PageResult } from "../shared/types/paginated.ts";
+import type { SortRequest } from "../shared/types/sort.ts";
 import { toSkipTake } from "../shared/utils/pagination.ts";
+import { compareValues } from "./in-memory-printers-repository.ts";
 
 /** Test double with the same public methods as `UsersRepository`, backed by an array. */
 export class InMemoryUsersRepository {
   readonly users: User[] = [];
+  /** Live printers of a user; `build-test-app.ts` links it to the printers fake. */
+  printersCountOf: (userId: string) => number = (): number => 0;
 
-  async findAll(page: PageRequest): Promise<PageResult<User>> {
+  async findAll(
+    page: PageRequest,
+    sort: SortRequest<UserSortField>,
+  ): Promise<PageResult<User>> {
+    const { sortBy } = sort;
+    const sorted = [...this.users];
+    if (sortBy !== undefined) {
+      const valueOf = (user: User): string | number =>
+        sortBy === "printersCount"
+          ? this.printersCountOf(user.id)
+          : sortBy === "createdAt"
+            ? user.createdAt.getTime()
+            : user[sortBy];
+      const sign = sort.order === "desc" ? -1 : 1;
+      sorted.sort(
+        (a: User, b: User): number =>
+          sign *
+          (compareValues(valueOf(a), valueOf(b)) || a.id.localeCompare(b.id)),
+      );
+    }
     const { skip, take } = toSkipTake(page);
-    return {
-      items: this.users.slice(skip, skip + take),
-      total: this.users.length,
-    };
+    return { items: sorted.slice(skip, skip + take), total: sorted.length };
   }
 
   async findById(id: string): Promise<User> {

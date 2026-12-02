@@ -4,6 +4,7 @@ import { PageQueryDto } from "../../shared/dto/page-query.dto.ts";
 import { PaginatedPrintersResponseDto } from "../printers/printers.dto.ts";
 import {
   PaginatedUsersResponseDto,
+  UserListQueryDto,
   UserParamsDto,
   UserResponseDto,
 } from "./users.dto.ts";
@@ -13,9 +14,9 @@ export function registerUsersDocs(registry: OpenAPIRegistry): void {
     method: "get",
     path: "/users",
     tags: ["Users"],
-    summary: "List users (admin)",
+    summary: "List users with their printer count (admin)",
     security: [{ [BEARER_AUTH]: [] }],
-    request: { query: PageQueryDto },
+    request: { query: UserListQueryDto },
     responses: {
       200: {
         description: "Paginated users",

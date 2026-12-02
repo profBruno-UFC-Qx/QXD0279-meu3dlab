@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createApp } from "../app.ts";
 import { buildContainer } from "../container.ts";
+import type { Printer } from "../modules/printers/printers.model.ts";
 import type { Env } from "../shared/config/env.ts";
 import { InMemoryPrintersRepository } from "./in-memory-printers-repository.ts";
 import { InMemoryUsersRepository } from "./in-memory-users-repository.ts";
@@ -25,6 +26,11 @@ export type TestApp = {
 export function buildTestApp(envOverrides: Partial<Env> = {}): TestApp {
   const usersRepository = new InMemoryUsersRepository();
   const printersRepository = new InMemoryPrintersRepository(usersRepository);
+  usersRepository.printersCountOf = (userId: string): number =>
+    printersRepository.printers.filter(
+      (printer: Printer): boolean =>
+        printer.ownerId === userId && printer.deletedAt === null,
+    ).length;
   const container = buildContainer(
     { ...testEnv, ...envOverrides },
     {

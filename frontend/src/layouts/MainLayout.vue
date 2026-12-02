@@ -22,7 +22,6 @@ const NAV_SECTIONS = {
     "printer-jobs",
     "my-jobs",
     "admin",
-    "admin-users",
   ],
   login: ["login", "register"],
 } as const satisfies Record<string, readonly string[]>;

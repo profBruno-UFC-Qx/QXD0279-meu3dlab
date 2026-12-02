@@ -16,7 +16,6 @@ import PrinterForm from "@/pages/me/PrinterForm.vue";
 import PrinterJobs from "@/pages/me/PrinterJobs.vue";
 import MyPrintJobs from "@/pages/me/MyPrintJobs.vue";
 import Dashboard from "@/pages/admin/Dashboard.vue";
-import UserList from "@/pages/admin/UserList.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -58,10 +57,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "admin",
         meta: { requiresAuth: true, requiresAdmin: true },
-        children: [
-          { path: "", name: "admin", component: Dashboard },
-          { path: "users", name: "admin-users", component: UserList },
-        ],
+        children: [{ path: "", name: "admin", component: Dashboard }],
       },
       { path: "login", name: "login", component: Login },
       { path: "register", name: "register", component: Register },

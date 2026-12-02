@@ -2,16 +2,22 @@
 import { computed, onBeforeMount, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import type { QTableColumn } from "quasar";
-import {
-  onBeforeRouteUpdate,
-  useRoute,
-  useRouter,
-  type LocationQuery,
-} from "vue-router";
+import { onBeforeRouteUpdate, useRoute, useRouter } from "vue-router";
 import { useT } from "@/i18n";
 import { UserService } from "@/api/UserService";
-import type { Role, UserListItem } from "@/types";
+import {
+  USER_SORT_FIELDS,
+  type ListQuery,
+  type Role,
+  type UserListItem,
+  type UserSortField,
+} from "@/types";
 import { formatDate } from "@/utils/format";
+import {
+  parseListQuery,
+  sortToRouteQuery,
+  toTablePagination,
+} from "@/utils/table-sort";
 import Alert from "@/components/Alert.vue";
 import UserPrintersDialog from "@/components/UserPrintersDialog.vue";
 
@@ -25,6 +31,10 @@ const pageSize = ref(1);
 const page = ref(1);
 const loading = ref(true);
 const error = ref<string | null>(null);
+const listQuery = ref<ListQuery<UserSortField>>({});
+const tablePagination = computed(() =>
+  toTablePagination(listQuery.value, total.value),
+);
 const selectedUser = ref<UserListItem | null>(null);
 const dialogOpen = ref(false);
 
@@ -35,24 +45,28 @@ const pageCount = computed(() =>
 const columns = computed<QTableColumn<UserListItem>[]>(() => [
   {
     name: "username",
+    sortable: true,
     label: t("admin.users.columns.username"),
     field: "username",
     align: "left",
   },
   {
     name: "email",
+    sortable: true,
     label: t("admin.users.columns.email"),
     field: "email",
     align: "left",
   },
   {
     name: "role",
+    sortable: true,
     label: t("admin.users.columns.role"),
     field: "role",
     align: "center",
   },
   {
     name: "createdAt",
+    sortable: true,
     label: t("admin.users.columns.createdAt"),
     field: "createdAt",
     align: "left",
@@ -60,6 +74,7 @@ const columns = computed<QTableColumn<UserListItem>[]>(() => [
   },
   {
     name: "printersCount",
+    sortable: true,
     label: t("admin.users.columns.printers"),
     field: "printersCount",
     align: "center",
@@ -72,16 +87,12 @@ const columns = computed<QTableColumn<UserListItem>[]>(() => [
   },
 ]);
 
-function parsePage(query: LocationQuery): number {
-  const value = Number(query.page);
-  return Number.isInteger(value) && value > 1 ? value : 1;
-}
-
-async function loadUsers(target: number) {
+async function loadUsers(query: ListQuery<UserSortField>) {
+  listQuery.value = query;
   loading.value = true;
   error.value = null;
   try {
-    const result = await UserService.findAll(target);
+    const result = await UserService.findAll(query);
     users.value = result.data;
     total.value = result.total;
     pageSize.value = result.pageSize;
@@ -103,13 +114,19 @@ function roleLabel(role: Role): string {
   return t(`profile.roles.${role}`);
 }
 
+function onSort(request: Parameters<typeof sortToRouteQuery>[0]) {
+  router.push({ query: { ...route.query, ...sortToRouteQuery(request) } });
+}
+
 function showPrinters(user: UserListItem) {
   selectedUser.value = user;
   dialogOpen.value = true;
 }
 
-onBeforeMount(() => loadUsers(parsePage(route.query)));
-onBeforeRouteUpdate((to) => loadUsers(parsePage(to.query)));
+onBeforeMount(() => loadUsers(parseListQuery(route.query, USER_SORT_FIELDS)));
+onBeforeRouteUpdate((to) =>
+  loadUsers(parseListQuery(to.query, USER_SORT_FIELDS)),
+);
 </script>
 
 <template>
@@ -129,11 +146,12 @@ onBeforeRouteUpdate((to) => loadUsers(parsePage(to.query)));
     :rows="users"
     :columns="columns"
     :loading="loading"
-    :pagination="{ rowsPerPage: 0 }"
+    :pagination="tablePagination"
     hide-pagination
     :no-data-label="t('admin.users.empty')"
     :loading-label="t('common.loading')"
     :aria-label="t('admin.users.title')"
+    @request="onSort"
   >
     <template #body-cell-role="props">
       <q-td :props="props">

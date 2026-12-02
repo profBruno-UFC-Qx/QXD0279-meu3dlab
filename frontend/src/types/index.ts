@@ -61,6 +61,31 @@ export type PrintJob = {
   createdAt: string;
 };
 
+export type SortOrder = "asc" | "desc";
+
+/** Page and column sort of a server-sorted list. No `sortBy` means the default order. */
+export type ListQuery<F extends string> = {
+  page?: number;
+  sortBy?: F;
+  order?: SortOrder;
+};
+
+/** Sortable columns of `GET /users` (admin). */
+export const USER_SORT_FIELDS = [
+  "username",
+  "email",
+  "role",
+  "createdAt",
+  "printersCount",
+] as const;
+
+export type UserSortField = (typeof USER_SORT_FIELDS)[number];
+
+/** Sortable columns of `GET /me/printers`. */
+export const MY_PRINTER_SORT_FIELDS = ["name", "price", "available"] as const;
+
+export type MyPrinterSortField = (typeof MY_PRINTER_SORT_FIELDS)[number];
+
 export type Paginated<T> = {
   data: T[];
   page: number;

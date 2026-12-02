@@ -2,16 +2,21 @@
 import { computed, onBeforeMount, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useQuasar, type QTableColumn } from "quasar";
-import {
-  onBeforeRouteUpdate,
-  useRoute,
-  useRouter,
-  type LocationQuery,
-} from "vue-router";
+import { onBeforeRouteUpdate, useRoute, useRouter } from "vue-router";
 import { useT } from "@/i18n";
 import { PrinterService } from "@/api/PrinterService";
-import type { Printer } from "@/types";
+import {
+  MY_PRINTER_SORT_FIELDS,
+  type ListQuery,
+  type MyPrinterSortField,
+  type Printer,
+} from "@/types";
 import { formatPrice } from "@/utils/format";
+import {
+  parseListQuery,
+  sortToRouteQuery,
+  toTablePagination,
+} from "@/utils/table-sort";
 import PrinterPhoto from "@/components/PrinterPhoto.vue";
 import Alert from "@/components/Alert.vue";
 
@@ -27,6 +32,11 @@ const page = ref(1);
 const loading = ref(true);
 const error = ref<string | null>(null);
 
+const listQuery = ref<ListQuery<MyPrinterSortField>>({});
+const tablePagination = computed(() =>
+  toTablePagination(listQuery.value, total.value),
+);
+
 const pageCount = computed(() =>
   Math.max(1, Math.ceil(total.value / pageSize.value)),
 );
@@ -40,12 +50,14 @@ const columns = computed<QTableColumn<Printer>[]>(() => [
   },
   {
     name: "name",
+    sortable: true,
     label: t("printers.mine.columns.name"),
     field: "name",
     align: "left",
   },
   {
     name: "price",
+    sortable: true,
     label: t("printers.mine.columns.price"),
     field: "price",
     align: "right",
@@ -53,6 +65,7 @@ const columns = computed<QTableColumn<Printer>[]>(() => [
   },
   {
     name: "available",
+    sortable: true,
     label: t("printers.mine.columns.status"),
     field: "available",
     align: "center",
@@ -65,16 +78,16 @@ const columns = computed<QTableColumn<Printer>[]>(() => [
   },
 ]);
 
-function parsePage(query: LocationQuery): number {
-  const value = Number(query.page);
-  return Number.isInteger(value) && value > 1 ? value : 1;
+function currentQuery(): ListQuery<MyPrinterSortField> {
+  return parseListQuery(route.query, MY_PRINTER_SORT_FIELDS);
 }
 
-async function loadPrinters(target: number) {
+async function loadPrinters(query: ListQuery<MyPrinterSortField>) {
+  listQuery.value = query;
   loading.value = true;
   error.value = null;
   try {
-    const result = await PrinterService.findMine(target);
+    const result = await PrinterService.findMine(query);
     printers.value = result.data;
     total.value = result.total;
     pageSize.value = result.pageSize;
@@ -92,8 +105,14 @@ function goToPage(target: number) {
   });
 }
 
-onBeforeMount(() => loadPrinters(parsePage(route.query)));
-onBeforeRouteUpdate((to) => loadPrinters(parsePage(to.query)));
+function onSort(request: Parameters<typeof sortToRouteQuery>[0]) {
+  router.push({ query: { ...route.query, ...sortToRouteQuery(request) } });
+}
+
+onBeforeMount(() => loadPrinters(currentQuery()));
+onBeforeRouteUpdate((to) =>
+  loadPrinters(parseListQuery(to.query, MY_PRINTER_SORT_FIELDS)),
+);
 
 async function deletePrinter(printer: Printer) {
   $q.loading.show({ message: t("printers.mine.deleting") });
@@ -105,7 +124,7 @@ async function deletePrinter(printer: Printer) {
     });
     // Deleting the last row of a page moves back one page.
     if (printers.value.length === 1 && page.value > 1) goToPage(page.value - 1);
-    else await loadPrinters(page.value);
+    else await loadPrinters(currentQuery());
   } catch (e) {
     $q.notify({ type: "negative", message: (e as Error).message });
   } finally {
@@ -149,11 +168,12 @@ function confirmDelete(printer: Printer) {
     :rows="printers"
     :columns="columns"
     :loading="loading"
-    :pagination="{ rowsPerPage: 0 }"
+    :pagination="tablePagination"
     hide-pagination
     :no-data-label="t('printers.mine.empty')"
     :loading-label="t('common.loading')"
     :aria-label="t('printers.mine.title')"
+    @request="onSort"
   >
     <template #body-cell-photo="props">
       <q-td :props="props">

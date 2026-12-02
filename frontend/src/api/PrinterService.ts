@@ -1,5 +1,13 @@
 import { request } from ".";
-import type { Paginated, Printer, PrinterInput, PrinterQuery } from "@/types";
+import { toListSearch } from "./list-query";
+import type {
+  ListQuery,
+  MyPrinterSortField,
+  Paginated,
+  Printer,
+  PrinterInput,
+  PrinterQuery,
+} from "@/types";
 
 function toSearchParams(query: PrinterQuery): string {
   const params = new URLSearchParams();
@@ -18,12 +26,11 @@ export const PrinterService = {
 
   findById: (id: string) => request<Printer>(`/printers/${id}`),
 
-  /** Printers of the logged-in user, newest first. */
-  findMine: (page = 1) =>
-    request<Paginated<Printer>>(
-      `/me/printers${page > 1 ? `?page=${page}` : ""}`,
-      { auth: true },
-    ),
+  /** Printers of the logged-in user, newest first unless `sortBy` is set. */
+  findMine: (query: ListQuery<MyPrinterSortField> = {}) =>
+    request<Paginated<Printer>>(`/me/printers${toListSearch(query)}`, {
+      auth: true,
+    }),
 
   create: (input: PrinterInput) =>
     request<Printer>("/printers", {

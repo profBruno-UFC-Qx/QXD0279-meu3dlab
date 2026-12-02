@@ -12,6 +12,7 @@ export function createUsersRouter(
   router.use("/users", authenticate, authorize(ROLE.ADMIN));
   router.get("/users", controller.list);
   router.get("/users/:id", controller.getById);
+  router.get("/users/:id/printers", controller.listPrinters);
 
   return router;
 }

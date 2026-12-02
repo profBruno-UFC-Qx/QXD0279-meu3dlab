@@ -1,5 +1,6 @@
 import type { PageRequest, Paginated } from "../../shared/types/paginated.ts";
 import { toPaginated } from "../../shared/utils/pagination.ts";
+import type { Printer } from "../printers/printers.model.ts";
 import type { PrintersService } from "../printers/printers.service.ts";
 import type { User } from "./users.model.ts";
 import type { UsersRepository } from "./users.repository.ts";
@@ -35,5 +36,14 @@ export class UsersService {
 
   getById(id: string): Promise<User> {
     return this.usersRepository.findById(id);
+  }
+
+  /** Throws `NotFoundError` when no user has this id. */
+  async listPrinters(
+    userId: string,
+    page: PageRequest,
+  ): Promise<Paginated<Printer>> {
+    await this.usersRepository.findById(userId);
+    return this.printersService.listByOwner(userId, page);
   }
 }

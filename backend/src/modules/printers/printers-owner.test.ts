@@ -131,6 +131,43 @@ describe("printers owner routes", (): void => {
     assert.equal((await request(ctx.app).get("/me/printers")).status, 401);
   });
 
+  it("sorts my printers by a column in both directions", async (): Promise<void> => {
+    await createAs(alice, { ...input, name: "Oficina", price: 15 });
+    await createAs(alice, { ...input, name: "Ender", price: 8 });
+    await createAs(alice, { ...input, name: "Bambu", price: 25 });
+
+    async function sorted(query: string): Promise<string[]> {
+      const res = await request(ctx.app)
+        .get(`/me/printers${query}`)
+        .set("Authorization", alice);
+      assert.equal(res.status, 200);
+      return names(res.body);
+    }
+
+    assert.deepEqual(await sorted("?sortBy=price"), [
+      "Ender",
+      "Oficina",
+      "Bambu",
+    ]);
+    assert.deepEqual(await sorted("?sortBy=price&order=desc"), [
+      "Bambu",
+      "Oficina",
+      "Ender",
+    ]);
+    assert.deepEqual(await sorted("?sortBy=name"), [
+      "Bambu",
+      "Ender",
+      "Oficina",
+    ]);
+    // No sortBy: back to newest first.
+    assert.deepEqual(await sorted(""), ["Bambu", "Ender", "Oficina"]);
+
+    const invalid = await request(ctx.app)
+      .get("/me/printers?sortBy=ownerId")
+      .set("Authorization", alice);
+    assert.equal(invalid.status, 400);
+  });
+
   it("lets the owner update a printer", async (): Promise<void> => {
     const printer = await createAs(alice);
 

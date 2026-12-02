@@ -8,6 +8,9 @@ export type User = {
   createdAt: string;
 };
 
+/** Row of the admin user list (`GET /users`). */
+export type UserListItem = User & { printersCount: number };
+
 export type Printer = {
   id: string;
   owner: Pick<User, "id" | "username">;

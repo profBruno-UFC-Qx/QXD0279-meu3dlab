@@ -87,8 +87,7 @@
   "pages": {
     "printerJobs": "Pedidos da impressora",
     "myJobs": "Meus pedidos",
-    "adminDashboard": "Painel administrativo",
-    "adminUsers": "Usuários"
+    "adminDashboard": "Painel administrativo"
   },
   "validation": {
     "required": "Campo obrigatório",
@@ -172,6 +171,23 @@
     "roles": {
       "user": "Usuário",
       "admin": "Administrador"
+    }
+  },
+  "admin": {
+    "users": {
+      "title": "Usuários",
+      "columns": {
+        "username": "Usuário",
+        "email": "E-mail",
+        "role": "Perfil",
+        "createdAt": "Membro desde",
+        "printers": "Impressoras",
+        "actions": "Ações"
+      },
+      "viewPrinters": "Ver impressoras",
+      "empty": "Nenhum usuário cadastrado.",
+      "printersTitle": "Impressoras de {username}",
+      "noPrinters": "Este usuário não tem impressoras."
     }
   }
 }

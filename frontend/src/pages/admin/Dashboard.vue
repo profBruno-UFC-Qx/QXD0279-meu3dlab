@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { useT } from "@/i18n";
+import AdminUsersTable from "@/components/AdminUsersTable.vue";
 
 const t = useT();
 </script>
 
 <template>
-  <div>
-    <h1 class="text-h5">{{ t("pages.adminDashboard") }}</h1>
-    <p class="text-grey">{{ t("common.underConstruction") }}</p>
-  </div>
+  <h1 class="text-h5 q-mt-none q-mb-md">{{ t("pages.adminDashboard") }}</h1>
+  <AdminUsersTable />
 </template>

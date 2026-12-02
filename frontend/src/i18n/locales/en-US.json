@@ -87,8 +87,7 @@
   "pages": {
     "printerJobs": "Printer orders",
     "myJobs": "My orders",
-    "adminDashboard": "Admin dashboard",
-    "adminUsers": "Users"
+    "adminDashboard": "Admin dashboard"
   },
   "validation": {
     "required": "Required field",
@@ -172,6 +171,23 @@
     "roles": {
       "user": "User",
       "admin": "Administrator"
+    }
+  },
+  "admin": {
+    "users": {
+      "title": "Users",
+      "columns": {
+        "username": "Username",
+        "email": "Email",
+        "role": "Role",
+        "createdAt": "Member since",
+        "printers": "Printers",
+        "actions": "Actions"
+      },
+      "viewPrinters": "View printers",
+      "empty": "No users yet.",
+      "printersTitle": "{username}'s printers",
+      "noPrinters": "This user has no printers."
     }
   }
 }

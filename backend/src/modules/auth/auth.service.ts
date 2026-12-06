@@ -51,6 +51,7 @@ export class AuthService {
     const user = await this.usersRepository.create({
       username: input.username,
       email: input.email,
+      phone: input.phone,
       passwordHash: await this.passwordHasher.hash(input.password),
       role: ROLE.USER,
     });

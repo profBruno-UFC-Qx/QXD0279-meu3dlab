@@ -28,6 +28,7 @@ async function registerAndGetToken(
     .send({
       username,
       email: `${username}@example.com`,
+      phone: "85912345678",
       password: "secret123",
     });
   return `Bearer ${res.body.token}`;

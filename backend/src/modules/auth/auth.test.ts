@@ -6,6 +6,7 @@ import { buildTestApp, type TestApp } from "../../test/build-test-app.ts";
 const alice = {
   username: "alice",
   email: "alice@example.com",
+  phone: "85912345678",
   password: "secret123",
 };
 
@@ -43,6 +44,25 @@ describe("auth module", (): void => {
 
     assert.equal(res.status, 400);
     assert.ok(Array.isArray(res.body.issues));
+  });
+
+  it("requires a phone with area code and stores only its digits", async (): Promise<void> => {
+    const { phone: _phone, ...withoutPhone } = alice;
+    for (const body of [
+      withoutPhone,
+      { ...alice, phone: "12345678" },
+      { ...alice, phone: "859123456789" },
+      { ...alice, phone: "8591234567a" },
+    ]) {
+      const res = await request(ctx.app).post("/auth/register").send(body);
+      assert.equal(res.status, 400);
+    }
+
+    const res = await request(ctx.app)
+      .post("/auth/register")
+      .send({ ...alice, phone: "(85) 91234-5678" });
+    assert.equal(res.status, 201);
+    assert.equal(res.body.user.phone, "85912345678");
   });
 
   it("logs in with the right password and rejects the wrong one", async (): Promise<void> => {

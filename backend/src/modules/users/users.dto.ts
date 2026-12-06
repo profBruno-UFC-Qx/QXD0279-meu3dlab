@@ -11,6 +11,7 @@ export const UserResponseDto = z
     id: z.uuid(),
     username: z.string(),
     email: z.email(),
+    phone: z.string(),
     role: z.enum(ROLES),
     createdAt: z.iso.datetime(),
   })
@@ -61,6 +62,7 @@ export function toUserResponse(user: User): UserResponse {
     id: user.id,
     username: user.username,
     email: user.email,
+    phone: user.phone,
     role: user.role,
     createdAt: user.createdAt.toISOString(),
   };

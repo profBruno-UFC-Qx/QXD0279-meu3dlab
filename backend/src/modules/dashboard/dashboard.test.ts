@@ -17,6 +17,7 @@ describe("admin dashboard", (): void => {
       .send({
         username,
         email: `${username}@example.com`,
+        phone: "85912345678",
         password: "secret123",
       });
     assert.equal(res.status, 201);

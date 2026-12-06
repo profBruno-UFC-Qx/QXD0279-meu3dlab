@@ -26,6 +26,7 @@ describe("printers module", (): void => {
     const owner = await ctx.usersRepository.create({
       username: "owner",
       email: "owner@example.com",
+      phone: "85912345678",
       passwordHash: "hash",
       role: "user",
     });

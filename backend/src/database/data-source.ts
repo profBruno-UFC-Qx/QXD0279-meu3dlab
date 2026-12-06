@@ -8,6 +8,7 @@ import { CreatePrinters1764633600001 } from "./migrations/1764633600001-CreatePr
 import { AddPrintersDeletedAt1764806400000 } from "./migrations/1764806400000-AddPrintersDeletedAt.ts";
 import { MakePrintersDescriptionNullable1764979200000 } from "./migrations/1764979200000-MakePrintersDescriptionNullable.ts";
 import { CreateLogins1765065600000 } from "./migrations/1765065600000-CreateLogins.ts";
+import { AddUsersPhone1765152000000 } from "./migrations/1765152000000-AddUsersPhone.ts";
 
 export function createDataSource(env: Env): DataSource {
   return new DataSource({
@@ -24,6 +25,7 @@ export function createDataSource(env: Env): DataSource {
       AddPrintersDeletedAt1764806400000,
       MakePrintersDescriptionNullable1764979200000,
       CreateLogins1765065600000,
+      AddUsersPhone1765152000000,
     ],
     synchronize: false,
     logging:

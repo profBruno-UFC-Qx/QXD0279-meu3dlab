@@ -5,6 +5,7 @@ import type { PasswordHasher } from "../../shared/utils/password.ts";
 export type DevUser = {
   username: string;
   email: string;
+  phone: string;
   password: string;
   role: Role;
 };
@@ -17,12 +18,14 @@ export const DEV_USERS: readonly DevUser[] = [
   {
     username: "user",
     email: "user@meu3dlab.test",
+    phone: "85900000001",
     password: "user",
     role: ROLE.USER,
   },
   {
     username: "admin",
     email: "admin@meu3dlab.test",
+    phone: "85900000002",
     password: "admin",
     role: ROLE.ADMIN,
   },
@@ -48,6 +51,7 @@ export async function seedDevUsers(
     await usersRepository.create({
       username: devUser.username,
       email: devUser.email,
+      phone: devUser.phone,
       passwordHash: await passwordHasher.hash(devUser.password),
       role: devUser.role,
     });

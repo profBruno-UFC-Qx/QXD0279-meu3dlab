@@ -77,7 +77,9 @@
       "hasAccount": "Já tem conta?",
       "login": "Entrar",
       "success": "Conta criada. Bem-vindo!",
-      "conflict": "E-mail ou nome de usuário já em uso."
+      "conflict": "E-mail ou nome de usuário já em uso.",
+      "phone": "Telefone",
+      "phoneHint": "Com DDD. Só clientes que você aceitar verão."
     }
   },
   "notFound": {
@@ -96,7 +98,8 @@
     "email": "E-mail inválido",
     "maxLength": "Deve ter no máximo {limit} caracteres",
     "passwordMismatch": "As senhas não coincidem",
-    "url": "URL inválida (use http:// ou https://)"
+    "url": "URL inválida (use http:// ou https://)",
+    "phone": "Telefone inválido (use DDD + número)"
   },
   "printers": {
     "list": {

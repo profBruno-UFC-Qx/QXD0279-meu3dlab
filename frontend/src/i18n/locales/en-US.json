@@ -77,7 +77,9 @@
       "hasAccount": "Already have an account?",
       "login": "Log in",
       "success": "Account created. Welcome!",
-      "conflict": "Email or username already in use."
+      "conflict": "Email or username already in use.",
+      "phone": "Phone",
+      "phoneHint": "With area code. Only clients you accept see it."
     }
   },
   "notFound": {
@@ -96,7 +98,8 @@
     "email": "Invalid email",
     "maxLength": "Must be at most {limit} characters",
     "passwordMismatch": "Passwords do not match",
-    "url": "Invalid URL (use http:// or https://)"
+    "url": "Invalid URL (use http:// or https://)",
+    "phone": "Invalid phone (use area code + number)"
   },
   "printers": {
     "list": {

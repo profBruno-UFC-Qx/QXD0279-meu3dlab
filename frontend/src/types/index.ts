@@ -4,6 +4,8 @@ export type User = {
   id: string;
   username: string;
   email: string;
+  /** Digits only, with area code. */
+  phone: string;
   role: Role;
   createdAt: string;
 };
@@ -107,6 +109,7 @@ export type AuthResponse = {
 export type RegisterInput = {
   username: string;
   email: string;
+  phone: string;
   password: string;
 };
 

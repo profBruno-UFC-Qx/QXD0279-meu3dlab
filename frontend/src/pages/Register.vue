@@ -10,6 +10,7 @@ import {
   email as emailRule,
   maxLength,
   minLength,
+  phone as phoneRule,
   required,
 } from "@/utils/validation";
 
@@ -19,6 +20,7 @@ const router = useRouter();
 const authStore = useAuthStore();
 const username = ref("");
 const email = ref("");
+const phone = ref("");
 const password = ref("");
 const confirmPassword = ref("");
 const error = ref("");
@@ -35,6 +37,7 @@ async function submit() {
     await authStore.register({
       username: username.value,
       email: email.value,
+      phone: phone.value,
       password: password.value,
     });
     $q.notify({ type: "positive", message: t("auth.register.success") });
@@ -90,6 +93,21 @@ async function submit() {
             :disable="loading"
           >
             <template #prepend><q-icon name="mail" /></template>
+          </q-input>
+          <q-input
+            v-model="phone"
+            outlined
+            type="tel"
+            mask="(##) #####-####"
+            unmasked-value
+            :label="t('auth.register.phone')"
+            :hint="t('auth.register.phoneHint')"
+            autocomplete="tel-national"
+            lazy-rules
+            :rules="[required, phoneRule]"
+            :disable="loading"
+          >
+            <template #prepend><q-icon name="phone" /></template>
           </q-input>
           <q-input
             v-model="password"

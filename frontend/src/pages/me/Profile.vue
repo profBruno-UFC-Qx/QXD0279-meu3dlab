@@ -4,7 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useT } from "@/i18n";
 import { AuthenticationService } from "@/api/AuthenticationService";
 import type { User } from "@/types";
-import { formatDate } from "@/utils/format";
+import { formatDate, formatPhone } from "@/utils/format";
 import LoadingSpinner from "@/components/LoadingSpinner.vue";
 import Alert from "@/components/Alert.vue";
 import MyPrintersTable from "@/components/MyPrintersTable.vue";
@@ -65,6 +65,10 @@ onBeforeMount(loadUser);
         <div class="text-body2">
           <q-icon name="mail" class="q-mr-xs" />
           {{ user.email }}
+        </div>
+        <div class="text-body2">
+          <q-icon name="phone" class="q-mr-xs" />
+          {{ formatPhone(user.phone) }}
         </div>
         <div class="text-body2 text-grey">
           <q-icon name="event" class="q-mr-xs" />

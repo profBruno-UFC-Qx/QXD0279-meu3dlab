@@ -12,3 +12,8 @@ export function formatDate(iso: string, locale: string): string {
     new Date(iso),
   );
 }
+
+/** Formats a phone stored as 10 or 11 digits (e.g. "(85) 91234-5678"). */
+export function formatPhone(digits: string): string {
+  return digits.replace(/^(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
+}

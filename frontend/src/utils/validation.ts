@@ -27,6 +27,11 @@ export const maxLength =
 export const email: ValidationRule = (val) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || t("validation.email");
 
+/** Brazilian phone with area code: 10 or 11 digits, formatted or not. */
+export const phone: ValidationRule = (val) =>
+  /^\d{10,11}$/.test(String(val ?? "").replace(/\D/g, "")) ||
+  t("validation.phone");
+
 /** True for an absolute http(s) URL. */
 export function isHttpUrl(value: unknown): boolean {
   try {

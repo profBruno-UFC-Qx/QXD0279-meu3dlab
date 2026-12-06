@@ -51,6 +51,10 @@ export const PrintJobStatusInputDto = z
 
 export type PrintJobStatusInput = z.infer<typeof PrintJobStatusInputDto>;
 
+const SharedPhoneDto = z.string().nullable().openapi({
+  description: "Only while accepted, printing or done; null otherwise",
+});
+
 const PrintJobUserDto = z.object({ id: z.uuid(), username: z.string() });
 
 export const PrintJobResponseDto = z
@@ -61,9 +65,8 @@ export const PrintJobResponseDto = z
     client: PrintJobUserDto,
     description: z.string(),
     status: z.enum(PRINT_JOB_STATUS),
-    ownerPhone: z.string().nullable().openapi({
-      description: "Only while accepted, printing or done; null otherwise",
-    }),
+    ownerPhone: SharedPhoneDto,
+    clientPhone: SharedPhoneDto,
     createdAt: z.iso.datetime(),
     updatedAt: z.iso
       .datetime()
@@ -82,15 +85,16 @@ export const PaginatedPrintJobsResponseDto = paginatedResponseDto(
   "PaginatedPrintJobs",
 );
 
-/** Accepting a job is what shares the owner's phone with the client. */
+/** Accepting a job is what shares the owner's and the client's phones with each other. */
 const PHONE_VISIBLE_STATUSES: readonly PrintJobStatus[] = [
   PRINT_JOB_STATUS.ACCEPTED,
   PRINT_JOB_STATUS.PRINTING,
   PRINT_JOB_STATUS.DONE,
 ];
 
-/** Exposes only ids and names, plus the owner's phone once the job is accepted. */
+/** Exposes only ids and names, plus both phones once the job is accepted. */
 export function toPrintJobResponse(job: PrintJob): PrintJobResponse {
+  const sharesPhones = PHONE_VISIBLE_STATUSES.includes(job.status);
   return {
     id: job.id,
     printer: {
@@ -102,9 +106,8 @@ export function toPrintJobResponse(job: PrintJob): PrintJobResponse {
     client: { id: job.client.id, username: job.client.username },
     description: job.description,
     status: job.status,
-    ownerPhone: PHONE_VISIBLE_STATUSES.includes(job.status)
-      ? job.owner.phone
-      : null,
+    ownerPhone: sharesPhones ? job.owner.phone : null,
+    clientPhone: sharesPhones ? job.client.phone : null,
     createdAt: job.createdAt.toISOString(),
     updatedAt: job.updatedAt.toISOString(),
     doneAt: job.doneAt?.toISOString() ?? null,

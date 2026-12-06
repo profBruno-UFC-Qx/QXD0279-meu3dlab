@@ -6,6 +6,7 @@ import { buildTestApp, type TestApp } from "../../test/build-test-app.ts";
 import type { PrintJob, PrintJobStatus } from "./print-jobs.model.ts";
 
 const OWNER_PHONE = "85911111111";
+const CLIENT_PHONE = "85922222222";
 
 const printerInput = { name: "Oficina", model: "Prusa MK4", price: 15 };
 
@@ -88,7 +89,7 @@ describe("print-jobs module", (): void => {
   beforeEach(async (): Promise<void> => {
     ctx = buildTestApp();
     owner = await register("owner", OWNER_PHONE);
-    client = await register("client", "85922222222");
+    client = await register("client", CLIENT_PHONE);
     stranger = await register("stranger", "85933333333");
     const res = await request(ctx.app)
       .post("/printers")
@@ -196,22 +197,32 @@ describe("print-jobs module", (): void => {
     assert.equal(await isAvailable(), true);
   });
 
-  it("shows the owner's phone only once the job is accepted", async (): Promise<void> => {
-    const expected: [PrintJobStatus, string | null][] = [
-      ["pending", null],
-      ["accepted", OWNER_PHONE],
-      ["done", OWNER_PHONE],
-      ["rejected", null],
-      ["canceled_by_owner", null],
-      ["canceled_by_client", null],
-      ["printing", OWNER_PHONE],
+  it("shares both phones only once the job is accepted", async (): Promise<void> => {
+    const expected: [PrintJobStatus, boolean][] = [
+      ["pending", false],
+      ["accepted", true],
+      ["done", true],
+      ["rejected", false],
+      ["canceled_by_owner", false],
+      ["canceled_by_client", false],
+      // Last: the printer takes no new jobs while printing.
+      ["printing", true],
     ];
-    for (const [status, phone] of expected) {
-      await jobIn(status);
-      const { body } = await get(client, "/me/jobs?pageSize=1");
-      assert.equal(body.data[0].status, status);
-      assert.equal(body.data[0].ownerPhone, phone, status);
-      assert.equal(body.data[0].client.phone, undefined);
+    for (const [status, shared] of expected) {
+      const id = await jobIn(status);
+      for (const res of [
+        await get(client, "/me/jobs"),
+        await get(owner, "/me/received-jobs"),
+      ]) {
+        const job = res.body.data.find(
+          (candidate: { id: string }): boolean => candidate.id === id,
+        );
+        assert.equal(job.ownerPhone, shared ? OWNER_PHONE : null, status);
+        assert.equal(job.clientPhone, shared ? CLIENT_PHONE : null, status);
+        // Phones must not leak through the nested users either.
+        assert.equal(job.owner.phone, undefined);
+        assert.equal(job.client.phone, undefined);
+      }
     }
   });
 

@@ -2,8 +2,8 @@ import type { QTableProps } from "quasar";
 import type { LocationQuery, LocationQueryRaw } from "vue-router";
 import type { ListQuery } from "@/types";
 
-type TablePagination = NonNullable<QTableProps["pagination"]>;
-type TableRequest = Parameters<NonNullable<QTableProps["onRequest"]>>[0];
+export type TablePagination = NonNullable<QTableProps["pagination"]>;
+export type TableRequest = Parameters<NonNullable<QTableProps["onRequest"]>>[0];
 
 /** Reads `?page=&sortBy=&order=` from the URL, ignoring unknown columns. */
 export function parseListQuery<F extends string>(

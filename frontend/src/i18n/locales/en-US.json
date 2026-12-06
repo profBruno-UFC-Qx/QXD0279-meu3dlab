@@ -185,6 +185,27 @@
       "canceled_by_owner": "Canceled by owner",
       "canceled_by_client": "Canceled by client"
     },
+    "statusLabel": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "printing": "Printing",
+      "done": "Done",
+      "rejected": "Rejected",
+      "canceled_by_owner": "Canceled by owner",
+      "canceled_by_client": "Canceled by client"
+    },
+    "doneOn": "Done on {date}",
+    "updated": "Job updated.",
+    "conflict": "This job changed, or the printer is already printing another one. Check the updated list.",
+    "columns": {
+      "printer": "Printer",
+      "client": "Client",
+      "description": "Description",
+      "createdAt": "Requested on",
+      "status": "Status",
+      "actions": "Actions",
+      "updatedAt": "Last update"
+    },
     "hire": {
       "title": "Hire {name}",
       "hint": "The owner gets your request and decides whether to accept it. If they do, you will see their phone to settle the details and send your files.",
@@ -192,6 +213,15 @@
       "descriptionHint": "Part, size, material, color, deadline…",
       "submit": "Send request",
       "success": "Request sent. Wait for the owner's answer."
+    },
+    "mine": {
+      "empty": "You haven't requested any print jobs yet.",
+      "contactHint": "Contact the owner and send your files.",
+      "delete": "Delete request",
+      "deleteMessage": "Delete the request for the printer {name}?",
+      "deleted": "Request deleted.",
+      "cancel": "Cancel job",
+      "cancelMessage": "Cancel the job on the printer {name}? The owner will see that you canceled it."
     }
   },
   "admin": {

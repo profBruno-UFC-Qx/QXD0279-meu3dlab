@@ -185,6 +185,27 @@
       "canceled_by_owner": "Canceladas pelo dono",
       "canceled_by_client": "Canceladas pelo cliente"
     },
+    "statusLabel": {
+      "pending": "Pendente",
+      "accepted": "Aceito",
+      "printing": "Imprimindo",
+      "done": "Concluído",
+      "rejected": "Recusado",
+      "canceled_by_owner": "Cancelado pelo dono",
+      "canceled_by_client": "Cancelado pelo cliente"
+    },
+    "doneOn": "Concluído em {date}",
+    "updated": "Pedido atualizado.",
+    "conflict": "Este pedido mudou ou a impressora já está imprimindo outro. Confira a lista atualizada.",
+    "columns": {
+      "printer": "Impressora",
+      "client": "Cliente",
+      "description": "Descrição",
+      "createdAt": "Pedido em",
+      "status": "Status",
+      "actions": "Ações",
+      "updatedAt": "Última atualização"
+    },
     "hire": {
       "title": "Contratar {name}",
       "hint": "O dono recebe seu pedido e decide se aceita. Se aceitar, você verá o telefone dele para combinar os detalhes e enviar os arquivos.",
@@ -192,6 +213,15 @@
       "descriptionHint": "Peça, tamanho, material, cor, prazo…",
       "submit": "Enviar pedido",
       "success": "Pedido enviado. Aguarde a resposta do dono."
+    },
+    "mine": {
+      "empty": "Você ainda não fez nenhum pedido.",
+      "contactHint": "Fale com o dono e envie seus arquivos.",
+      "delete": "Excluir pedido",
+      "deleteMessage": "Excluir o pedido para a impressora {name}?",
+      "deleted": "Pedido excluído.",
+      "cancel": "Cancelar pedido",
+      "cancelMessage": "Cancelar o pedido para a impressora {name}? O dono verá que você cancelou."
     }
   },
   "admin": {

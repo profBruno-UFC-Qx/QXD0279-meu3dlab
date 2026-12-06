@@ -182,7 +182,9 @@
       "accepted": "Aceitas",
       "printing": "Imprimindo",
       "done": "Concluídas",
-      "rejected": "Recusadas"
+      "rejected": "Recusadas",
+      "canceled_by_owner": "Canceladas pelo dono",
+      "canceled_by_client": "Canceladas pelo cliente"
     }
   },
   "admin": {

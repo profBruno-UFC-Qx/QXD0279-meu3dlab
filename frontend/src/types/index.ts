@@ -55,18 +55,26 @@ export const PRINT_JOB_STATUSES = [
   "printing",
   "done",
   "rejected",
+  "canceled_by_owner",
+  "canceled_by_client",
 ] as const;
 
 export type PrintJobStatus = (typeof PRINT_JOB_STATUSES)[number];
 
 export type PrintJob = {
   id: string;
-  printer: Pick<Printer, "id" | "name">;
-  requester: Pick<User, "id" | "username">;
+  printer: Pick<Printer, "id" | "name" | "model">;
+  owner: Pick<User, "id" | "username">;
+  client: Pick<User, "id" | "username">;
   description: string;
-  fileUrl: string | null;
   status: PrintJobStatus;
+  /** Only while accepted, printing or done. */
+  ownerPhone: string | null;
   createdAt: string;
+  /** Creation or latest status change. */
+  updatedAt: string;
+  /** When the owner marked the job as done. */
+  doneAt: string | null;
 };
 
 export type SortOrder = "asc" | "desc";
@@ -88,6 +96,17 @@ export const USER_SORT_FIELDS = [
 ] as const;
 
 export type UserSortField = (typeof USER_SORT_FIELDS)[number];
+
+/** Sortable columns of `GET /me/received-jobs`. */
+export const RECEIVED_JOB_SORT_FIELDS = [
+  "printer",
+  "client",
+  "status",
+  "createdAt",
+  "updatedAt",
+] as const;
+
+export type ReceivedJobSortField = (typeof RECEIVED_JOB_SORT_FIELDS)[number];
 
 /** Sortable columns of `GET /me/printers`. */
 export const MY_PRINTER_SORT_FIELDS = ["name", "price", "available"] as const;

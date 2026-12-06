@@ -182,7 +182,9 @@
       "accepted": "Accepted",
       "printing": "Printing",
       "done": "Done",
-      "rejected": "Rejected"
+      "rejected": "Rejected",
+      "canceled_by_owner": "Canceled by owner",
+      "canceled_by_client": "Canceled by client"
     }
   },
   "admin": {

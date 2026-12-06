@@ -12,5 +12,14 @@ defineProps<{ phone: string | null; hint?: string }>();
       formatPhone(phone)
     }}</a>
   </div>
-  <div v-if="hint" class="text-caption text-grey">{{ hint }}</div>
+  <div v-if="hint" class="hint text-caption text-grey">{{ hint }}</div>
 </template>
+
+<style scoped>
+/* Table cells don't wrap; without this the hint pushes the actions out of view. */
+.hint {
+  max-width: 160px;
+  line-height: 1.3;
+  white-space: normal;
+}
+</style>

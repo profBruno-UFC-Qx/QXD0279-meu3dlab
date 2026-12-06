@@ -140,8 +140,11 @@ const columns = computed<QTableColumn<PrintJob>[]>(() => {
     </template>
 
     <template #body-cell-actions="cell">
-      <q-td :props="cell" class="q-gutter-x-xs">
-        <slot name="actions" :job="cell.row" />
+      <q-td :props="cell">
+        <!-- Stacked: side by side, the labels don't fit next to the other columns. -->
+        <div class="column items-end">
+          <slot name="actions" :job="cell.row" />
+        </div>
       </q-td>
     </template>
   </q-table>

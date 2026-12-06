@@ -17,6 +17,8 @@ export type UserListItem = User & { printersCount: number };
 export type DashboardStats = {
   totalUsers: number;
   activeUsers: number;
+  totalPrintJobs: number;
+  printJobsByStatus: Record<PrintJobStatus, number>;
 };
 
 export type Printer = {

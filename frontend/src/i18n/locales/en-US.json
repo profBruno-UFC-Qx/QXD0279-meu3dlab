@@ -252,8 +252,7 @@
       "activeUsers": "Active users",
       "activeUsersHint": "With an available printer, a print in progress or a login in the last 7 days",
       "totalPrintJobs": "Total print jobs",
-      "printJobsByStatus": "Print jobs by status",
-      "soon": "Coming soon"
+      "printJobsByStatus": "Print jobs by status"
     },
     "users": {
       "title": "Users",

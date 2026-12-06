@@ -7,7 +7,7 @@ import { PRINT_JOB_STATUSES, type DashboardStats } from "@/types";
 import Alert from "@/components/Alert.vue";
 import StatCard from "@/components/StatCard.vue";
 
-/** Shown when there is no number: not loaded, or print jobs, which don't exist yet. */
+/** Shown when the numbers couldn't be loaded. */
 const NO_VALUE = "—";
 
 const t = useT();
@@ -66,27 +66,32 @@ onBeforeMount(loadStats);
         <StatCard
           icon="print"
           :label="t('admin.stats.totalPrintJobs')"
-          :value="NO_VALUE"
-          :caption="t('admin.stats.soon')"
+          :value="formatCount(stats?.totalPrintJobs)"
+          :loading="loading"
         />
       </div>
 
       <div class="col-12">
         <q-card flat bordered>
           <q-card-section>
-            <div class="text-subtitle2 text-grey">
+            <div class="text-subtitle2 text-grey q-mb-sm">
               {{ t("admin.stats.printJobsByStatus") }}
-            </div>
-            <div class="text-caption text-grey q-mb-sm">
-              {{ t("admin.stats.soon") }}
             </div>
             <div class="row q-gutter-y-sm">
               <div
                 v-for="status in PRINT_JOB_STATUSES"
                 :key="status"
-                class="col-6 col-sm"
+                class="col-6 col-sm-3 col-md"
               >
-                <div class="text-h6 text-weight-bold">{{ NO_VALUE }}</div>
+                <q-skeleton
+                  v-if="loading"
+                  type="text"
+                  width="2em"
+                  class="text-h6"
+                />
+                <div v-else class="text-h6 text-weight-bold">
+                  {{ formatCount(stats?.printJobsByStatus[status]) }}
+                </div>
                 <div class="text-body2">
                   {{ t(`printJobs.status.${status}`) }}
                 </div>

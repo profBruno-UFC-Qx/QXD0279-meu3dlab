@@ -124,7 +124,6 @@
       "description": "Descrição",
       "hire": "Contratar impressão",
       "loginToHire": "Entrar para contratar",
-      "hireSoon": "Em breve você poderá contratar por aqui.",
       "busy": "Esta impressora está ocupada no momento.",
       "yours": "Esta impressora é sua."
     },
@@ -185,6 +184,14 @@
       "rejected": "Recusadas",
       "canceled_by_owner": "Canceladas pelo dono",
       "canceled_by_client": "Canceladas pelo cliente"
+    },
+    "hire": {
+      "title": "Contratar {name}",
+      "hint": "O dono recebe seu pedido e decide se aceita. Se aceitar, você verá o telefone dele para combinar os detalhes e enviar os arquivos.",
+      "description": "O que você quer imprimir?",
+      "descriptionHint": "Peça, tamanho, material, cor, prazo…",
+      "submit": "Enviar pedido",
+      "success": "Pedido enviado. Aguarde a resposta do dono."
     }
   },
   "admin": {

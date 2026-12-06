@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeMount } from "vue";
+import { computed, onBeforeMount, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { onBeforeRouteUpdate, useRoute, useRouter } from "vue-router";
 import { useT } from "@/i18n";
 import { usePrinter } from "@/composables/usePrinter";
 import { useAuthStore } from "@/stores/authStore";
 import { formatDate, formatPrice } from "@/utils/format";
+import HirePrinterDialog from "@/components/HirePrinterDialog.vue";
 import PrinterPhoto from "@/components/PrinterPhoto.vue";
 import LoadingSpinner from "@/components/LoadingSpinner.vue";
 import Alert from "@/components/Alert.vue";
@@ -16,6 +17,7 @@ const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 const { printer, loading, error, loadPrinter } = usePrinter();
+const hiring = ref(false);
 
 /**
  * Goes back to wherever the user came from (list with its filters, my printers, ...).
@@ -125,21 +127,22 @@ const isOwner = computed(
                 color="primary"
                 icon="print"
                 :label="t('printers.detail.hire')"
-                disable
+                :disable="!printer.available"
                 class="self-start"
+                @click="hiring = true"
               />
-              <p class="text-caption text-grey q-mt-sm q-mb-none">
-                {{
-                  printer.available
-                    ? t("printers.detail.hireSoon")
-                    : t("printers.detail.busy")
-                }}
+              <p
+                v-if="!printer.available"
+                class="text-caption text-grey q-mt-sm q-mb-none"
+              >
+                {{ t("printers.detail.busy") }}
               </p>
             </template>
           </div>
         </div>
       </q-card-section>
     </q-card>
+    <HirePrinterDialog v-model="hiring" :printer="printer" />
   </div>
 </template>
 

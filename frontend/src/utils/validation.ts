@@ -4,6 +4,10 @@ import { translate as t } from "@/i18n";
 export const required: ValidationRule = (val) =>
   (val !== null && val !== undefined && val !== "") || t("validation.required");
 
+/** Like `required`, but spaces alone don't count. */
+export const notBlank: ValidationRule = (val) =>
+  (typeof val === "string" && val.trim() !== "") || t("validation.required");
+
 export const minValue =
   (limit: number): ValidationRule =>
   (val) =>

@@ -124,7 +124,6 @@
       "description": "Description",
       "hire": "Hire a print",
       "loginToHire": "Log in to hire",
-      "hireSoon": "You will be able to hire here soon.",
       "busy": "This printer is busy right now.",
       "yours": "This printer is yours."
     },
@@ -185,6 +184,14 @@
       "rejected": "Rejected",
       "canceled_by_owner": "Canceled by owner",
       "canceled_by_client": "Canceled by client"
+    },
+    "hire": {
+      "title": "Hire {name}",
+      "hint": "The owner gets your request and decides whether to accept it. If they do, you will see their phone to settle the details and send your files.",
+      "description": "What do you want to print?",
+      "descriptionHint": "Part, size, material, color, deadline…",
+      "submit": "Send request",
+      "success": "Request sent. Wait for the owner's answer."
     }
   },
   "admin": {

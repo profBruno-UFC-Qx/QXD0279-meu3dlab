@@ -23,6 +23,10 @@ export function parseListQuery<F extends string>(
  * Pagination for a `q-table` sorted on the server. `rowsNumber` puts the table in
  * server mode: a header click emits `request` (asc → desc → none) instead of
  * sorting the rows locally. Paging is done by a separate `q-pagination`.
+ *
+ * Bind it with `v-model:pagination` and keep it in a ref that you update: with a
+ * plain `:pagination`, q-table copies the value once at mount and ignores later
+ * changes, so it loses track of the current sort (clicks repeat, no arrow).
  */
 export function toTablePagination(
   query: ListQuery<string>,

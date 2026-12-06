@@ -32,10 +32,8 @@ const page = ref(1);
 const loading = ref(true);
 const error = ref<string | null>(null);
 
-const listQuery = ref<ListQuery<MyPrinterSortField>>({});
-const tablePagination = computed(() =>
-  toTablePagination(listQuery.value, total.value),
-);
+// Bound with v-model:pagination so q-table follows our sort (see utils/table-sort.ts).
+const tablePagination = ref(toTablePagination({}, 0));
 
 const pageCount = computed(() =>
   Math.max(1, Math.ceil(total.value / pageSize.value)),
@@ -83,13 +81,14 @@ function currentQuery(): ListQuery<MyPrinterSortField> {
 }
 
 async function loadPrinters(query: ListQuery<MyPrinterSortField>) {
-  listQuery.value = query;
+  tablePagination.value = toTablePagination(query, total.value);
   loading.value = true;
   error.value = null;
   try {
     const result = await PrinterService.findMine(query);
     printers.value = result.data;
     total.value = result.total;
+    tablePagination.value = toTablePagination(query, result.total);
     pageSize.value = result.pageSize;
     page.value = result.page;
   } catch (e) {
@@ -168,7 +167,7 @@ function confirmDelete(printer: Printer) {
     :rows="printers"
     :columns="columns"
     :loading="loading"
-    :pagination="tablePagination"
+    v-model:pagination="tablePagination"
     hide-pagination
     :no-data-label="t('printers.mine.empty')"
     :loading-label="t('common.loading')"

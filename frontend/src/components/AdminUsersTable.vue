@@ -31,10 +31,8 @@ const pageSize = ref(1);
 const page = ref(1);
 const loading = ref(true);
 const error = ref<string | null>(null);
-const listQuery = ref<ListQuery<UserSortField>>({});
-const tablePagination = computed(() =>
-  toTablePagination(listQuery.value, total.value),
-);
+// Bound with v-model:pagination so q-table follows our sort (see utils/table-sort.ts).
+const tablePagination = ref(toTablePagination({}, 0));
 const selectedUser = ref<UserListItem | null>(null);
 const dialogOpen = ref(false);
 
@@ -88,13 +86,14 @@ const columns = computed<QTableColumn<UserListItem>[]>(() => [
 ]);
 
 async function loadUsers(query: ListQuery<UserSortField>) {
-  listQuery.value = query;
+  tablePagination.value = toTablePagination(query, total.value);
   loading.value = true;
   error.value = null;
   try {
     const result = await UserService.findAll(query);
     users.value = result.data;
     total.value = result.total;
+    tablePagination.value = toTablePagination(query, result.total);
     pageSize.value = result.pageSize;
     page.value = result.page;
   } catch (e) {
@@ -146,7 +145,7 @@ onBeforeRouteUpdate((to) =>
     :rows="users"
     :columns="columns"
     :loading="loading"
-    :pagination="tablePagination"
+    v-model:pagination="tablePagination"
     hide-pagination
     :no-data-label="t('admin.users.empty')"
     :loading-label="t('common.loading')"

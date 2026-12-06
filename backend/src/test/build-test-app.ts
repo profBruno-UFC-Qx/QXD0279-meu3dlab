@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createApp } from "../app.ts";
 import { buildContainer } from "../container.ts";
+import type { Login } from "../modules/logins/logins.model.ts";
 import type { Printer } from "../modules/printers/printers.model.ts";
 import type { Env } from "../shared/config/env.ts";
 import { InMemoryLoginsRepository } from "./in-memory-logins-repository.ts";
@@ -34,6 +35,18 @@ export function buildTestApp(envOverrides: Partial<Env> = {}): TestApp {
       (printer: Printer): boolean =>
         printer.ownerId === userId && printer.deletedAt === null,
     ).length;
+  usersRepository.hasAvailablePrinter = (userId: string): boolean =>
+    printersRepository.printers.some(
+      (printer: Printer): boolean =>
+        printer.ownerId === userId &&
+        printer.available &&
+        printer.deletedAt === null,
+    );
+  usersRepository.hasLoginSince = (userId: string, since: Date): boolean =>
+    loginsRepository.logins.some(
+      (login: Login): boolean =>
+        login.userId === userId && login.createdAt >= since,
+    );
   const container = buildContainer(
     { ...testEnv, ...envOverrides },
     {

@@ -13,6 +13,10 @@ export class InMemoryUsersRepository {
   readonly users: User[] = [];
   /** Live printers of a user; `build-test-app.ts` links it to the printers fake. */
   printersCountOf: (userId: string) => number = (): number => 0;
+  /** Links to the printers and logins fakes, also set by `build-test-app.ts`. */
+  hasAvailablePrinter: (userId: string) => boolean = (): boolean => false;
+  hasLoginSince: (userId: string, since: Date) => boolean = (): boolean =>
+    false;
 
   async findAll(
     page: PageRequest,
@@ -36,6 +40,18 @@ export class InMemoryUsersRepository {
     }
     const { skip, take } = toSkipTake(page);
     return { items: sorted.slice(skip, skip + take), total: sorted.length };
+  }
+
+  async countAll(): Promise<number> {
+    return this.users.length;
+  }
+
+  async countActive(loggedInSince: Date): Promise<number> {
+    return this.users.filter(
+      (user: User): boolean =>
+        this.hasAvailablePrinter(user.id) ||
+        this.hasLoginSince(user.id, loggedInSince),
+    ).length;
   }
 
   async findById(id: string): Promise<User> {

@@ -26,8 +26,7 @@ export class UsersRepository {
         query.orderBy("user.createdAt", "ASC").addOrderBy("user.id", "ASC");
         break;
       case "printersCount":
-        // The only place this repository reads `printers`: counting in SQL lets
-        // the database sort and paginate. Soft-deleted printers don't count.
+        // Counting in SQL lets the database sort and paginate. Soft-deleted printers don't count.
         query
           .addSelect(
             `(SELECT COUNT(*) FROM printers p WHERE p.owner_id = "user"."id" AND p.deleted_at IS NULL)`,
@@ -53,6 +52,27 @@ export class UsersRepository {
     const { skip, take } = toSkipTake(page);
     const [items, total] = await query.skip(skip).take(take).getManyAndCount();
     return { items, total };
+  }
+
+  countAll(): Promise<number> {
+    return this.repository.count();
+  }
+
+  /**
+   * Users with an available printer or a login since `loggedInSince`, each
+   * counted once. Reads `printers` and `logins` so the database does the union.
+   */
+  countActive(loggedInSince: Date): Promise<number> {
+    return this.repository
+      .createQueryBuilder("user")
+      .where(
+        `EXISTS (SELECT 1 FROM printers p WHERE p.owner_id = "user"."id" AND p.available AND p.deleted_at IS NULL)`,
+      )
+      .orWhere(
+        `EXISTS (SELECT 1 FROM logins l WHERE l.user_id = "user"."id" AND l.created_at >= :loggedInSince)`,
+        { loggedInSince },
+      )
+      .getCount();
   }
 
   /** Throws `NotFoundError` when no user has this id. */

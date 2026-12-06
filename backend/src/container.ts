@@ -3,6 +3,7 @@ import type { Logger } from "pino";
 import type { DataSource } from "typeorm";
 import { DEV_USER_EMAILS } from "./database/seeds/dev-users.ts";
 import { createAuthModule } from "./modules/auth/auth.module.ts";
+import { createDashboardModule } from "./modules/dashboard/dashboard.module.ts";
 import { LoginSchema } from "./modules/logins/logins.model.ts";
 import { LoginsRepository } from "./modules/logins/logins.repository.ts";
 import { PrinterSchema } from "./modules/printers/printers.model.ts";
@@ -71,9 +72,14 @@ export function buildContainer(
     authenticate,
   });
 
+  const dashboard = createDashboardModule({
+    usersService: users.service,
+    authenticate,
+  });
+
   return {
     env,
     logger,
-    routers: [auth.router, users.router, printers.router],
+    routers: [auth.router, users.router, printers.router, dashboard.router],
   };
 }

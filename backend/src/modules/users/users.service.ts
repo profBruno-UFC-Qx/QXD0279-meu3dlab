@@ -7,6 +7,9 @@ import type { UserSortField } from "./users.dto.ts";
 import type { User } from "./users.model.ts";
 import type { UsersRepository } from "./users.repository.ts";
 
+/** A login this recent makes a user active. */
+const ACTIVE_LOGIN_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
 export type UserWithPrinterCount = {
   user: User;
   printersCount: number;
@@ -37,6 +40,17 @@ export class UsersService {
       printersCount: counts.get(user.id) ?? 0,
     }));
     return toPaginated(withCounts, total, page);
+  }
+
+  countAll(): Promise<number> {
+    return this.usersRepository.countAll();
+  }
+
+  /** Active: has an available printer, or logged in within the last 7 days. */
+  countActive(): Promise<number> {
+    return this.usersRepository.countActive(
+      new Date(Date.now() - ACTIVE_LOGIN_WINDOW_MS),
+    );
   }
 
   getById(id: string): Promise<User> {

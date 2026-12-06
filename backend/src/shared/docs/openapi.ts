@@ -1,5 +1,6 @@
 import { OpenApiGeneratorV31 } from "@asteasolutions/zod-to-openapi";
 import { registerAuthDocs } from "../../modules/auth/auth.docs.ts";
+import { registerDashboardDocs } from "../../modules/dashboard/dashboard.docs.ts";
 import { registerPrintersDocs } from "../../modules/printers/printers.docs.ts";
 import { registerUsersDocs } from "../../modules/users/users.docs.ts";
 import { createRegistry } from "./registry.ts";
@@ -15,6 +16,7 @@ export function buildOpenApiDocument(): OpenApiDocument {
   registerAuthDocs(registry);
   registerUsersDocs(registry);
   registerPrintersDocs(registry);
+  registerDashboardDocs(registry);
 
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: "3.1.0",

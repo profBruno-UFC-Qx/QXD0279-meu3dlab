@@ -15,9 +15,12 @@ export const minLength =
     (typeof val === "string" && val.length >= limit) ||
     t("validation.minLength", { limit });
 
+/** Accepts an empty value; add `required` when the field is mandatory. */
 export const maxLength =
   (limit: number): ValidationRule =>
   (val) =>
+    val === null ||
+    val === undefined ||
     (typeof val === "string" && val.length <= limit) ||
     t("validation.maxLength", { limit });
 

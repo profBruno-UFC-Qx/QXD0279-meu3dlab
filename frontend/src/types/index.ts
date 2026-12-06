@@ -11,6 +11,12 @@ export type User = {
 /** Row of the admin user list (`GET /users`). */
 export type UserListItem = User & { printersCount: number };
 
+/** Overall numbers of the admin dashboard (`GET /admin/dashboard`). */
+export type DashboardStats = {
+  totalUsers: number;
+  activeUsers: number;
+};
+
 export type Printer = {
   id: string;
   owner: Pick<User, "id" | "username">;

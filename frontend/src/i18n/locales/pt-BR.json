@@ -173,7 +173,24 @@
       "admin": "Administrador"
     }
   },
+  "printJobs": {
+    "status": {
+      "pending": "Pendentes",
+      "accepted": "Aceitas",
+      "printing": "Imprimindo",
+      "done": "Concluídas",
+      "rejected": "Recusadas"
+    }
+  },
   "admin": {
+    "stats": {
+      "totalUsers": "Total de usuários",
+      "activeUsers": "Usuários ativos",
+      "activeUsersHint": "Com impressora disponível ou login nos últimos 7 dias",
+      "totalPrintJobs": "Total de impressões",
+      "printJobsByStatus": "Impressões por status",
+      "soon": "Em breve"
+    },
     "users": {
       "title": "Usuários",
       "columns": {

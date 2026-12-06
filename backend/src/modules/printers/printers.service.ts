@@ -3,6 +3,11 @@ import type { AuthUser } from "../../shared/types/auth-user.ts";
 import type { PageRequest, Paginated } from "../../shared/types/paginated.ts";
 import type { SortRequest } from "../../shared/types/sort.ts";
 import { toPaginated } from "../../shared/utils/pagination.ts";
+import {
+  OPEN_PRINT_JOB_STATUSES,
+  PRINT_JOB_STATUS,
+} from "../print-jobs/print-jobs.model.ts";
+import type { PrintJobsRepository } from "../print-jobs/print-jobs.repository.ts";
 import type {
   MyPrinterSortField,
   PrinterFilter,
@@ -13,9 +18,15 @@ import type { PrintersRepository } from "./printers.repository.ts";
 
 export class PrintersService {
   private readonly printersRepository: PrintersRepository;
+  // The repository, not the service: `PrintJobsService` depends on this class.
+  private readonly printJobsRepository: PrintJobsRepository;
 
-  constructor(printersRepository: PrintersRepository) {
+  constructor(
+    printersRepository: PrintersRepository,
+    printJobsRepository: PrintJobsRepository,
+  ) {
     this.printersRepository = printersRepository;
+    this.printJobsRepository = printJobsRepository;
   }
 
   async list(
@@ -66,12 +77,14 @@ export class PrintersService {
     this.assertOwner(printer, user);
     if (input.name !== printer.name)
       await this.assertNameFree(printer.ownerId, input.name);
+    if (input.available) await this.assertNotPrinting(id);
     return this.printersRepository.update(id, input);
   }
 
   async remove(id: string, user: AuthUser): Promise<void> {
     const printer = await this.printersRepository.findById(id);
     this.assertOwner(printer, user);
+    await this.assertNoOpenJobs(id);
     await this.printersRepository.softDelete(id);
   }
 
@@ -79,6 +92,28 @@ export class PrintersService {
   private assertOwner(printer: Printer, user: AuthUser): void {
     if (printer.ownerId !== user.id) {
       throw new ForbiddenError("Only the owner can change this printer");
+    }
+  }
+
+  /** A printer stays unavailable until its current job is done or canceled. */
+  private async assertNotPrinting(id: string): Promise<void> {
+    const printing = await this.printJobsRepository.existsByPrinterAndStatuses(
+      id,
+      [PRINT_JOB_STATUS.PRINTING],
+    );
+    if (printing) {
+      throw new ConflictError("The printer is printing a job");
+    }
+  }
+
+  /** The owner must finish, reject or cancel every job before deleting the printer. */
+  private async assertNoOpenJobs(id: string): Promise<void> {
+    const open = await this.printJobsRepository.existsByPrinterAndStatuses(
+      id,
+      OPEN_PRINT_JOB_STATUSES,
+    );
+    if (open) {
+      throw new ConflictError("The printer has open print jobs");
     }
   }
 

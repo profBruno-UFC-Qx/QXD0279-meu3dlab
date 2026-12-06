@@ -102,7 +102,9 @@ export function registerPrintersDocs(registry: OpenAPIRegistry): void {
       401: errorResponse("Not authenticated"),
       403: errorResponse("Not the owner"),
       404: errorResponse("Printer not found"),
-      409: errorResponse("The user already has a printer with this name"),
+      409: errorResponse(
+        "The user already has a printer with this name, or it is printing and can't become available",
+      ),
     },
   });
 
@@ -120,6 +122,7 @@ export function registerPrintersDocs(registry: OpenAPIRegistry): void {
       401: errorResponse("Not authenticated"),
       403: errorResponse("Not the owner"),
       404: errorResponse("Printer not found"),
+      409: errorResponse("The printer has pending, accepted or printing jobs"),
     },
   });
 }

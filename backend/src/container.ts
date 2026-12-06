@@ -6,6 +6,9 @@ import { createAuthModule } from "./modules/auth/auth.module.ts";
 import { createDashboardModule } from "./modules/dashboard/dashboard.module.ts";
 import { LoginSchema } from "./modules/logins/logins.model.ts";
 import { LoginsRepository } from "./modules/logins/logins.repository.ts";
+import { PrintJobSchema } from "./modules/print-jobs/print-jobs.model.ts";
+import { createPrintJobsModule } from "./modules/print-jobs/print-jobs.module.ts";
+import { PrintJobsRepository } from "./modules/print-jobs/print-jobs.repository.ts";
 import { PrinterSchema } from "./modules/printers/printers.model.ts";
 import { createPrintersModule } from "./modules/printers/printers.module.ts";
 import { PrintersRepository } from "./modules/printers/printers.repository.ts";
@@ -22,6 +25,7 @@ export type Repositories = {
   usersRepository: UsersRepository;
   printersRepository: PrintersRepository;
   loginsRepository: LoginsRepository;
+  printJobsRepository: PrintJobsRepository;
 };
 
 export type Container = {
@@ -39,6 +43,9 @@ export function createRepositories(dataSource: DataSource): Repositories {
     ),
     loginsRepository: new LoginsRepository(
       dataSource.getRepository(LoginSchema),
+    ),
+    printJobsRepository: new PrintJobsRepository(
+      dataSource.getRepository(PrintJobSchema),
     ),
   };
 }
@@ -64,6 +71,12 @@ export function buildContainer(
   });
   const printers = createPrintersModule({
     printersRepository: repositories.printersRepository,
+    printJobsRepository: repositories.printJobsRepository,
+    authenticate,
+  });
+  const printJobs = createPrintJobsModule({
+    printJobsRepository: repositories.printJobsRepository,
+    printersService: printers.service,
     authenticate,
   });
   const users = createUsersModule({
@@ -80,6 +93,12 @@ export function buildContainer(
   return {
     env,
     logger,
-    routers: [auth.router, users.router, printers.router, dashboard.router],
+    routers: [
+      auth.router,
+      users.router,
+      printers.router,
+      printJobs.router,
+      dashboard.router,
+    ],
   };
 }

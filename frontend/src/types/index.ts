@@ -68,8 +68,9 @@ export type PrintJob = {
   client: Pick<User, "id" | "username">;
   description: string;
   status: PrintJobStatus;
-  /** Only while accepted, printing or done. */
+  /** Both phones are shared only while accepted, printing or done. */
   ownerPhone: string | null;
+  clientPhone: string | null;
   createdAt: string;
   /** Creation or latest status change. */
   updatedAt: string;

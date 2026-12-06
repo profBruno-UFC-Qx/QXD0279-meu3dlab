@@ -80,7 +80,7 @@
       "success": "Conta criada. Bem-vindo!",
       "conflict": "E-mail ou nome de usuário já em uso.",
       "phone": "Telefone",
-      "phoneHint": "Com DDD. Só clientes que você aceitar verão."
+      "phoneHint": "Com DDD. Visível só em pedidos aceitos."
     }
   },
   "notFound": {
@@ -211,7 +211,7 @@
     },
     "hire": {
       "title": "Contratar {name}",
-      "hint": "O dono recebe seu pedido e decide se aceita. Se aceitar, você verá o telefone dele para combinar os detalhes e enviar os arquivos.",
+      "hint": "O dono recebe seu pedido e decide se aceita. Se aceitar, vocês verão o telefone um do outro para combinar os detalhes e enviar os arquivos.",
       "description": "O que você quer imprimir?",
       "descriptionHint": "Peça, tamanho, material, cor, prazo…",
       "submit": "Enviar pedido",
@@ -228,6 +228,7 @@
     },
     "owner": {
       "empty": "Suas impressoras ainda não receberam pedidos.",
+      "contactHint": "Combine os detalhes e peça os arquivos.",
       "actions": {
         "accepted": "Aceitar",
         "rejected": "Recusar",
@@ -236,7 +237,7 @@
         "canceled_by_owner": "Cancelar pedido"
       },
       "confirm": {
-        "accepted": "Aceitar o pedido de {name}? Seu telefone será mostrado para essa pessoa.",
+        "accepted": "Aceitar o pedido de {name}? Vocês verão o telefone um do outro.",
         "rejected": "Recusar o pedido de {name}?",
         "printing": "Já recebeu os arquivos de {name}? A impressora ficará ocupada até você concluir ou cancelar.",
         "done": "Concluir o pedido de {name}? A impressora voltará a ficar disponível.",

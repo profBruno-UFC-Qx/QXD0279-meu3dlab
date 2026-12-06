@@ -8,6 +8,7 @@ import {
   type PrintJobStatus,
 } from "@/types";
 import Alert from "@/components/Alert.vue";
+import PrintJobContact from "@/components/PrintJobContact.vue";
 import PrintJobsTable from "@/components/PrintJobsTable.vue";
 
 /** Statuses the owner can set, with the look of their buttons. */
@@ -80,6 +81,17 @@ function confirmStatus(job: PrintJob, status: OwnerAction) {
     @page="goToPage"
     @sort="onSort"
   >
+    <template #contact="{ job }">
+      <PrintJobContact
+        :phone="job.clientPhone"
+        :hint="
+          job.status === 'accepted'
+            ? t('printJobs.owner.contactHint')
+            : undefined
+        "
+      />
+    </template>
+
     <template #actions="{ job }">
       <q-btn
         v-for="status in NEXT_STATUSES[job.status]"

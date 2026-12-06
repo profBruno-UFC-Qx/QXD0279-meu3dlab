@@ -3,8 +3,8 @@ import { PrintJobService } from "@/api/PrintJobService";
 import { usePrintJobs } from "@/composables/usePrintJobs";
 import { useT } from "@/i18n";
 import type { PrintJob } from "@/types";
-import { formatPhone } from "@/utils/format";
 import Alert from "@/components/Alert.vue";
+import PrintJobContact from "@/components/PrintJobContact.vue";
 import PrintJobsTable from "@/components/PrintJobsTable.vue";
 
 const t = useT();
@@ -62,15 +62,14 @@ function confirmCancel(job: PrintJob) {
     @page="goToPage"
   >
     <template #contact="{ job }">
-      <div v-if="job.ownerPhone" class="q-mt-xs">
-        <q-icon name="phone" class="q-mr-xs" />
-        <a :href="`tel:+55${job.ownerPhone}`" class="text-primary">{{
-          formatPhone(job.ownerPhone)
-        }}</a>
-      </div>
-      <div v-if="job.status === 'accepted'" class="text-caption text-grey">
-        {{ t("printJobs.mine.contactHint") }}
-      </div>
+      <PrintJobContact
+        :phone="job.ownerPhone"
+        :hint="
+          job.status === 'accepted'
+            ? t('printJobs.mine.contactHint')
+            : undefined
+        "
+      />
     </template>
 
     <template #actions="{ job }">

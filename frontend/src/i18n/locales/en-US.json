@@ -80,7 +80,7 @@
       "success": "Account created. Welcome!",
       "conflict": "Email or username already in use.",
       "phone": "Phone",
-      "phoneHint": "With area code. Only clients you accept see it."
+      "phoneHint": "With area code. Visible only in accepted orders."
     }
   },
   "notFound": {
@@ -211,7 +211,7 @@
     },
     "hire": {
       "title": "Hire {name}",
-      "hint": "The owner gets your request and decides whether to accept it. If they do, you will see their phone to settle the details and send your files.",
+      "hint": "The owner gets your request and decides whether to accept it. If they do, you will see each other's phone to settle the details and send the files.",
       "description": "What do you want to print?",
       "descriptionHint": "Part, size, material, color, deadline…",
       "submit": "Send request",
@@ -228,6 +228,7 @@
     },
     "owner": {
       "empty": "Your printers haven't received any orders yet.",
+      "contactHint": "Settle the details and ask for the files.",
       "actions": {
         "accepted": "Accept",
         "rejected": "Reject",
@@ -236,7 +237,7 @@
         "canceled_by_owner": "Cancel job"
       },
       "confirm": {
-        "accepted": "Accept the request from {name}? They will see your phone number.",
+        "accepted": "Accept the request from {name}? You will see each other's phone.",
         "rejected": "Reject the request from {name}?",
         "printing": "Did you get the files from {name}? The printer stays busy until you finish or cancel the job.",
         "done": "Mark the job from {name} as done? The printer becomes available again.",

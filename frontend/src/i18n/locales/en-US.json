@@ -145,7 +145,8 @@
       "confirmTitle": "Delete printer",
       "confirmMessage": "Delete the printer {name}? It will no longer be shown to anyone.",
       "deleting": "Deleting…",
-      "deleted": "Printer {name} deleted."
+      "deleted": "Printer {name} deleted.",
+      "hasOpenJobs": "This printer has open jobs. Finish, reject or cancel all of them before deleting it."
     },
     "form": {
       "newTitle": "Add printer",
@@ -165,7 +166,8 @@
       "saving": "Saving…",
       "created": "Printer added.",
       "updated": "Printer updated.",
-      "conflict": "You already have a printer with this name."
+      "conflict": "You already have a printer with this name.",
+      "editConflict": "You already have a printer with this name, or it is printing and can't become available."
     }
   },
   "profile": {

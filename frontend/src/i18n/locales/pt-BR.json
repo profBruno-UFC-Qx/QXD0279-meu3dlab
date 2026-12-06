@@ -145,7 +145,8 @@
       "confirmTitle": "Excluir impressora",
       "confirmMessage": "Excluir a impressora {name}? Ela deixa de aparecer para todos.",
       "deleting": "Excluindo…",
-      "deleted": "Impressora {name} excluída."
+      "deleted": "Impressora {name} excluída.",
+      "hasOpenJobs": "Esta impressora tem pedidos em aberto. Conclua, recuse ou cancele todos antes de excluí-la."
     },
     "form": {
       "newTitle": "Adicionar impressora",
@@ -165,7 +166,8 @@
       "saving": "Salvando…",
       "created": "Impressora adicionada.",
       "updated": "Impressora atualizada.",
-      "conflict": "Você já tem uma impressora com esse nome."
+      "conflict": "Você já tem uma impressora com esse nome.",
+      "editConflict": "Você já tem uma impressora com esse nome, ou ela está imprimindo e não pode ficar disponível."
     }
   },
   "profile": {

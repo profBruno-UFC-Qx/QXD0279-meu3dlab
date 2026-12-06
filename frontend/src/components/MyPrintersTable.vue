@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useQuasar, type QTableColumn } from "quasar";
 import { onBeforeRouteUpdate, useRoute, useRouter } from "vue-router";
 import { useT } from "@/i18n";
+import { ApiError } from "@/api/ApiError";
 import { PrinterService } from "@/api/PrinterService";
 import {
   MY_PRINTER_SORT_FIELDS,
@@ -125,7 +126,13 @@ async function deletePrinter(printer: Printer) {
     if (printers.value.length === 1 && page.value > 1) goToPage(page.value - 1);
     else await loadPrinters(currentQuery());
   } catch (e) {
-    $q.notify({ type: "negative", message: (e as Error).message });
+    $q.notify({
+      type: "negative",
+      message:
+        e instanceof ApiError && e.status === 409
+          ? t("printers.mine.hasOpenJobs")
+          : (e as Error).message,
+    });
   } finally {
     $q.loading.hide();
   }

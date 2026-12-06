@@ -88,7 +88,9 @@ async function submit() {
   } catch (e) {
     saveError.value =
       e instanceof ApiError && e.status === 409
-        ? t("printers.form.conflict")
+        ? isEditing.value
+          ? t("printers.form.editConflict")
+          : t("printers.form.conflict")
         : (e as Error).message;
   } finally {
     saving.value = false;

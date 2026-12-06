@@ -154,7 +154,7 @@
       "photoUrl": "Photo URL (optional)",
       "photoUrlHint": "Link to a picture of the printer",
       "photoPreview": "Photo preview",
-      "description": "Description",
+      "description": "Description (optional)",
       "descriptionHint": "Materials, maximum part size, nozzle…",
       "available": "Available for hire",
       "create": "Add printer",

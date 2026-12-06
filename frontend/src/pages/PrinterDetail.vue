@@ -97,10 +97,12 @@ const isOwner = computed(
               {{ t("printers.detail.listedOn", { date: listedOn }) }}
             </div>
 
-            <div class="text-overline text-grey">
-              {{ t("printers.detail.description") }}
-            </div>
-            <p class="text-body1 description">{{ printer.description }}</p>
+            <template v-if="printer.description">
+              <div class="text-overline text-grey">
+                {{ t("printers.detail.description") }}
+              </div>
+              <p class="text-body1 description">{{ printer.description }}</p>
+            </template>
 
             <q-space />
             <q-separator class="q-my-md" />

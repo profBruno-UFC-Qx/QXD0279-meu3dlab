@@ -29,7 +29,7 @@ const { printer, loading, error: loadError, loadPrinter } = usePrinter();
 const form = ref<PrinterInput>({
   name: "",
   model: "",
-  description: "",
+  description: null,
   price: 0,
   photoUrl: null,
   available: true,
@@ -69,6 +69,7 @@ async function submit() {
   saveError.value = null;
   const input: PrinterInput = {
     ...form.value,
+    description: form.value.description?.trim() || null,
     photoUrl: form.value.photoUrl?.trim() || null,
   };
   try {
@@ -179,7 +180,7 @@ async function submit() {
                   :label="t('printers.form.description')"
                   :hint="t('printers.form.descriptionHint')"
                   lazy-rules
-                  :rules="[required, maxLength(2000)]"
+                  :rules="[maxLength(2000)]"
                   :disable="busy"
                 />
                 <q-toggle

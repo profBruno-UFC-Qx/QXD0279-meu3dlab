@@ -154,7 +154,7 @@
       "photoUrl": "URL da foto (opcional)",
       "photoUrlHint": "Link de uma imagem da impressora",
       "photoPreview": "Prévia da foto",
-      "description": "Descrição",
+      "description": "Descrição (opcional)",
       "descriptionHint": "Materiais, tamanho máximo da peça, bico…",
       "available": "Disponível para contratação",
       "create": "Adicionar impressora",

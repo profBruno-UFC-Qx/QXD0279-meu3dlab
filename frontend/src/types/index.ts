@@ -16,7 +16,7 @@ export type Printer = {
   owner: Pick<User, "id" | "username">;
   name: string;
   model: string;
-  description: string;
+  description: string | null;
   price: number;
   photoUrl: string | null;
   available: boolean;

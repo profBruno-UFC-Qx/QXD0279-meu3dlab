@@ -79,7 +79,7 @@
       "login": "Log in",
       "success": "Account created. Welcome!",
       "conflict": "Email or username already in use.",
-      "phone": "Phone",
+      "phone": "WhatsApp",
       "phoneHint": "With area code. Visible only in accepted orders."
     }
   },
@@ -100,7 +100,7 @@
     "maxLength": "Must be at most {limit} characters",
     "passwordMismatch": "Passwords do not match",
     "url": "Invalid URL (use http:// or https://)",
-    "phone": "Invalid phone (use area code + number)"
+    "phone": "Invalid WhatsApp number (use area code + number)"
   },
   "printers": {
     "list": {
@@ -211,7 +211,7 @@
     },
     "hire": {
       "title": "Hire {name}",
-      "hint": "The owner gets your request and decides whether to accept it. If they do, you will see each other's phone to settle the details and send the files.",
+      "hint": "The owner gets your request and decides whether to accept it. If they do, you will see each other's WhatsApp to settle the details and send the files.",
       "description": "What do you want to print?",
       "descriptionHint": "Part, size, material, color, deadline…",
       "submit": "Send request",
@@ -237,13 +237,14 @@
         "canceled_by_owner": "Cancel job"
       },
       "confirm": {
-        "accepted": "Accept the request from {name}? You will see each other's phone.",
+        "accepted": "Accept the request from {name}? You will see each other's WhatsApp.",
         "rejected": "Reject the request from {name}?",
         "printing": "Did you get the files from {name}? The printer stays busy until you finish or cancel the job.",
         "done": "Mark the job from {name} as done? The printer becomes available again.",
         "canceled_by_owner": "Cancel the job from {name}? The client will see that you canceled it."
       }
-    }
+    },
+    "whatsapp": "Chat on WhatsApp"
   },
   "admin": {
     "stats": {

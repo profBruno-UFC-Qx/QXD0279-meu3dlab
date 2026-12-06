@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeMount, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { mdiWhatsapp } from "@quasar/extras/mdi-v7";
 import { useT } from "@/i18n";
 import { AuthenticationService } from "@/api/AuthenticationService";
 import type { User } from "@/types";
@@ -67,7 +68,7 @@ onBeforeMount(loadUser);
           {{ user.email }}
         </div>
         <div class="text-body2">
-          <q-icon name="phone" class="q-mr-xs" />
+          <q-icon :name="mdiWhatsapp" class="q-mr-xs" />
           {{ formatPhone(user.phone) }}
         </div>
         <div class="text-body2 text-grey">

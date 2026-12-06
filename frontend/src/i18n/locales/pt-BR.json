@@ -79,7 +79,7 @@
       "login": "Entrar",
       "success": "Conta criada. Bem-vindo!",
       "conflict": "E-mail ou nome de usuário já em uso.",
-      "phone": "Telefone",
+      "phone": "WhatsApp",
       "phoneHint": "Com DDD. Visível só em pedidos aceitos."
     }
   },
@@ -100,7 +100,7 @@
     "maxLength": "Deve ter no máximo {limit} caracteres",
     "passwordMismatch": "As senhas não coincidem",
     "url": "URL inválida (use http:// ou https://)",
-    "phone": "Telefone inválido (use DDD + número)"
+    "phone": "WhatsApp inválido (use DDD + número)"
   },
   "printers": {
     "list": {
@@ -211,7 +211,7 @@
     },
     "hire": {
       "title": "Contratar {name}",
-      "hint": "O dono recebe seu pedido e decide se aceita. Se aceitar, vocês verão o telefone um do outro para combinar os detalhes e enviar os arquivos.",
+      "hint": "O dono recebe seu pedido e decide se aceita. Se aceitar, vocês verão o WhatsApp um do outro para combinar os detalhes e enviar os arquivos.",
       "description": "O que você quer imprimir?",
       "descriptionHint": "Peça, tamanho, material, cor, prazo…",
       "submit": "Enviar pedido",
@@ -237,13 +237,14 @@
         "canceled_by_owner": "Cancelar pedido"
       },
       "confirm": {
-        "accepted": "Aceitar o pedido de {name}? Vocês verão o telefone um do outro.",
+        "accepted": "Aceitar o pedido de {name}? Vocês verão o WhatsApp um do outro.",
         "rejected": "Recusar o pedido de {name}?",
         "printing": "Já recebeu os arquivos de {name}? A impressora ficará ocupada até você concluir ou cancelar.",
         "done": "Concluir o pedido de {name}? A impressora voltará a ficar disponível.",
         "canceled_by_owner": "Cancelar o pedido de {name}? O cliente verá que você cancelou."
       }
-    }
+    },
+    "whatsapp": "Conversar no WhatsApp"
   },
   "admin": {
     "stats": {

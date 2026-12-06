@@ -25,3 +25,8 @@ export function formatDateTime(iso: string, locale: string): string {
 export function formatPhone(digits: string): string {
   return digits.replace(/^(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
 }
+
+/** Link that opens a WhatsApp chat with a Brazilian phone stored as digits. */
+export function whatsappUrl(digits: string): string {
+  return `https://wa.me/55${digits}`;
+}

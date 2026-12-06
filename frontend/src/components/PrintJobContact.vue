@@ -1,16 +1,28 @@
 <script setup lang="ts">
-import { formatPhone } from "@/utils/format";
+import { mdiWhatsapp } from "@quasar/extras/mdi-v7";
+import { useT } from "@/i18n";
+import { formatPhone, whatsappUrl } from "@/utils/format";
 
-/** Phone of the other person in the job. Without a `hint`, only the phone shows. */
+/** WhatsApp of the other person in the job. Without a `hint`, only the number shows. */
 defineProps<{ phone: string | null; hint?: string }>();
+
+const t = useT();
 </script>
 
 <template>
   <div v-if="phone" class="q-mt-xs">
-    <q-icon name="phone" class="q-mr-xs" />
-    <a :href="`tel:+55${phone}`" class="text-primary">{{
-      formatPhone(phone)
-    }}</a>
+    <a
+      :href="whatsappUrl(phone)"
+      target="_blank"
+      rel="noopener noreferrer"
+      :aria-label="`${t('printJobs.whatsapp')}: ${formatPhone(phone)}`"
+      class="text-positive"
+    >
+      <q-icon :name="mdiWhatsapp" size="xs" class="q-mr-xs" />{{
+        formatPhone(phone)
+      }}
+      <q-tooltip>{{ t("printJobs.whatsapp") }}</q-tooltip>
+    </a>
   </div>
   <div v-if="hint" class="hint text-caption text-grey">{{ hint }}</div>
 </template>

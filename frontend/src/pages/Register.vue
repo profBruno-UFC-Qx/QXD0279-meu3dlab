@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useQuasar, type ValidationRule } from "quasar";
+import { mdiWhatsapp } from "@quasar/extras/mdi-v7";
 import { useRouter } from "vue-router";
 import { useT } from "@/i18n";
 import { ApiError } from "@/api/ApiError";
@@ -107,7 +108,7 @@ async function submit() {
             :rules="[required, phoneRule]"
             :disable="loading"
           >
-            <template #prepend><q-icon name="phone" /></template>
+            <template #prepend><q-icon :name="mdiWhatsapp" /></template>
           </q-input>
           <q-input
             v-model="password"

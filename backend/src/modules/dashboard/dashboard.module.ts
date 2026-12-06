@@ -1,4 +1,5 @@
 import type { RequestHandler, Router } from "express";
+import type { PrintJobsService } from "../print-jobs/print-jobs.service.ts";
 import type { UsersService } from "../users/users.service.ts";
 import { DashboardController } from "./dashboard.controller.ts";
 import { createDashboardRouter } from "./dashboard.router.ts";
@@ -11,9 +12,13 @@ export type DashboardModule = {
 
 export function createDashboardModule(deps: {
   usersService: UsersService;
+  printJobsService: PrintJobsService;
   authenticate: RequestHandler;
 }): DashboardModule {
-  const service = new DashboardService(deps.usersService);
+  const service = new DashboardService(
+    deps.usersService,
+    deps.printJobsService,
+  );
   const controller = new DashboardController(service);
   return {
     service,

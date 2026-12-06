@@ -81,6 +81,20 @@ export class InMemoryPrintJobsRepository {
     return job;
   }
 
+  async countByStatus(): Promise<Record<PrintJobStatus, number>> {
+    const counts: Record<PrintJobStatus, number> = {
+      pending: 0,
+      accepted: 0,
+      printing: 0,
+      done: 0,
+      rejected: 0,
+      canceled_by_owner: 0,
+      canceled_by_client: 0,
+    };
+    for (const job of this.jobs) counts[job.status]++;
+    return counts;
+  }
+
   async existsByPrinterAndStatuses(
     printerId: string,
     statuses: readonly PrintJobStatus[],

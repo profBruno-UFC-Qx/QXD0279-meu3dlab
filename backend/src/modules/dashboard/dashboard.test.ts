@@ -154,6 +154,37 @@ describe("admin dashboard", (): void => {
     assert.equal(await activeUsers(), 2);
   });
 
+  it("counts print jobs in total and by status, zeros included", async (): Promise<void> => {
+    const stats = async (): Promise<object> => {
+      const { body } = await request(ctx.app)
+        .get("/admin/dashboard")
+        .set("Authorization", admin);
+      return {
+        total: body.totalPrintJobs,
+        byStatus: body.printJobsByStatus,
+      };
+    };
+    const none = {
+      pending: 0,
+      accepted: 0,
+      printing: 0,
+      done: 0,
+      rejected: 0,
+      canceled_by_owner: 0,
+      canceled_by_client: 0,
+    };
+    assert.deepEqual(await stats(), { total: 0, byStatus: none });
+
+    const printer = await createPrinter(carla, true);
+    await hire(admin, printer);
+    await hire(admin, printer);
+    await setStatus(carla, await hire(admin, printer), "rejected");
+    assert.deepEqual(await stats(), {
+      total: 3,
+      byStatus: { ...none, pending: 2, rejected: 1 },
+    });
+  });
+
   it("counts a user once when both rules match", async (): Promise<void> => {
     await createPrinter(carla, true);
     assert.equal(await activeUsers(), 2);

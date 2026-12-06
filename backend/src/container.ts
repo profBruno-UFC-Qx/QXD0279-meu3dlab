@@ -87,6 +87,7 @@ export function buildContainer(
 
   const dashboard = createDashboardModule({
     usersService: users.service,
+    printJobsService: printJobs.service,
     authenticate,
   });
 

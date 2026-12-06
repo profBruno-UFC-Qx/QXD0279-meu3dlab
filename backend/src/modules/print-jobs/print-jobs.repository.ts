@@ -110,6 +110,28 @@ export class PrintJobsRepository {
     return job;
   }
 
+  /** Number of jobs in each status, 0 included. */
+  async countByStatus(): Promise<Record<PrintJobStatus, number>> {
+    const rows = await this.repository
+      .createQueryBuilder("job")
+      .select("job.status", "status")
+      .addSelect("COUNT(*)", "count")
+      .groupBy("job.status")
+      .getRawMany<{ status: PrintJobStatus; count: string }>();
+
+    const counts: Record<PrintJobStatus, number> = {
+      pending: 0,
+      accepted: 0,
+      printing: 0,
+      done: 0,
+      rejected: 0,
+      canceled_by_owner: 0,
+      canceled_by_client: 0,
+    };
+    for (const row of rows) counts[row.status] = Number(row.count);
+    return counts;
+  }
+
   existsByPrinterAndStatuses(
     printerId: string,
     statuses: readonly PrintJobStatus[],

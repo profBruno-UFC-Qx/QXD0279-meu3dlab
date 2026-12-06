@@ -90,6 +90,10 @@ export class PrintJobsService {
     return toPaginated(items, total, page);
   }
 
+  countByStatus(): Promise<Record<PrintJobStatus, number>> {
+    return this.printJobsRepository.countByStatus();
+  }
+
   async changeStatus(
     id: string,
     user: AuthUser,

@@ -48,7 +48,8 @@
     "useLightTheme": "Usar tema claro",
     "useDarkTheme": "Usar tema escuro",
     "language": "Idioma",
-    "profile": "Meu perfil"
+    "profile": "Meu perfil",
+    "receivedJobs": "Pedidos recebidos"
   },
   "languages": {
     "pt-BR": "Português (Brasil)",
@@ -87,9 +88,9 @@
     "backHome": "Voltar para o início"
   },
   "pages": {
-    "printerJobs": "Pedidos da impressora",
     "myJobs": "Meus pedidos",
-    "adminDashboard": "Painel administrativo"
+    "adminDashboard": "Painel administrativo",
+    "receivedJobs": "Pedidos recebidos"
   },
   "validation": {
     "required": "Campo obrigatório",
@@ -222,6 +223,23 @@
       "deleted": "Pedido excluído.",
       "cancel": "Cancelar pedido",
       "cancelMessage": "Cancelar o pedido para a impressora {name}? O dono verá que você cancelou."
+    },
+    "owner": {
+      "empty": "Suas impressoras ainda não receberam pedidos.",
+      "actions": {
+        "accepted": "Aceitar",
+        "rejected": "Recusar",
+        "printing": "Iniciar impressão",
+        "done": "Concluir",
+        "canceled_by_owner": "Cancelar pedido"
+      },
+      "confirm": {
+        "accepted": "Aceitar o pedido de {name}? Seu telefone será mostrado para essa pessoa.",
+        "rejected": "Recusar o pedido de {name}?",
+        "printing": "Já recebeu os arquivos de {name}? A impressora ficará ocupada até você concluir ou cancelar.",
+        "done": "Concluir o pedido de {name}? A impressora voltará a ficar disponível.",
+        "canceled_by_owner": "Cancelar o pedido de {name}? O cliente verá que você cancelou."
+      }
     }
   },
   "admin": {

@@ -48,7 +48,8 @@
     "useLightTheme": "Use light theme",
     "useDarkTheme": "Use dark theme",
     "language": "Language",
-    "profile": "My profile"
+    "profile": "My profile",
+    "receivedJobs": "Received orders"
   },
   "languages": {
     "pt-BR": "Português (Brasil)",
@@ -87,9 +88,9 @@
     "backHome": "Back to home"
   },
   "pages": {
-    "printerJobs": "Printer orders",
     "myJobs": "My orders",
-    "adminDashboard": "Admin dashboard"
+    "adminDashboard": "Admin dashboard",
+    "receivedJobs": "Received orders"
   },
   "validation": {
     "required": "Required field",
@@ -222,6 +223,23 @@
       "deleted": "Request deleted.",
       "cancel": "Cancel job",
       "cancelMessage": "Cancel the job on the printer {name}? The owner will see that you canceled it."
+    },
+    "owner": {
+      "empty": "Your printers haven't received any orders yet.",
+      "actions": {
+        "accepted": "Accept",
+        "rejected": "Reject",
+        "printing": "Start printing",
+        "done": "Mark as done",
+        "canceled_by_owner": "Cancel job"
+      },
+      "confirm": {
+        "accepted": "Accept the request from {name}? They will see your phone number.",
+        "rejected": "Reject the request from {name}?",
+        "printing": "Did you get the files from {name}? The printer stays busy until you finish or cancel the job.",
+        "done": "Mark the job from {name} as done? The printer becomes available again.",
+        "canceled_by_owner": "Cancel the job from {name}? The client will see that you canceled it."
+      }
     }
   },
   "admin": {

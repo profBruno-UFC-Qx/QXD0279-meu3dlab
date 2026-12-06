@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { availableLocales, setLocale, useT } from "@/i18n";
+import { PrinterService } from "@/api/PrinterService";
 import { useAuthStore } from "@/stores/authStore";
 
 const t = useT();
@@ -19,8 +21,8 @@ const NAV_SECTIONS = {
     "my-printers",
     "printer-new",
     "printer-edit",
-    "printer-jobs",
     "my-jobs",
+    "received-jobs",
     "admin",
   ],
   login: ["login", "register"],
@@ -32,6 +34,30 @@ function isActive(section: NavSection): boolean {
   const names: readonly string[] = NAV_SECTIONS[section];
   return names.includes(String(route.name));
 }
+
+/** Only users with a printer receive orders. */
+const hasPrinters = ref(false);
+
+async function loadHasPrinters() {
+  const { username } = authStore;
+  if (!authStore.isAuthenticated) return;
+  try {
+    const { total } = await PrinterService.findMine();
+    // Ignore the answer if the user logged out meanwhile.
+    if (authStore.username === username) hasPrinters.value = total > 0;
+  } catch {
+    // Keep the last known value: the menu must work without this request.
+  }
+}
+
+watch(
+  () => authStore.username,
+  () => {
+    hasPrinters.value = false;
+    loadHasPrinters();
+  },
+  { immediate: true },
+);
 
 function logout() {
   authStore.logout();
@@ -104,6 +130,7 @@ function logout() {
           :label="authStore.username ?? ''"
           :class="{ 'nav-active': isActive('account') }"
           :aria-current="isActive('account') ? 'page' : undefined"
+          @before-show="loadHasPrinters"
         >
           <q-list>
             <q-item
@@ -125,6 +152,16 @@ function logout() {
                 ><q-icon name="receipt_long"
               /></q-item-section>
               <q-item-section>{{ t("nav.myJobs") }}</q-item-section>
+            </q-item>
+            <q-item
+              v-if="hasPrinters"
+              clickable
+              v-close-popup
+              :to="{ name: 'received-jobs' }"
+              active-class="text-primary text-weight-bold"
+            >
+              <q-item-section avatar><q-icon name="inbox" /></q-item-section>
+              <q-item-section>{{ t("nav.receivedJobs") }}</q-item-section>
             </q-item>
             <q-item
               v-if="authStore.isAdmin"

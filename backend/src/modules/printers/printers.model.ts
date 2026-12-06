@@ -7,7 +7,7 @@ export type Printer = {
   owner: User;
   name: string;
   model: string;
-  description: string;
+  description: string | null;
   /** Price per hour of use. */
   price: number;
   photoUrl: string | null;
@@ -43,7 +43,7 @@ export const PrinterSchema = new EntitySchema<Printer>({
     ownerId: { type: "uuid", name: "owner_id" },
     name: { type: "varchar", length: 100 },
     model: { type: "varchar", length: 100 },
-    description: { type: "text" },
+    description: { type: "text", nullable: true },
     price: {
       type: "numeric",
       precision: 10,

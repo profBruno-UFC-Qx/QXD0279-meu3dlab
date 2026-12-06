@@ -51,7 +51,7 @@ describe("printers module", (): void => {
       await ctx.printersRepository.create({
         ...printer,
         ownerId: owner.id,
-        description: "",
+        description: null,
         photoUrl: null,
       });
     }

@@ -51,7 +51,7 @@ export const PrinterInputDto = z
   .object({
     name: z.string().trim().min(1).max(100),
     model: z.string().trim().min(1).max(100),
-    description: z.string().trim().min(1).max(2000),
+    description: z.string().trim().min(1).max(2000).nullable().default(null),
     price: z
       .number()
       .min(0)
@@ -73,7 +73,7 @@ export const PrinterResponseDto = z
     owner: z.object({ id: z.uuid(), username: z.string() }),
     name: z.string(),
     model: z.string(),
-    description: z.string(),
+    description: z.string().nullable(),
     price: z.number().openapi({ description: "Price per hour" }),
     photoUrl: z.string().nullable(),
     available: z.boolean(),

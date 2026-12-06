@@ -75,16 +75,28 @@ describe("printers owner routes", (): void => {
     );
   });
 
-  it("defaults photoUrl to null and available to true", async (): Promise<void> => {
-    const { photoUrl: _photoUrl, available: _available, ...required } = input;
+  it("defaults description and photoUrl to null and available to true", async (): Promise<void> => {
+    const { name, model, price } = input;
     const res = await request(ctx.app)
       .post("/printers")
       .set("Authorization", alice)
-      .send(required);
+      .send({ name, model, price });
 
     assert.equal(res.status, 201);
+    assert.equal(res.body.description, null);
     assert.equal(res.body.photoUrl, null);
     assert.equal(res.body.available, true);
+  });
+
+  it("lets the owner remove the description", async (): Promise<void> => {
+    const printer = await createAs(alice);
+    const res = await request(ctx.app)
+      .put(`/printers/${printer.id}`)
+      .set("Authorization", alice)
+      .send({ ...input, description: null });
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.description, null);
   });
 
   it("requires authentication to create", async (): Promise<void> => {
@@ -100,6 +112,11 @@ describe("printers owner routes", (): void => {
 
     assert.equal((await post({ ...input, name: "  " })).status, 400);
     assert.equal((await post({ ...input, price: -1 })).status, 400);
+    assert.equal((await post({ ...input, description: "  " })).status, 400);
+    assert.equal(
+      (await post({ ...input, description: "a".repeat(2001) })).status,
+      400,
+    );
     assert.equal((await post({ ...input, photoUrl: "not a url" })).status, 400);
   });
 

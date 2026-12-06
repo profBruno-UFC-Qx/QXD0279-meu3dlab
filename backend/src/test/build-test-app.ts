@@ -3,6 +3,7 @@ import { createApp } from "../app.ts";
 import { buildContainer } from "../container.ts";
 import type { Printer } from "../modules/printers/printers.model.ts";
 import type { Env } from "../shared/config/env.ts";
+import { InMemoryLoginsRepository } from "./in-memory-logins-repository.ts";
 import { InMemoryPrintersRepository } from "./in-memory-printers-repository.ts";
 import { InMemoryUsersRepository } from "./in-memory-users-repository.ts";
 
@@ -20,12 +21,14 @@ export type TestApp = {
   app: Express;
   usersRepository: InMemoryUsersRepository;
   printersRepository: InMemoryPrintersRepository;
+  loginsRepository: InMemoryLoginsRepository;
 };
 
 /** The real app wired with in-memory repositories: no database, no `listen`. */
 export function buildTestApp(envOverrides: Partial<Env> = {}): TestApp {
   const usersRepository = new InMemoryUsersRepository();
   const printersRepository = new InMemoryPrintersRepository(usersRepository);
+  const loginsRepository = new InMemoryLoginsRepository();
   usersRepository.printersCountOf = (userId: string): number =>
     printersRepository.printers.filter(
       (printer: Printer): boolean =>
@@ -36,7 +39,13 @@ export function buildTestApp(envOverrides: Partial<Env> = {}): TestApp {
     {
       usersRepository: usersRepository.asUsersRepository(),
       printersRepository: printersRepository.asPrintersRepository(),
+      loginsRepository: loginsRepository.asLoginsRepository(),
     },
   );
-  return { app: createApp(container), usersRepository, printersRepository };
+  return {
+    app: createApp(container),
+    usersRepository,
+    printersRepository,
+    loginsRepository,
+  };
 }

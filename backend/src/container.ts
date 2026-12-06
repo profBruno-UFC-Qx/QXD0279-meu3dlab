@@ -3,6 +3,8 @@ import type { Logger } from "pino";
 import type { DataSource } from "typeorm";
 import { DEV_USER_EMAILS } from "./database/seeds/dev-users.ts";
 import { createAuthModule } from "./modules/auth/auth.module.ts";
+import { LoginSchema } from "./modules/logins/logins.model.ts";
+import { LoginsRepository } from "./modules/logins/logins.repository.ts";
 import { PrinterSchema } from "./modules/printers/printers.model.ts";
 import { createPrintersModule } from "./modules/printers/printers.module.ts";
 import { PrintersRepository } from "./modules/printers/printers.repository.ts";
@@ -18,6 +20,7 @@ import { PasswordHasher } from "./shared/utils/password.ts";
 export type Repositories = {
   usersRepository: UsersRepository;
   printersRepository: PrintersRepository;
+  loginsRepository: LoginsRepository;
 };
 
 export type Container = {
@@ -32,6 +35,9 @@ export function createRepositories(dataSource: DataSource): Repositories {
     usersRepository: new UsersRepository(dataSource.getRepository(UserSchema)),
     printersRepository: new PrintersRepository(
       dataSource.getRepository(PrinterSchema),
+    ),
+    loginsRepository: new LoginsRepository(
+      dataSource.getRepository(LoginSchema),
     ),
   };
 }
@@ -48,6 +54,7 @@ export function buildContainer(
 
   const auth = createAuthModule({
     usersRepository: repositories.usersRepository,
+    loginsRepository: repositories.loginsRepository,
     passwordHasher,
     jwtService,
     authenticate,
@@ -64,5 +71,9 @@ export function buildContainer(
     authenticate,
   });
 
-  return { env, logger, routers: [auth.router, users.router, printers.router] };
+  return {
+    env,
+    logger,
+    routers: [auth.router, users.router, printers.router],
+  };
 }

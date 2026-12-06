@@ -1,6 +1,7 @@
 import type { RequestHandler, Router } from "express";
 import type { JwtService } from "../../shared/utils/jwt.ts";
 import type { PasswordHasher } from "../../shared/utils/password.ts";
+import type { LoginsRepository } from "../logins/logins.repository.ts";
 import type { UsersRepository } from "../users/users.repository.ts";
 import { AuthController } from "./auth.controller.ts";
 import { createAuthRouter } from "./auth.router.ts";
@@ -13,6 +14,7 @@ export type AuthModule = {
 
 export function createAuthModule(deps: {
   usersRepository: UsersRepository;
+  loginsRepository: LoginsRepository;
   passwordHasher: PasswordHasher;
   jwtService: JwtService;
   authenticate: RequestHandler;
@@ -20,6 +22,7 @@ export function createAuthModule(deps: {
 }): AuthModule {
   const service = new AuthService(
     deps.usersRepository,
+    deps.loginsRepository,
     deps.passwordHasher,
     deps.jwtService,
     deps.blockedLoginEmails,

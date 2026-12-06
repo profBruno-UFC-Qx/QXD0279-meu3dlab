@@ -1,4 +1,5 @@
 import { DataSource } from "typeorm";
+import { LoginSchema } from "../modules/logins/logins.model.ts";
 import { PrinterSchema } from "../modules/printers/printers.model.ts";
 import { UserSchema } from "../modules/users/users.model.ts";
 import type { Env } from "../shared/config/env.ts";
@@ -6,6 +7,7 @@ import { CreateUsers1764633600000 } from "./migrations/1764633600000-CreateUsers
 import { CreatePrinters1764633600001 } from "./migrations/1764633600001-CreatePrinters.ts";
 import { AddPrintersDeletedAt1764806400000 } from "./migrations/1764806400000-AddPrintersDeletedAt.ts";
 import { MakePrintersDescriptionNullable1764979200000 } from "./migrations/1764979200000-MakePrintersDescriptionNullable.ts";
+import { CreateLogins1765065600000 } from "./migrations/1765065600000-CreateLogins.ts";
 
 export function createDataSource(env: Env): DataSource {
   return new DataSource({
@@ -15,12 +17,13 @@ export function createDataSource(env: Env): DataSource {
     ssl: env.DATABASE_URL.includes("localhost")
       ? false
       : { rejectUnauthorized: false },
-    entities: [UserSchema, PrinterSchema],
+    entities: [UserSchema, PrinterSchema, LoginSchema],
     migrations: [
       CreateUsers1764633600000,
       CreatePrinters1764633600001,
       AddPrintersDeletedAt1764806400000,
       MakePrintersDescriptionNullable1764979200000,
+      CreateLogins1765065600000,
     ],
     synchronize: false,
     logging:

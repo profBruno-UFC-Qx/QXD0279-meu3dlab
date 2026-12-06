@@ -65,6 +65,27 @@ describe("auth module", (): void => {
     assert.equal(unknown.body.message, wrong.body.message);
   });
 
+  it("records every successful login, register included", async (): Promise<void> => {
+    const { body } = await request(ctx.app).post("/auth/register").send(alice);
+    assert.equal(ctx.loginsRepository.logins.length, 1);
+
+    await request(ctx.app)
+      .post("/auth/login")
+      .send({ email: alice.email, password: alice.password });
+    assert.equal(ctx.loginsRepository.logins.length, 2);
+
+    await request(ctx.app)
+      .post("/auth/login")
+      .send({ email: alice.email, password: "wrong-password" });
+    await request(ctx.app)
+      .get("/auth/me")
+      .set("Authorization", `Bearer ${body.token}`);
+    assert.equal(ctx.loginsRepository.logins.length, 2);
+    for (const login of ctx.loginsRepository.logins) {
+      assert.equal(login.userId, body.user.id);
+    }
+  });
+
   it("returns the current user on /auth/me and 401 without a token", async (): Promise<void> => {
     const { body } = await request(ctx.app).post("/auth/register").send(alice);
 

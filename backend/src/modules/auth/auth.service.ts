@@ -6,6 +6,7 @@ import {
 } from "../../shared/errors/index.ts";
 import type { JwtService } from "../../shared/utils/jwt.ts";
 import type { PasswordHasher } from "../../shared/utils/password.ts";
+import type { LoginsRepository } from "../logins/logins.repository.ts";
 import type { User } from "../users/users.model.ts";
 import type { UsersRepository } from "../users/users.repository.ts";
 import type { LoginInput, RegisterInput } from "./auth.dto.ts";
@@ -17,6 +18,7 @@ export type AuthSession = {
 
 export class AuthService {
   private readonly usersRepository: UsersRepository;
+  private readonly loginsRepository: LoginsRepository;
   private readonly passwordHasher: PasswordHasher;
   private readonly jwtService: JwtService;
   /** Emails that may never log in (the dev users, in production). */
@@ -24,11 +26,13 @@ export class AuthService {
 
   constructor(
     usersRepository: UsersRepository,
+    loginsRepository: LoginsRepository,
     passwordHasher: PasswordHasher,
     jwtService: JwtService,
     blockedLoginEmails: readonly string[],
   ) {
     this.usersRepository = usersRepository;
+    this.loginsRepository = loginsRepository;
     this.passwordHasher = passwordHasher;
     this.jwtService = jwtService;
     this.blockedLoginEmails = blockedLoginEmails.map((email: string): string =>
@@ -89,7 +93,9 @@ export class AuthService {
     }
   }
 
-  private createSession(user: User): AuthSession {
+  /** Signs the user in (login or register) and records it in the login history. */
+  private async createSession(user: User): Promise<AuthSession> {
+    await this.loginsRepository.create(user.id);
     return {
       token: this.jwtService.sign({ id: user.id, role: user.role }),
       user,

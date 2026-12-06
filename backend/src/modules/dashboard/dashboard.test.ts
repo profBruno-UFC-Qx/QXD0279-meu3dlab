@@ -54,6 +54,27 @@ describe("admin dashboard", (): void => {
     return res.body.id;
   }
 
+  async function hire(token: string, printerId: string): Promise<string> {
+    const res = await request(ctx.app)
+      .post(`/printers/${printerId}/jobs`)
+      .set("Authorization", token)
+      .send({ description: "Phone stand" });
+    assert.equal(res.status, 201);
+    return res.body.id;
+  }
+
+  async function setStatus(
+    token: string,
+    jobId: string,
+    status: string,
+  ): Promise<void> {
+    const res = await request(ctx.app)
+      .patch(`/jobs/${jobId}/status`)
+      .set("Authorization", token)
+      .send({ status });
+    assert.equal(res.status, 200);
+  }
+
   async function activeUsers(): Promise<number> {
     const res = await request(ctx.app)
       .get("/admin/dashboard")
@@ -88,7 +109,8 @@ describe("admin dashboard", (): void => {
     const res = await request(ctx.app)
       .get("/admin/dashboard")
       .set("Authorization", admin);
-    assert.deepEqual(res.body, { totalUsers: 2, activeUsers: 1 });
+    assert.equal(res.body.totalUsers, 2);
+    assert.equal(res.body.activeUsers, 1);
   });
 
   it("counts a login from the last 7 days as active", async (): Promise<void> => {
@@ -113,6 +135,23 @@ describe("admin dashboard", (): void => {
     ageLogins("carla", 30);
     await createPrinter(carla, false);
     assert.equal(await activeUsers(), 1);
+  });
+
+  it("counts the owner and the client of a print being done as active", async (): Promise<void> => {
+    const bruno = await register("bruno");
+    const job = await hire(bruno, await createPrinter(carla, true));
+    ageLogins("carla", 30);
+    ageLogins("bruno", 30);
+    await setStatus(carla, job, "accepted");
+    // Only the admin and carla, who has an available printer.
+    assert.equal(await activeUsers(), 2);
+
+    await setStatus(carla, job, "printing");
+    assert.equal(await activeUsers(), 3);
+
+    // The printer is available again, so only bruno stops being active.
+    await setStatus(carla, job, "done");
+    assert.equal(await activeUsers(), 2);
   });
 
   it("counts a user once when both rules match", async (): Promise<void> => {

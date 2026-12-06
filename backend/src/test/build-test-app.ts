@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createApp } from "../app.ts";
 import { buildContainer } from "../container.ts";
 import type { Login } from "../modules/logins/logins.model.ts";
+import type { PrintJob } from "../modules/print-jobs/print-jobs.model.ts";
 import type { Printer } from "../modules/printers/printers.model.ts";
 import type { Env } from "../shared/config/env.ts";
 import { InMemoryLoginsRepository } from "./in-memory-logins-repository.ts";
@@ -47,6 +48,12 @@ export function buildTestApp(envOverrides: Partial<Env> = {}): TestApp {
         printer.ownerId === userId &&
         printer.available &&
         printer.deletedAt === null,
+    );
+  usersRepository.hasPrintingJob = (userId: string): boolean =>
+    printJobsRepository.jobs.some(
+      (job: PrintJob): boolean =>
+        job.status === "printing" &&
+        (job.ownerId === userId || job.clientId === userId),
     );
   usersRepository.hasLoginSince = (userId: string, since: Date): boolean =>
     loginsRepository.logins.some(

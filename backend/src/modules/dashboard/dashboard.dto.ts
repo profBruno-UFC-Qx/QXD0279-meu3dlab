@@ -5,7 +5,7 @@ export const DashboardResponseDto = z
     totalUsers: z.int().min(0),
     activeUsers: z.int().min(0).openapi({
       description:
-        "Users with an available printer or a login in the last 7 days",
+        "Users with an available printer, a print being done (as owner or client) or a login in the last 7 days",
     }),
   })
   .openapi("Dashboard");

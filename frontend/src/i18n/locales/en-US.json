@@ -250,7 +250,7 @@
     "stats": {
       "totalUsers": "Total users",
       "activeUsers": "Active users",
-      "activeUsersHint": "With an available printer or a login in the last 7 days",
+      "activeUsersHint": "With an available printer, a print in progress or a login in the last 7 days",
       "totalPrintJobs": "Total print jobs",
       "printJobsByStatus": "Print jobs by status",
       "soon": "Coming soon"

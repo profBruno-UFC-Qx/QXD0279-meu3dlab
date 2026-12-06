@@ -3,6 +3,7 @@ import { NotFoundError } from "../../shared/errors/index.ts";
 import type { PageRequest, PageResult } from "../../shared/types/paginated.ts";
 import type { SortRequest } from "../../shared/types/sort.ts";
 import { toSkipTake } from "../../shared/utils/pagination.ts";
+import { PRINT_JOB_STATUS } from "../print-jobs/print-jobs.model.ts";
 import type { UserSortField } from "./users.dto.ts";
 import type { NewUser, User } from "./users.model.ts";
 
@@ -59,14 +60,19 @@ export class UsersRepository {
   }
 
   /**
-   * Users with an available printer or a login since `loggedInSince`, each
-   * counted once. Reads `printers` and `logins` so the database does the union.
+   * Users with an available printer, a print being done (as its owner or client)
+   * or a login since `loggedInSince`, each counted once. Reads the other tables so
+   * the database does the union.
    */
   countActive(loggedInSince: Date): Promise<number> {
     return this.repository
       .createQueryBuilder("user")
       .where(
         `EXISTS (SELECT 1 FROM printers p WHERE p.owner_id = "user"."id" AND p.available AND p.deleted_at IS NULL)`,
+      )
+      .orWhere(
+        `EXISTS (SELECT 1 FROM print_jobs j WHERE j.status = :printing AND "user"."id" IN (j.owner_id, j.client_id))`,
+        { printing: PRINT_JOB_STATUS.PRINTING },
       )
       .orWhere(
         `EXISTS (SELECT 1 FROM logins l WHERE l.user_id = "user"."id" AND l.created_at >= :loggedInSince)`,

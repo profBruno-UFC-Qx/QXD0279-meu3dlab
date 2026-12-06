@@ -46,7 +46,7 @@ export class UsersService {
     return this.usersRepository.countAll();
   }
 
-  /** Active: has an available printer, or logged in within the last 7 days. */
+  /** Active: has an available printer or a print being done, or logged in within the last 7 days. */
   countActive(): Promise<number> {
     return this.usersRepository.countActive(
       new Date(Date.now() - ACTIVE_LOGIN_WINDOW_MS),

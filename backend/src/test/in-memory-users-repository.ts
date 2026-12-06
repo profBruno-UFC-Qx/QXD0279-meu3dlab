@@ -13,8 +13,9 @@ export class InMemoryUsersRepository {
   readonly users: User[] = [];
   /** Live printers of a user; `build-test-app.ts` links it to the printers fake. */
   printersCountOf: (userId: string) => number = (): number => 0;
-  /** Links to the printers and logins fakes, also set by `build-test-app.ts`. */
+  /** Links to the printers, print jobs and logins fakes, also set by `build-test-app.ts`. */
   hasAvailablePrinter: (userId: string) => boolean = (): boolean => false;
+  hasPrintingJob: (userId: string) => boolean = (): boolean => false;
   hasLoginSince: (userId: string, since: Date) => boolean = (): boolean =>
     false;
 
@@ -50,6 +51,7 @@ export class InMemoryUsersRepository {
     return this.users.filter(
       (user: User): boolean =>
         this.hasAvailablePrinter(user.id) ||
+        this.hasPrintingJob(user.id) ||
         this.hasLoginSince(user.id, loggedInSince),
     ).length;
   }

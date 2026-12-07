@@ -1,0 +1,61 @@
+# Runs the whole project:
+#   cp backend/.env.example backend/.env
+#   cp frontend/.env.example frontend/.env
+#   docker compose up --build
+# For daily development, use backend/docker-compose.yml (database only) and `npm run dev`.
+name: meu3dlab-app
+services:
+  db:
+    image: postgres:17-alpine
+    env_file: ./backend/.env
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      # The API: the backend shares this container's network, so its port is published here.
+      - "3000:3000"
+    healthcheck:
+      # Over TCP: on the first start, a temporary server answers only on the Unix socket.
+      test:
+        ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend
+    init: true
+    env_file: ./backend/.env
+    # Makes `localhost:5432` the database, so the same DATABASE_URL works with and without Docker.
+    network_mode: "service:db"
+    depends_on:
+      db:
+        condition: service_healthy
+    # The migrations and the seed skip what already exists, so they can run on every start.
+    command:
+      - sh
+      - -c
+      - npm run migration:run && npm run seed && exec node_modules/.bin/tsx src/server.ts
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - 'fetch("http://127.0.0.1:3000/health").then((res) => process.exit(res.ok ? 0 : 1), () => process.exit(1))'
+      # Every check is a line in the request log.
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  frontend:
+    build: ./frontend
+    init: true
+    # Vite reads this file during the build. Listed here so Compose fails when it is missing.
+    env_file: ./frontend/.env
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:5173"
+
+volumes:
+  db-data:

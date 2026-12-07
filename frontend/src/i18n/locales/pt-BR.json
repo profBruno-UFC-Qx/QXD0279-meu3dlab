@@ -1,0 +1,273 @@
+{
+  "app": {
+    "name": "Meu 3D Lab"
+  },
+  "home": {
+    "title": "Meu 3D Lab",
+    "tagline": "Imprima sua peça 3D na impressora de alguém perto de você.",
+    "intro": "O Meu 3D Lab conecta quem tem uma impressora 3D a quem precisa imprimir uma peça.",
+    "howItWorks": "Como funciona",
+    "steps": {
+      "browse": {
+        "title": "Encontre uma impressora",
+        "text": "Compare os preços por hora das impressoras disponíveis."
+      },
+      "contact": {
+        "title": "Fale com o dono",
+        "text": "Escolha uma impressora e combine o trabalho com o dono."
+      },
+      "send": {
+        "title": "Envie seu arquivo",
+        "text": "Mande o modelo 3D que você quer imprimir."
+      },
+      "print": {
+        "title": "Receba sua peça",
+        "text": "O dono imprime seu arquivo e recebe o valor combinado."
+      }
+    },
+    "ownerTitle": "Tem uma impressora parada?",
+    "ownerText": "Cadastre-a no Meu 3D Lab e ganhe por hora de uso.",
+    "cta": {
+      "browse": "Ver impressoras",
+      "listPrinter": "Cadastrar minha impressora"
+    }
+  },
+  "common": {
+    "underConstruction": "Em construção.",
+    "close": "Fechar",
+    "loading": "Carregando…",
+    "back": "Voltar",
+    "cancel": "Cancelar"
+  },
+  "nav": {
+    "printers": "Impressoras",
+    "myJobs": "Meus pedidos",
+    "admin": "Administração",
+    "login": "Entrar",
+    "logout": "Sair",
+    "useLightTheme": "Usar tema claro",
+    "useDarkTheme": "Usar tema escuro",
+    "language": "Idioma",
+    "profile": "Meu perfil",
+    "receivedJobs": "Pedidos recebidos"
+  },
+  "languages": {
+    "pt-BR": "Português (Brasil)",
+    "en-US": "English (US)"
+  },
+  "auth": {
+    "login": {
+      "title": "Entrar",
+      "email": "E-mail",
+      "password": "Senha",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha",
+      "submit": "Entrar",
+      "submitting": "Entrando…",
+      "noAccount": "Não tem conta?",
+      "register": "Cadastre-se"
+    },
+    "register": {
+      "title": "Criar conta",
+      "username": "Nome de usuário",
+      "email": "E-mail",
+      "password": "Senha",
+      "confirmPassword": "Confirme a senha",
+      "submit": "Criar conta",
+      "submitting": "Criando conta…",
+      "hasAccount": "Já tem conta?",
+      "login": "Entrar",
+      "success": "Conta criada. Bem-vindo!",
+      "conflict": "E-mail ou nome de usuário já em uso.",
+      "phone": "WhatsApp",
+      "phoneHint": "Com DDD. Visível só em pedidos aceitos."
+    }
+  },
+  "notFound": {
+    "message": "O que você procura não existe.",
+    "backHome": "Voltar para o início"
+  },
+  "pages": {
+    "myJobs": "Meus pedidos",
+    "adminDashboard": "Painel administrativo",
+    "receivedJobs": "Pedidos recebidos"
+  },
+  "validation": {
+    "required": "Campo obrigatório",
+    "minValue": "Deve ser no mínimo {limit}",
+    "minLength": "Deve ter no mínimo {limit} caracteres",
+    "email": "E-mail inválido",
+    "maxLength": "Deve ter no máximo {limit} caracteres",
+    "passwordMismatch": "As senhas não coincidem",
+    "url": "URL inválida (use http:// ou https://)",
+    "phone": "WhatsApp inválido (use DDD + número)"
+  },
+  "printers": {
+    "list": {
+      "title": "Impressoras",
+      "search": "Buscar por nome ou modelo",
+      "sort": "Ordenar por",
+      "sortNewest": "Mais recentes",
+      "sortPriceAsc": "Menor preço",
+      "sortPriceDesc": "Maior preço",
+      "onlyAvailable": "Só disponíveis",
+      "empty": "Nenhuma impressora encontrada.",
+      "clearFilters": "Limpar filtros",
+      "available": "Disponível",
+      "unavailable": "Ocupada",
+      "owner": "por {name}",
+      "perHour": "{price} / hora",
+      "noPhoto": "Impressora sem foto"
+    },
+    "detail": {
+      "offeredBy": "Oferecida por {name}",
+      "listedOn": "Cadastrada em {date}",
+      "description": "Descrição",
+      "hire": "Contratar impressão",
+      "loginToHire": "Entrar para contratar",
+      "busy": "Esta impressora está ocupada no momento.",
+      "yours": "Esta impressora é sua."
+    },
+    "mine": {
+      "title": "Minhas impressoras",
+      "add": "Adicionar impressora",
+      "empty": "Você ainda não cadastrou nenhuma impressora.",
+      "columns": {
+        "photo": "Foto",
+        "name": "Impressora",
+        "price": "Preço por hora",
+        "status": "Status",
+        "actions": "Ações"
+      },
+      "view": "Ver",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "confirmTitle": "Excluir impressora",
+      "confirmMessage": "Excluir a impressora {name}? Ela deixa de aparecer para todos.",
+      "deleting": "Excluindo…",
+      "deleted": "Impressora {name} excluída.",
+      "hasOpenJobs": "Esta impressora tem pedidos em aberto. Conclua, recuse ou cancele todos antes de excluí-la."
+    },
+    "form": {
+      "newTitle": "Adicionar impressora",
+      "editTitle": "Editar impressora",
+      "name": "Nome",
+      "model": "Modelo",
+      "modelHint": "Ex.: Prusa MK4, Creality Ender 3",
+      "price": "Preço por hora",
+      "photoUrl": "URL da foto (opcional)",
+      "photoUrlHint": "Link de uma imagem da impressora",
+      "photoPreview": "Prévia da foto",
+      "description": "Descrição (opcional)",
+      "descriptionHint": "Materiais, tamanho máximo da peça, bico…",
+      "available": "Disponível para contratação",
+      "create": "Adicionar impressora",
+      "save": "Salvar alterações",
+      "saving": "Salvando…",
+      "created": "Impressora adicionada.",
+      "updated": "Impressora atualizada.",
+      "conflict": "Você já tem uma impressora com esse nome.",
+      "editConflict": "Você já tem uma impressora com esse nome, ou ela está imprimindo e não pode ficar disponível."
+    }
+  },
+  "profile": {
+    "title": "Meu perfil",
+    "memberSince": "Membro desde {date}",
+    "roles": {
+      "user": "Usuário",
+      "admin": "Administrador"
+    }
+  },
+  "printJobs": {
+    "status": {
+      "pending": "Pendentes",
+      "accepted": "Aceitas",
+      "printing": "Imprimindo",
+      "done": "Concluídas",
+      "rejected": "Recusadas",
+      "canceled_by_owner": "Canceladas pelo dono",
+      "canceled_by_client": "Canceladas pelo cliente"
+    },
+    "statusLabel": {
+      "pending": "Pendente",
+      "accepted": "Aceito",
+      "printing": "Imprimindo",
+      "done": "Concluído",
+      "rejected": "Recusado",
+      "canceled_by_owner": "Cancelado pelo dono",
+      "canceled_by_client": "Cancelado pelo cliente"
+    },
+    "doneOn": "Concluído em {date}",
+    "updated": "Pedido atualizado.",
+    "conflict": "Este pedido mudou ou a impressora já está imprimindo outro. Confira a lista atualizada.",
+    "columns": {
+      "printer": "Impressora",
+      "client": "Cliente",
+      "description": "Descrição",
+      "createdAt": "Pedido em",
+      "status": "Status",
+      "actions": "Ações",
+      "updatedAt": "Última atualização"
+    },
+    "hire": {
+      "title": "Contratar {name}",
+      "hint": "O dono recebe seu pedido e decide se aceita. Se aceitar, vocês verão o WhatsApp um do outro para combinar os detalhes e enviar os arquivos.",
+      "description": "O que você quer imprimir?",
+      "descriptionHint": "Peça, tamanho, material, cor, prazo…",
+      "submit": "Enviar pedido",
+      "success": "Pedido enviado. Aguarde a resposta do dono."
+    },
+    "mine": {
+      "empty": "Você ainda não fez nenhum pedido.",
+      "contactHint": "Fale com o dono e envie seus arquivos.",
+      "delete": "Excluir pedido",
+      "deleteMessage": "Excluir o pedido para a impressora {name}?",
+      "deleted": "Pedido excluído.",
+      "cancel": "Cancelar pedido",
+      "cancelMessage": "Cancelar o pedido para a impressora {name}? O dono verá que você cancelou."
+    },
+    "owner": {
+      "empty": "Suas impressoras ainda não receberam pedidos.",
+      "contactHint": "Combine os detalhes e peça os arquivos.",
+      "actions": {
+        "accepted": "Aceitar",
+        "rejected": "Recusar",
+        "printing": "Iniciar impressão",
+        "done": "Concluir",
+        "canceled_by_owner": "Cancelar pedido"
+      },
+      "confirm": {
+        "accepted": "Aceitar o pedido de {name}? Vocês verão o WhatsApp um do outro.",
+        "rejected": "Recusar o pedido de {name}?",
+        "printing": "Já recebeu os arquivos de {name}? A impressora ficará ocupada até você concluir ou cancelar.",
+        "done": "Concluir o pedido de {name}? A impressora voltará a ficar disponível.",
+        "canceled_by_owner": "Cancelar o pedido de {name}? O cliente verá que você cancelou."
+      }
+    },
+    "whatsapp": "Conversar no WhatsApp"
+  },
+  "admin": {
+    "stats": {
+      "totalUsers": "Total de usuários",
+      "activeUsers": "Usuários ativos",
+      "activeUsersHint": "Com impressora disponível, impressão em andamento ou login nos últimos 7 dias",
+      "totalPrintJobs": "Total de impressões",
+      "printJobsByStatus": "Impressões por status"
+    },
+    "users": {
+      "title": "Usuários",
+      "columns": {
+        "username": "Usuário",
+        "email": "E-mail",
+        "role": "Perfil",
+        "createdAt": "Membro desde",
+        "printers": "Impressoras",
+        "actions": "Ações"
+      },
+      "viewPrinters": "Ver impressoras",
+      "empty": "Nenhum usuário cadastrado.",
+      "printersTitle": "Impressoras de {username}",
+      "noPrinters": "Este usuário não tem impressoras."
+    }
+  }
+}

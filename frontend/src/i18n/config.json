@@ -1,0 +1,5 @@
+{
+  "defaultLocale": "pt-BR",
+  "fallbackLocale": "pt-BR",
+  "availableLocales": ["pt-BR", "en-US"]
+}

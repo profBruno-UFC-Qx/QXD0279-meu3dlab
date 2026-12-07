@@ -1,0 +1,273 @@
+{
+  "app": {
+    "name": "My 3D Lab"
+  },
+  "home": {
+    "title": "My 3D Lab",
+    "tagline": "Get your 3D part printed on a neighbor's printer.",
+    "intro": "My 3D Lab connects people who own a 3D printer with people who need a part printed.",
+    "howItWorks": "How it works",
+    "steps": {
+      "browse": {
+        "title": "Find a printer",
+        "text": "Compare the hourly prices of available printers."
+      },
+      "contact": {
+        "title": "Talk to the owner",
+        "text": "Pick a printer and arrange the job with its owner."
+      },
+      "send": {
+        "title": "Send your file",
+        "text": "Upload the 3D model you want printed."
+      },
+      "print": {
+        "title": "Get your part",
+        "text": "The owner prints your file and gets the agreed fee."
+      }
+    },
+    "ownerTitle": "Got an idle printer?",
+    "ownerText": "List it on My 3D Lab and earn per hour of use.",
+    "cta": {
+      "browse": "Browse printers",
+      "listPrinter": "List my printer"
+    }
+  },
+  "common": {
+    "underConstruction": "Under construction.",
+    "close": "Close",
+    "loading": "Loading…",
+    "back": "Back",
+    "cancel": "Cancel"
+  },
+  "nav": {
+    "printers": "Printers",
+    "myJobs": "My orders",
+    "admin": "Admin",
+    "login": "Log in",
+    "logout": "Log out",
+    "useLightTheme": "Use light theme",
+    "useDarkTheme": "Use dark theme",
+    "language": "Language",
+    "profile": "My profile",
+    "receivedJobs": "Received orders"
+  },
+  "languages": {
+    "pt-BR": "Português (Brasil)",
+    "en-US": "English (US)"
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Log in",
+      "submitting": "Logging in…",
+      "noAccount": "Don't have an account?",
+      "register": "Sign up"
+    },
+    "register": {
+      "title": "Create account",
+      "username": "Username",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "hasAccount": "Already have an account?",
+      "login": "Log in",
+      "success": "Account created. Welcome!",
+      "conflict": "Email or username already in use.",
+      "phone": "WhatsApp",
+      "phoneHint": "With area code. Visible only in accepted orders."
+    }
+  },
+  "notFound": {
+    "message": "What you're looking for doesn't exist.",
+    "backHome": "Back to home"
+  },
+  "pages": {
+    "myJobs": "My orders",
+    "adminDashboard": "Admin dashboard",
+    "receivedJobs": "Received orders"
+  },
+  "validation": {
+    "required": "Required field",
+    "minValue": "Must be at least {limit}",
+    "minLength": "Must have at least {limit} characters",
+    "email": "Invalid email",
+    "maxLength": "Must be at most {limit} characters",
+    "passwordMismatch": "Passwords do not match",
+    "url": "Invalid URL (use http:// or https://)",
+    "phone": "Invalid WhatsApp number (use area code + number)"
+  },
+  "printers": {
+    "list": {
+      "title": "Printers",
+      "search": "Search by name or model",
+      "sort": "Sort by",
+      "sortNewest": "Newest",
+      "sortPriceAsc": "Lowest price",
+      "sortPriceDesc": "Highest price",
+      "onlyAvailable": "Available only",
+      "empty": "No printers found.",
+      "clearFilters": "Clear filters",
+      "available": "Available",
+      "unavailable": "Busy",
+      "owner": "by {name}",
+      "perHour": "{price} / hour",
+      "noPhoto": "Printer without a photo"
+    },
+    "detail": {
+      "offeredBy": "Offered by {name}",
+      "listedOn": "Listed on {date}",
+      "description": "Description",
+      "hire": "Hire a print",
+      "loginToHire": "Log in to hire",
+      "busy": "This printer is busy right now.",
+      "yours": "This printer is yours."
+    },
+    "mine": {
+      "title": "My printers",
+      "add": "Add printer",
+      "empty": "You have not listed any printer yet.",
+      "columns": {
+        "photo": "Photo",
+        "name": "Printer",
+        "price": "Price per hour",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmTitle": "Delete printer",
+      "confirmMessage": "Delete the printer {name}? It will no longer be shown to anyone.",
+      "deleting": "Deleting…",
+      "deleted": "Printer {name} deleted.",
+      "hasOpenJobs": "This printer has open jobs. Finish, reject or cancel all of them before deleting it."
+    },
+    "form": {
+      "newTitle": "Add printer",
+      "editTitle": "Edit printer",
+      "name": "Name",
+      "model": "Model",
+      "modelHint": "E.g. Prusa MK4, Creality Ender 3",
+      "price": "Price per hour",
+      "photoUrl": "Photo URL (optional)",
+      "photoUrlHint": "Link to a picture of the printer",
+      "photoPreview": "Photo preview",
+      "description": "Description (optional)",
+      "descriptionHint": "Materials, maximum part size, nozzle…",
+      "available": "Available for hire",
+      "create": "Add printer",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "created": "Printer added.",
+      "updated": "Printer updated.",
+      "conflict": "You already have a printer with this name.",
+      "editConflict": "You already have a printer with this name, or it is printing and can't become available."
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "memberSince": "Member since {date}",
+    "roles": {
+      "user": "User",
+      "admin": "Administrator"
+    }
+  },
+  "printJobs": {
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "printing": "Printing",
+      "done": "Done",
+      "rejected": "Rejected",
+      "canceled_by_owner": "Canceled by owner",
+      "canceled_by_client": "Canceled by client"
+    },
+    "statusLabel": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "printing": "Printing",
+      "done": "Done",
+      "rejected": "Rejected",
+      "canceled_by_owner": "Canceled by owner",
+      "canceled_by_client": "Canceled by client"
+    },
+    "doneOn": "Done on {date}",
+    "updated": "Job updated.",
+    "conflict": "This job changed, or the printer is already printing another one. Check the updated list.",
+    "columns": {
+      "printer": "Printer",
+      "client": "Client",
+      "description": "Description",
+      "createdAt": "Requested on",
+      "status": "Status",
+      "actions": "Actions",
+      "updatedAt": "Last update"
+    },
+    "hire": {
+      "title": "Hire {name}",
+      "hint": "The owner gets your request and decides whether to accept it. If they do, you will see each other's WhatsApp to settle the details and send the files.",
+      "description": "What do you want to print?",
+      "descriptionHint": "Part, size, material, color, deadline…",
+      "submit": "Send request",
+      "success": "Request sent. Wait for the owner's answer."
+    },
+    "mine": {
+      "empty": "You haven't requested any print jobs yet.",
+      "contactHint": "Contact the owner and send your files.",
+      "delete": "Delete request",
+      "deleteMessage": "Delete the request for the printer {name}?",
+      "deleted": "Request deleted.",
+      "cancel": "Cancel job",
+      "cancelMessage": "Cancel the job on the printer {name}? The owner will see that you canceled it."
+    },
+    "owner": {
+      "empty": "Your printers haven't received any orders yet.",
+      "contactHint": "Settle the details and ask for the files.",
+      "actions": {
+        "accepted": "Accept",
+        "rejected": "Reject",
+        "printing": "Start printing",
+        "done": "Mark as done",
+        "canceled_by_owner": "Cancel job"
+      },
+      "confirm": {
+        "accepted": "Accept the request from {name}? You will see each other's WhatsApp.",
+        "rejected": "Reject the request from {name}?",
+        "printing": "Did you get the files from {name}? The printer stays busy until you finish or cancel the job.",
+        "done": "Mark the job from {name} as done? The printer becomes available again.",
+        "canceled_by_owner": "Cancel the job from {name}? The client will see that you canceled it."
+      }
+    },
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "admin": {
+    "stats": {
+      "totalUsers": "Total users",
+      "activeUsers": "Active users",
+      "activeUsersHint": "With an available printer, a print in progress or a login in the last 7 days",
+      "totalPrintJobs": "Total print jobs",
+      "printJobsByStatus": "Print jobs by status"
+    },
+    "users": {
+      "title": "Users",
+      "columns": {
+        "username": "Username",
+        "email": "Email",
+        "role": "Role",
+        "createdAt": "Member since",
+        "printers": "Printers",
+        "actions": "Actions"
+      },
+      "viewPrinters": "View printers",
+      "empty": "No users yet.",
+      "printersTitle": "{username}'s printers",
+      "noPrinters": "This user has no printers."
+    }
+  }
+}
